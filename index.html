@@ -136,6 +136,10 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chips2 span{font-size:14px;padding:4px 10px;border-radius:999px;background:#2a2414;color:var(--hl)}
 @media(max-width:380px){.ops li{grid-template-columns:minmax(0,1fr)}}
+.ops li.ic{grid-template-columns:52px minmax(0,9.5em) minmax(0,1fr);align-items:center}
+.oi{display:grid;place-items:center;width:52px;height:40px;border:1.5px solid #c9ced2;border-radius:6px;background:#10161a;color:#fff}
+.oi svg{width:30px;height:24px}
+@media(max-width:380px){.ops li.ic{grid-template-columns:52px minmax(0,1fr)}.ops li.ic span{grid-column:2}}
 </style>
 </head>
 <body>
@@ -347,10 +351,10 @@ const SV={
  klar:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l8-9 7 7 8-9 6 5"/><path d="M4 12v8h8M40 4v8h-8" /><path d="M5 19 3 21M39 5l2-2"/></svg>',
  cam:'<svg viewBox="0 0 44 26" fill="currentColor"><rect x="2" y="6" width="24" height="17" rx="3"/><rect x="8" y="2" width="9" height="6" rx="1"/><circle cx="14" cy="14" r="5" fill="#10161a"/><rect x="29" y="7" width="13" height="3"/><rect x="29" y="13" width="13" height="3"/><rect x="29" y="19" width="13" height="3"/></svg>',
  flash:'<svg viewBox="0 0 30 24" fill="currentColor"><rect x="1" y="1" width="28" height="22" rx="2"/><path d="M8 3 4 13h5l-3 8 9-11h-5l3-7z" fill="#10161a"/><path d="M17 6h5M19.5 3.5v5M17 17h6" stroke="#10161a" stroke-width="2"/><path d="M13 21 27 3" stroke="#10161a" stroke-width="1.5"/></svg>',
- m_mehr:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 7V2h6M22 2h6v5M28 17v5h-6M8 22H2v-5"/><circle cx="15" cy="12" r="5"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/></svg>',
- m_sel:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="2" width="26" height="20"/><circle cx="15" cy="12" r="5"/></svg>',
- m_spot:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="2" width="26" height="20"/><circle cx="15" cy="12" r="2" fill="currentColor"/></svg>',
- m_mitte:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="2" width="26" height="20"/><path d="M9 12h12"/></svg>',
+ m_mehr:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 3H3v18h5M22 3h5v18h-5"/><circle cx="15" cy="12" r="5.5"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
+ m_sel:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 3H3v18h5M22 3h5v18h-5"/><circle cx="15" cy="12" r="5.5"/></svg>',
+ m_spot:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 3H3v18h5M22 3h5v18h-5"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>',
+ m_mitte:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 3H3v18h5M22 3h5v18h-5"/></svg>',
  single:'<svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="3" y="3" width="24" height="14"/></svg>'
 };
 const QD={mode:'P',iso:'AUTO',comp:0,aeb:false,flash:'±0',color:'Standard',wb:'AWB',wbk:'0,0',alo:'Standard',klar:'0',afarea:'Gesamt',afop:'ONE SHOT',meter:'mehr',drive:'Einzelbild',qual:'L Fein'};
@@ -416,7 +420,7 @@ const QF={
  afop:{n:'AF-Betrieb',r:'afb',how:'Feld wählen, mit dem Hauptwahlrad ändern. Bei MF steht der Fokusschalter oder Fokussiermodus auf manuell.',val:v=>v.afop,cur:v=>v.afop==='SERVO'?'Servo-AF':v.afop==='MF'?'MF':'One-Shot AF',
   o:O([['One-Shot AF','Für stillstehende Motive, Fokus bleibt bei halb gedrücktem Auslöser (grünes Feld)'],['Servo-AF','Für bewegte Motive, Fokus wird nachgeführt (blaues Feld)'],['AI Focus AF','Wechselt selbst von One-Shot zu Servo'],['MF','Manueller Fokus am Objektivring']])},
  meter:{n:'Messmethode',r:'mess',how:'Feld wählen, mit dem Hauptwahlrad ändern. Bestimmt, welcher Bildteil für die Helligkeit gemessen wird.',val:v=>MET[v.meter][1],cur:v=>MET[v.meter][1],
-  o:O([['Mehrfeldmessung','Universal, auch bei Gegenlicht (Voreinstellung)'],['Selektivmessung','Mitte gemessen, gut bei hellem Hintergrund'],['Spotmessung','Nur ein kleiner Punkt'],['Mittenbetonte Messung','Ganzes Bild, Mitte zählt mehr']])},
+  o:O([['Mehrfeldmessung','Universal, auch bei Gegenlicht (Voreinstellung)','m_mehr'],['Selektivmessung','Mitte gemessen, gut bei hellem Hintergrund','m_sel'],['Spotmessung','Nur ein kleiner Punkt','m_spot'],['Mittenbetonte Messung','Ganzes Bild, Mitte zählt mehr','m_mitte']])},
  drive:{n:'Betriebsart',r:'drive',how:'Feld wählen, mit dem Hauptwahlrad ändern. Einzelbild, Serie oder Selbstauslöser.',val:v=>v.drive,cur:v=>({'Einzelbild':'Einzelbild','Reihe H+':'Reihenaufnahme schnell +','Reihe H':'Reihenaufnahme schnell','Reihe L':'Reihenaufnahme langsam','10 Sek.':'Selbstauslöser 10 Sek.','2 Sek.':'Selbstauslöser 2 Sek.'})[v.drive],
   o:O([['Einzelbild','Ein Bild pro Druck'],['Reihenaufnahme schnell +','Bis ca. 40 B/s elektronisch, ca. 6 B/s mit elektr. 1. Verschluss'],['Reihenaufnahme schnell','Bis ca. 20 B/s elektronisch'],['Reihenaufnahme langsam','Ca. 5 B/s elektronisch, ca. 3 B/s mechanisch'],['Selbstauslöser 10 Sek.','Zeit, um selbst ins Bild zu gehen'],['Selbstauslöser 2 Sek.','Auslösen ohne Wackeln auf dem Stativ'],['Selbstauslöser: Reihenaufnahme','2 bis 10 Bilder nach 10 Sek.']])},
  qual:{n:'Bildqualität',r:'qual',how:'Feld wählen und SET: Hauptwahlrad für RAW, Schnellwahlrad für JPEG/HEIF. „◢L“ bedeutet JPEG Fein, Groß.',val:v=>v.qual,cur:v=>v.qual.includes('RAW')?'RAW / Kompakt RAW':'JPEG/HEIF Fein Groß',
@@ -512,7 +516,7 @@ function qview(){
  const v=Object.assign({},QD,{mode:'C1',alo:'Standard'});
  $('qscr').innerHTML=qscreen(v,{tap:true,sel:qsel}).replace('>C1<','>C1<small>P</small><');
  const f=QF[qsel],r=R[f.r],cv=f.cur(v);
- $('fd').innerHTML=`<h3>${esc(f.n)}</h3><p class="how">${esc(f.how)}</p>${f.o.length?`<ul class="ops">${f.o.map(([a,b])=>`<li class="${a===cv?'cur':''}"><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`:''}${r?`<p class="ref">Anleitung: <a href="${B}${r[0]}.html">${r[1]}</a></p>`:''}<p class="ref">So änderst du ein Feld: Taste Q/SET drücken, Feld mit Schnellwahlrad oder Multi-Controller wählen, Wert mit dem Hauptwahlrad ändern. Manche Felder öffnen mit SET eine eigene Seite.</p>`;
+ $('fd').innerHTML=`<h3>${esc(f.n)}</h3><p class="how">${esc(f.how)}</p>${f.o.length?`<ul class="ops">${f.o.map(([a,b,ic])=>`<li class="${a===cv?'cur':''}${ic?' ic':''}">${ic?`<i class="oi">${SV[ic]}</i>`:''}<b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`:''}${r?`<p class="ref">Anleitung: <a href="${B}${r[0]}.html">${r[1]}</a></p>`:''}<p class="ref">So änderst du ein Feld: Taste Q/SET drücken, Feld mit Schnellwahlrad oder Multi-Controller wählen, Wert mit dem Hauptwahlrad ändern. Manche Felder öffnen mit SET eine eigene Seite.</p>`;
 }
 function showQ(){view('qv');qview();history.replaceState(null,'','#display');scrollTo(0,0)}
 function step(d){if(!cur)return;if(idx+d>cur.s.length){store.set('pos-'+cur.id,0);home();return}if(idx+d<0)return;idx+=d;draw()}
