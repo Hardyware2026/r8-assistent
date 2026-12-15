@@ -746,9 +746,12 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&(!
 const h0=location.hash.slice(1);if(byId[h0])open(h0);else if(h0==='display')showQ();else if(h0==='spickzettel')showS();else{const mo=mparse(location.hash);if(mo){view('mv');ms=mo;mdraw()}}
 
 // Suche über alle Bereiche
+const SUBS={};
 const SN=t=>String(t||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,' ').trim();
 const SP=t=>String(t||'').replace(/\[([^\]]+)\]/g,'$1').replace(/[{}]/g,'');
 let SI=null,sLast='';
+const SYN={raster:'gitter',gitterlinien:'gitter',linien:'gitter',hilfslinien:'gitter',drittelregel:'gitter',grid:'gitter',waage:'wasserwaage',horizont:'wasserwaage',libelle:'wasserwaage',schief:'wasserwaage',timer:'selbstausl',selbstauslöser:'selbstausl',serienbild:'reihenaufnahme',serie:'reihenaufnahme',blitzlicht:'blitz',wb:'weißabgleich',weissabgleich:'weißabgleich',lautlos:'leise',piepton:'piep',ton:'piep',kontrast:'klarheit',belichtungsreihe:'aeb',bracketing:'aeb',batterie:'akku',uhrzeit:'datum',hdrpq:'pq'};
+const sAlt=t=>{const a=[t];if(SYN[t])a.push(SYN[t]);const st=t.replace(/(en|n|e|s)$/,'');if(st.length>3&&st!==t)a.push(st);return a};
 function sIndex(){
  const L=[],add=(c,title,path,text,go,hid)=>L.push({c,title,path,text:SP(text),nt:SN(title),nx:SN(title+' '+path+' '+SP(text)+' '+(hid||'')),go});
  for(const x of D){
@@ -762,7 +765,7 @@ function sIndex(){
    add('Menüs',it[0],tname(k)+(mov?' (Movie-Modus)':''),it[1]?'Voreinstellung: '+it[1]:'',()=>showM({mov,ti,ii}))}));
  }else{
   MT.forEach((t,ti)=>(t.m!=null?[false,true]:[false]).forEach(mov=>mpages(ti,mov).forEach((pg,pi)=>pg[1].forEach((it,ii)=>{const key=ti+'|'+it[0];if(seen.has(key))return;seen.add(key);
-   add('Menüs',it[0],t.n+(t.m!=null&&mov?' (Movie)':'')+' › Seite '+(pi+1),pg[0],()=>showM({ti,mov,pi,ii}))}))));
+   add('Menüs',it[0],t.n+(t.m!=null&&mov?' (Movie)':'')+' › Seite '+(pi+1),pg[0],()=>showM({ti,mov,pi,ii}));for(const u of (SUBS[it[0]]||[]))add('Menüs',u[0],t.n+(t.m!=null&&mov?' (Movie)':'')+' › Seite '+(pi+1)+' › '+it[0],u[1],()=>showM({ti,mov,pi,ii}),u[2])}))));
  }
  for(const k in QF){const f=QF[k];add('Display erklärt',f.n,'Schnelleinstellungsbildschirm',f.how+' '+(f.o||[]).map(o=>o[0]+': '+o[1]).join(' · '),()=>{qsel=k;store.set('qsel',k);showQ();const e=$('fd');e.scrollIntoView({block:'center'});sFlash(e)})}
  document.querySelectorAll('#sp .spc').forEach(c=>{const h=c.querySelector('h2').textContent;c.querySelectorAll('li').forEach(li=>{const cl=li.cloneNode(true);cl.querySelectorAll('ul').forEach(u=>u.remove());const t=cl.textContent.trim();
@@ -777,7 +780,7 @@ function sRun(q){
  if(nq.length<2){r.innerHTML='<p class="srm">Gib ein Stichwort ein, z. B. „HDR PQ“, „ISO“ oder „Selbstauslöser“. Du findest Vorhaben, Menüpunkte, Felder im Display und Punkte vom Spickzettel.</p>';return}
  if(!SI)SI=sIndex();
  const cq=nq.replace(/ /g,'');
- const hit=e=>w.every(t=>e.nx.includes(t))||e.nx.replace(/ /g,'').includes(cq);
+ const wa=w.map(sAlt);const hit=e=>wa.every(a=>a.some(t=>e.nx.includes(t)))||e.nx.replace(/ /g,'').includes(cq);
  const score=e=>(e.nt===nq?100:0)+(e.nt.includes(nq)?40:0)+w.filter(t=>e.nt.includes(t)).length*10+(e.nt.startsWith(w[0])?5:0);
  const G={'Vorhaben':[],'Menüs':[],'Display erklärt':[],'Spickzettel':[]},vs=new Map();
  for(const e of SI){if(!hit(e))continue;if(e.c==='VS'){if(!vs.has(e.title))vs.set(e.title,e);continue}G[e.c].push(e)}
