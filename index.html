@@ -116,7 +116,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .q button.f{cursor:pointer;font-family:inherit}
 .scale{letter-spacing:-.5px;font-size:clamp(9px,2.9vw,15px)!important}
 /* Tabbar und Feldansicht */
-.tabs{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;margin-top:auto;background:linear-gradient(transparent,var(--bg) 30%)}
+.tabs{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;padding-top:10px;margin-top:auto;background:linear-gradient(transparent,var(--bg) 30%)}
 .tabs button{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .tabs button.a{background:var(--ink);color:#000;border-color:var(--ink)}
 .fd{background:var(--card);border-radius:14px;padding:14px;margin-top:12px}
@@ -137,6 +137,35 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .oi svg{width:30px;height:24px}
 .oi em{font:800 12px/1.05 Archivo,Inter,sans-serif;text-align:center;font-style:normal}
 @media(max-width:380px){.ops li.ic{grid-template-columns:52px minmax(0,1fr)}.ops li.ic span{grid-column:2}}
+
+/* Kamera-Menü */
+.cm{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;font-family:Inter,sans-serif}
+.cts{display:flex;background:#1b1d1f;height:15%}
+.ct{flex:1;display:grid;place-items:center;color:var(--tc);opacity:.75;border:0;background:none;padding:0;border-right:1px solid #000}
+.ct svg{height:62%;width:auto;max-width:80%}
+.ct.a{background:var(--tc);color:#fff;opacity:1;flex:1.4}
+.cns{display:flex;align-items:center;gap:2px;height:11%;padding:0 2%;background:#000;border-bottom:2px solid var(--tc);overflow:hidden}
+.cns b{font:600 clamp(9px,2.6vw,13px) Inter,sans-serif;color:var(--tc);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn{min-width:1.5em;height:78%;display:grid;place-items:center;font:700 clamp(9px,2.6vw,13px) Inter,sans-serif;color:#9aa0a5;border:0;background:none;border-radius:2px;padding:0 2px}
+.cn.a{background:var(--tc);color:#fff}
+.cti{height:11%;display:flex;align-items:center;justify-content:center;background:#5a5f64;color:#fff;font:600 clamp(10px,2.9vw,14px) Inter,sans-serif;white-space:nowrap;overflow:hidden;padding:0 3%}
+.crs{flex:1;display:grid;grid-template-rows:repeat(6,1fr);padding:0 1.5%}
+.cr{display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-bottom:1px solid #2a2d30;background:none;color:#fff;font:500 clamp(10px,3vw,15px) Inter,sans-serif;padding:0 2.5%;text-align:left;white-space:nowrap;overflow:hidden}
+.cr span{overflow:hidden;text-overflow:ellipsis}
+.cr.a{outline:2px solid #f5a623;outline-offset:-2px;border-radius:2px}
+.cr em{font-style:normal;color:#fff;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.cr i{font-style:normal;color:#777}
+.cm.big{position:relative;inset:auto;border-radius:8px;overflow:hidden;border:2px solid #000}
+.cm.big .cts{height:46px}.cm.big .cns{height:auto;min-height:34px;flex-wrap:wrap;padding:4px 8px}.cm.big .cn{height:26px;min-width:26px;font-size:14px}.cm.big .cns b{font-size:14px;flex-basis:100%}
+.cm.big .cti{height:36px;font-size:15px}.cm.big .crs{display:block}.cm.big .cr{width:100%;min-height:48px;font-size:16px;white-space:normal}
+.mback{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.mback button{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.mback kbd{font:700 12px Inter,sans-serif;background:#fff;color:#000;border-radius:3px;padding:1px 4px;margin-right:6px}
+.mtg{display:flex;gap:6px;margin:0 0 10px}.mtg button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}.mtg button.a{background:var(--ink);color:#000}
+.md{margin-top:12px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.md h3{margin:0 0 4px;font:800 20px Archivo,sans-serif}.md .pth{color:var(--mute);font-size:14px;margin:0 0 10px}
+.md a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;margin:8px 0}
+.md .rel{display:grid;gap:6px;margin-top:8px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -151,7 +180,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <div id="hint" aria-live="polite"></div>
  <div id="groups"></div>
  <p class="foot">Nach der offiziellen deutschen <a href="https://cam.start.canon/de/C026/manual/html/index.html">Bedienungsanleitung</a>. Die Displays sind vereinfacht nachgezeichnet. Das Original-Bild findest du im verlinkten Kapitel.</p>
- <div class="tabs"><button type="button" class="a" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button></div>
+ <div class="tabs"><button type="button" class="a" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button></div>
 </section>
 
 <section class="v" id="qv">
@@ -159,7 +188,16 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <p class="sub">Der Schnelleinstellungsbildschirm, wie er nach Druck auf die Taste Q/SET erscheint. Tippe ein Feld an.</p>
  <div class="cam"><div class="scr" id="qscr"></div><div class="cap"><span>Taste Q/SET</span><span>vereinfachte Darstellung</span></div></div>
  <div class="fd" id="fd"></div>
- <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" class="a" data-tab="qv">Display erklärt</button></div>
+ <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" class="a" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button></div>
+</section>
+
+<section class="v" id="mv">
+ <h1>Menüs der Kamera</h1>
+ <p class="sub">Alle Registerkarten wie auf dem Kamera-Display. Tippe oben eine Karte, dann eine Seitenzahl und einen Eintrag. Mit „Zurück“ oder der Zurück-Taste deines Handys gehst du einen Schritt zurück.</p>
+ <div id="mtg" class="mtg"></div>
+ <div id="mscr"></div>
+ <div id="md"></div>
+ <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" class="a" data-tab="mv">Menüs</button></div>
 </section>
 
 <section class="v" id="wiz">
@@ -479,6 +517,27 @@ const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const TABS=['Aufnahme','Autofokus','Wiedergabe','Kommunikation','Einstellung','Anpassbare Steuerung','Individualfunktionen','My Menu'];
 const TABK=['Aufn.','AF','Wied.','Komm.','Einst.','Anp.','C.Fn','My'];
+const MP=[[["Bildqual./-größe",[["Bildqualität","UG-04_Shooting_0070"],["Dual Pixel RAW","UG-04_Shooting_0080"],["Ausschnitt-/Seitenverhältnis","UG-04_Shooting_0100"],["Digital-Telekonv.","UG-04_Shooting_0120"]]],["Belichtung",[["Beli.korr./AEB","UG-04_Shooting_0150"],["ISO-Empfindl. Einstellungen","UG-04_Shooting_0170"],["Anti-Flacker-Aufn","UG-04_Shooting_0200"],["HF-Anti-Flacker-Aufnahme","UG-04_Shooting_0210"],["Steuerung externes Speedlite","UG-04_Shooting_0800"],["Messmethode","UG-04_Shooting_0220"],["Erkenn. Prio. AE während AF","UG-04_Shooting_0230"]]],["Farbe/Farbton/Dynam. Bereich",[["Farbmodus","UG-04_Shooting_0250"],["Farbraum","UG-04_Shooting_0260"],["Klarheit","UG-04_Shooting_0270"]]],["Farbe/Farbton/Dynam. Bereich",[["HDR-Aufnahme (PQ)","UG-04_Shooting_0280"],["HDR-Modus","UG-04_Shooting_0290"],["Autom. Belichtungsoptimierung","UG-04_Shooting_0300"],["Tonwert Priorität","UG-04_Shooting_0310"],["VR-Klar-Modus","UG-04_Shooting_0320"]]],["Weißabgleich/Qualitätskorrektur",[["Weißabgleich-Einstellungen","UG-04_Shooting_0330"],["ObjektivAberrationskorrektur","UG-04_Shooting_0350"],["Rauschred. bei Langzeitbel.","UG-04_Shooting_0360"],["High ISO Rauschreduzierung","UG-04_Shooting_0370"],["Staublöschungsdaten","UG-04_Shooting_0380"]]],["Verschied. Aufn.",[["Mehrfachbelichtg.","UG-04_Shooting_0440"],["Fokus-Bracketing","UG-04_Shooting_0450"]]],["Blendensteuerung",[["Betriebsart","UG-04_Shooting_0460"],["Voraufnahme","UG-04_Shooting_0400"],["Intervall-Timer","UG-04_Shooting_0470"],["Langzeitb.-Timer","UG-04_Shooting_0480"],["Funktion Leiser Auslöser","UG-04_Shooting_0490"],["Auslöser-Modus","UG-04_Shooting_0500"],["Auslöser ohne Karte betätigen","UG-04_Shooting_0510"]]],["Aufnahme-Assist.",[["IS (Bildstabilisator) Modus","UG-04_Shooting_0530"],["Messtimer","UG-04_Shooting_0570"],["JPEGs Abstandsdaten hinzuf.","UG-04_Shooting_0580"],["Bildrückschau","UG-04_Shooting_0590"],["Schnellanzeige","UG-04_Shooting_0600"],["Simulation anzeigen","UG-04_Shooting_0610"]]],["Aufnahme-Assist.",[["Opt.Sucher simul.","UG-04_Shooting_0620"],["HDR/C.Log View Assist.","UG-04_Shooting_0630"],["Anzeige Aufn.info","UG-04_Shooting_0660"],["Anpassung Schnelleinstellung","UG-04_Shooting_0680"],["Display-Bildr. einst.","UG-04_Shooting_0690"],["Sucher-Anz.format","UG-04_Shooting_0700"]]],["Aufnahme-Assist.",[["Display spiegeln","UG-04_Shooting_0710"],["Autom.Absch.Temp.","UG-04_Shooting_0720"]]],["Movie",[["Movie-Aufn.größe","UG-04_Shooting_0050"],["Movie-Aufn.format","UG-04_Shooting_0060"],["Tonaufnahme","UG-04_Shooting_0130#Shooting_0130_1"],["Audioformat","UG-04_Shooting_0130#Shooting_0130_2"],["Audioeinst.","UG-04_Shooting_0130#Shooting_0130_3"],["Audiostatus","UG-04_Shooting_0130#Shooting_0130_10"]]],["Movie",[["ISO-Empfindl. Einstellungen","UG-04_Shooting_0160"],["Langzeitautomatik","UG-04_Shooting_0190"],["Aut.Wass.w.","UG-04_Shooting_0540"]]]],[["Aufnahmemodus/Bildqual./-größe",[["Aufnahmemodus","UG-04_Shooting_0040"],["Movie-Aufn.größe","UG-04_Shooting_0050"],["Movie-Aufn.format","UG-04_Shooting_0060"],["Movie beschneiden","UG-04_Shooting_0090"],["Digitalzoom","UG-04_Shooting_0110"]]],["Tonaufnahmeeinst.",[["Tonaufnahme","UG-04_Shooting_0130#Shooting_0130_1"],["Audioformat","UG-04_Shooting_0130#Shooting_0130_2"],["Audioeinst.","UG-04_Shooting_0130#Shooting_0130_3"],["Audiostatus","UG-04_Shooting_0130#Shooting_0130_10"]]],["Belichtung",[["Belichtungskorr.","UG-04_Shooting_0140"],["ISO-Empfindl. Einstellungen","UG-04_Shooting_0160"],["HF-Anti-Flacker-Aufnahme","UG-04_Shooting_0210"],["Av 1/8-Einst.stuf.","UG-04_Shooting_0180"],["Langzeitautomatik","UG-04_Shooting_0190"],["Erkenn. Prio. AE während AF","UG-04_Shooting_0230"]]],["Farbe/Farbton/Dynam. Bereich",[["Farbmodus","UG-04_Shooting_0250"],["Klarheit","UG-04_Shooting_0270"],["HDR-Aufnahme (PQ)","UG-04_Shooting_0280"],["Autom. Belichtungsoptimierung","UG-04_Shooting_0300"],["Tonwert Priorität","UG-04_Shooting_0310"],["VR-Klar-Modus","UG-04_Shooting_0320"]]],["Weißabgleich/Qualitätskorrektur",[["Weißabgleich-Einstellungen","UG-04_Shooting_0330"],["ObjektivAberrationskorrektur","UG-04_Shooting_0350"],["High ISO Rauschreduzierung","UG-04_Shooting_0370"]]],["Verschied. Aufn./Blendensteuerung",[["Voraufnahmeeinst.","UG-04_Shooting_0390"],["Zeitraffer-Movie","UG-04_Shooting_0410"],["Cinematic-Look","UG-04_Shooting_0420"],["Movie-Selbstausl.","UG-04_Shooting_0430"]]],["Aufnahme-Assist.",[["Tally-Lampe","UG-04_Shooting_0520"],["IS (Bildstabilisator) Modus","UG-04_Shooting_0530"],["Aut.Wass.w.","UG-04_Shooting_0540"],["Messtimer","UG-04_Shooting_0570"]]],["Aufnahme-Assist.",[["Metadaten","UG-04_Shooting_0550"],["Timecode","UG-04_Shooting_0560"],["HDR/C.Log View Assist.","UG-04_Shooting_0630"],["Falschfarb.Einst.","UG-04_Shooting_0640"],["Zebra-Einstellungen","UG-04_Shooting_0650"]]],["Aufnahme-Assist.",[["Anzeige Aufn.info","UG-04_Shooting_0660"],["Schnellsteuerung","UG-04_Shooting_0670"],["Anpassung Schnelleinstellung","UG-04_Shooting_0680"],["Sucher-Anz.format","UG-04_Shooting_0700"],["Display spiegeln","UG-04_Shooting_0710"]]],["Aufnahme-Assist./HDMI",[["Autom.Absch.Temp.","UG-04_Shooting_0720"],["Standby: Low Res","UG-04_Shooting_0730"],["Ausschaltwarnhinweis","UG-04_Shooting_0740"],["HDMI-Anzeige","UG-04_Shooting_0750"],["HDMI-Ausgabeber. f. C. Log","UG-04_Shooting_0760"]]]],[["AF-Funkt./-Bereich",[["AF-Betrieb","UG-05_AF-Drive_0040"],["AF-Bereich","UG-05_AF-Drive_0070#AF-Drive_0070_2"],["Nachf. ges. Ber. Servo-AF","UG-05_AF-Drive_0070#AF-Drive_0070_3"],["Fokussiermodus","UG-05_AF-Drive_0070#AF-Drive_0070_7"],["Movie-Servo-AF","UG-05_AF-Drive_0050"]]],["Motiverkennung",[["Motiv z. Erkennen","UG-05_AF-Drive_0070#AF-Drive_0070_4"],["Augenerkennung","UG-05_AF-Drive_0070#AF-Drive_0070_5"],["Pers.-Priorität registrieren","UG-05_AF-Drive_0090"]]],["Servo-AF-Charakt.",[["Case Auto","UG-05_AF-Drive_0100#AF-Drive_0100_1"],["Case Auto Charakter.","UG-05_AF-Drive_0100#AF-Drive_0100_1-1"],["Case Manuell","UG-05_AF-Drive_0100#AF-Drive_0100_2"],["AI Servo Reaktion","UG-05_AF-Drive_0100#AF-Drive_0100_2-1"],["Nachführ Beschl/Verzög","UG-05_AF-Drive_0100#AF-Drive_0100_2-2"]]],["AF-Funkt. anpassen",[["Servo Priorität 1. Bild","UG-05_AF-Drive_0110#AF-Drive_0110_2-1"],["One-Shot AF Prior.Auslösung","UG-05_AF-Drive_0110#AF-Drive_0110_2-2"],["Vorschau AF","UG-05_AF-Drive_0110#AF-Drive_0110_2-3"],["Schärfens. wenn AF unmögl.","UG-05_AF-Drive_0110#AF-Drive_0110_1-1"],["AF-Hilfslicht Aussendung","UG-05_AF-Drive_0110#AF-Drive_0110_2-4"]]],["Angep. Bedienelem.",[["AF-Ber. begrenzen","UG-05_AF-Drive_0110#AF-Drive_0110_3-1"],["AF-Messfeld Ausrichtung","UG-05_AF-Drive_0110#AF-Drive_0110_4-1"],["Zu erkenn. Motiv eingrenzen","UG-05_AF-Drive_0110#AF-Drive_0110_3-2"],["L/R Augenerkenn.","UG-05_AF-Drive_0110#AF-Drive_0110_3-3"]]],["In Bezug auf MF",[["Einst. für MF Peaking","UG-05_AF-Drive_0080#AF-Drive_0080_1"],["Fokusassistent","UG-05_AF-Drive_0080#AF-Drive_0080_2"],["Objektiv Electronic MF","UG-05_AF-Drive_0110#AF-Drive_0110_5-1"],["Auslöser-Taste: MF-Vergröß. löschen","UG-05_AF-Drive_0110#AF-Drive_0110_6-1"]]]],[["AF-Funkt./-Bereich",[["Movie-Servo-AF","UG-05_AF-Drive_0050"],["AF-Bereich","UG-05_AF-Drive_0070#AF-Drive_0070_2"],["Fokussiermodus","UG-05_AF-Drive_0070#AF-Drive_0070_7"],["AF für Nahaufnahme-Demos","UG-05_AF-Drive_0060"]]],["Motiverkennung",[["Motiv z. Erkennen","UG-05_AF-Drive_0070#AF-Drive_0070_4"],["Augenerkennung","UG-05_AF-Drive_0070#AF-Drive_0070_5"],["Pers.-Priorität registrieren","UG-05_AF-Drive_0090"],["Motiv-Umschaltempfindlichkeit","UG-05_AF-Drive_0110#AF-Drive_0110_8-1"]]],["Servo-AF-Charakt.",[["Movie-Servo-AF Geschwind.","UG-05_AF-Drive_0110#AF-Drive_0110_9-1"]]],["AF-Funkt. anpassen",[["Schärfens. wenn AF unmögl.","UG-05_AF-Drive_0110#AF-Drive_0110_1-1"]]],["Angep. Bedienelem.",[["AF-Ber. begrenzen","UG-05_AF-Drive_0110#AF-Drive_0110_3-1"],["Zu erkenn. Motiv eingrenzen","UG-05_AF-Drive_0110#AF-Drive_0110_3-2"],["L/R Augenerkenn.","UG-05_AF-Drive_0110#AF-Drive_0110_3-3"]]],["In Bezug auf MF",[["Einst. für MF Peaking","UG-05_AF-Drive_0080#AF-Drive_0080_1"],["Fokusassistent","UG-05_AF-Drive_0080#AF-Drive_0080_2"],["Objektiv Electronic MF","UG-05_AF-Drive_0110#AF-Drive_0110_5-1"],["Motivverfolgung nach Fokus.","UG-05_AF-Drive_0110#AF-Drive_0110_7-1"]]]],[["Dateifunktion",[["Bilder schützen","UG-06_Playback_0100"],["Bilder löschen","UG-06_Playback_0110"],["Fotos drehen","UG-06_Playback_0120"],["Movie-Rot.info ändern","UG-06_Playback_0130"],["Bewertung","UG-06_Playback_0140"],["Schützen beim Bewerten","UG-06_Playback_0150"],["Druckauftrag","UG-06_Playback_0160"]]],["Bildverarbeitung",[["RAW-Bildbearbeitung","UG-06_Playback_0170"],["Kreativassistent","UG-06_Playback_0180"],["Schnelleinst. RAW-Verarbeit.","UG-06_Playback_0190"],["Größe ändern","UG-06_Playback_0200"],["Ausschnitt","UG-06_Playback_0210"],["Umwandlung HEIF→JPEG","UG-06_Playback_0220"]]],["Wiederg.meth.",[["Diaschau","UG-06_Playback_0230"],["Suchkrit. f. Bilder festlegen","UG-06_Playback_0240"],["Anz.v. Betrachtet","UG-06_Playback_0250"],["Vergrößerung","UG-06_Playback_0040"]]],["Versch. Einst.",[["Auf d. Infobildschirm wiedergeb.","UG-06_Playback_0260"],["Überbelicht.warn.","UG-06_Playback_0270"],["AF-Feldanzeige","UG-06_Playback_0280"],["Wiedergaberaster","UG-06_Playback_0290"],["Movie Wg.-Zähler","UG-06_Playback_0300"]]]],[["Netzwerkfunktion",[["M. Smartphone verb.(Tablet)","UG-07_Network_0030"],["Mit drahtlos.Fernbed.verbind.","UG-07_Network_0040"],["Mit EOS Utility verbinden","UG-07_Network_0050"],["Hochladen zu image.canon","UG-07_Network_0060"],["Erweiterte Verbindung","UG-07_Network_0070"]]],["Livestreaming",[["USB (UVC/UAC)-Streaming","UG-07_Network_0080"],["HDMI-Streaming","UG-07_Network_0090"],["Camera Connect-Streaming","UG-07_Network_0100"],["Live Switcher Mobile-Streaming","UG-07_Network_0110"]]],["Netzwerkeinst.",[["Flugzeugmodus","UG-07_Network_0120"],["WLAN-Einstellungen","UG-07_Network_0130"],["Bluetooth-Einstell.","UG-07_Network_0140"],["Kameraname","UG-07_Network_0150"],["Fehlerdetails","UG-07_Network_0160"]]],["Versch. Einst.",[["GPS-Geräteeinstellungen","UG-07_Network_0180"],["USB-Verbindungs-App wählen","UG-07_Network_0190"],["Komm.-Einst.a. Karte speich./lad.","UG-07_Network_0200"],["Kommunikat.einst. zurücksetzen","UG-07_Network_0210"]]]],[["Datei-/Karteneinstellung",[["Ordnerauswahl","UG-08_Set-up_0030"],["Datei-Nummer.","UG-08_Set-up_0040"],["Clip-Nummer","UG-08_Set-up_0050"],["Dateiname","UG-08_Set-up_0060"],["Karte formatieren","UG-08_Set-up_0070"],["Autom. Drehen","UG-08_Set-up_0080"],["Rot.info. hinz.","UG-08_Set-up_0090"]]],["Land/Region/Hinweise",[["Datum/Zeit/-zone","UG-08_Set-up_0100"],["Sprache","UG-08_Set-up_0110"],["Systemfrequenz","UG-08_Set-up_0120"],["Hilfetextgröße","UG-08_Set-up_0130#Set-up_0130_1"],["Erläuterungen","UG-08_Set-up_0140"]]],["Audioeinst.",[["Piep-Ton","UG-08_Set-up_0150"],["Lautstärke","UG-08_Set-up_0160"],["Audioüberwachung","UG-08_Set-up_0170"]]],["Anzeige anpassen",[["Bildschirmhelligkeit","UG-08_Set-up_0180"],["Sucherhelligkeit","UG-08_Set-up_0190"],["Sucherfarbton-Feinabstimmung","UG-08_Set-up_0200"],["Bildschirm-/Sucheranzeige","UG-08_Set-up_0210"],["UI-Vergrößerung","UG-08_Set-up_0220"],["HDMI-Auflösung","UG-08_Set-up_0230"]]],["Versch. Einst.",[["Sensorreinigung","UG-08_Set-up_0240"],["Kennwort verwalten","UG-08_Set-up_0250"],["Erweiterungsaktivierung","UG-08_Set-up_0260"],["Stromsparmodus","UG-08_Set-up_0270"]]],["Zurücksetzen/Alle Einstellungen",[["Kam. zurücks.","UG-08_Set-up_0280"],["Indiv. Aufnahmemodus (C1-C3)","UG-08_Set-up_0290"],["Kam.-Einst.Karte speich./lad.","UG-08_Set-up_0300"]]],["Versch. Einst.",[["Info Akkuladung","UG-08_Set-up_0310"],["Copyright-Informationen","UG-08_Set-up_0320"],["Protokoll anzeigen","UG-08_Set-up_0330#Set-up_0330_1"],["URL für Handbuch/Software","UG-08_Set-up_0330#Set-up_0330_2"],["Anzeige Zertifizierungs-Logo","UG-08_Set-up_0330#Set-up_0330_3"],["Firmware","UG-08_Set-up_0330#Set-up_0330_4"]]]],[["Angepasste Bedienelemente bei Aufn.",[["Tasten für Aufn. anpassen","UG-09_Customize_0030#Customize_0030_1-1"],["Auslöserfunktion für Movies","UG-09_Customize_0030#Customize_0030_1-2"],["Wahlräd./St.-ring anpassen","UG-09_Customize_0030#Customize_0030_1-3"],["Richtung für Einst.Tv/Av","UG-09_Customize_0030#Customize_0030_1-4"],["Richtung für Einst.Tv/Av","UG-09_Customize_0030#Customize_0030_1-5"],["Hauptw./Schnellw. bei Aufn. umschalten","UG-09_Customize_0030#Customize_0030_1-6"]]],["Angepasste Bedienelemente bei Aufn. (Fotoaufnahmen)",[["Touch-Auslöser","UG-09_Customize_0030#Customize_0030_1-7"],["Multifunktionssperre","UG-09_Customize_0030#Customize_0030_1-8"],["Objektiv Geschw. opt. Zoom","UG-09_Customize_0030#Customize_0030_1-9"]]],["Angepasste Bedienelemente bei Aufn. (Movie-Aufnahmen)",[["Multifunktionssperre","UG-09_Customize_0030#Customize_0030_1-8"],["Objektiv Geschw. opt. Zoom","UG-09_Customize_0030#Customize_0030_1-9"]]],["Angepasste Bedienelemente bei Aufn.",[["Touch & Drag AF-Einstell.","UG-09_Customize_0030#Customize_0030_1-10"],["Empfindlichk.-AF-Messfeldw.","UG-09_Customize_0030#Customize_0030_1-11"],["Fokus-/Steuerungsring","UG-09_Customize_0030#Customize_0030_1-12"],["Fokusring-Drehung","UG-09_Customize_0030#Customize_0030_1-13"],["RF Obj. MF Fokusringempfindl.","UG-09_Customize_0030#Customize_0030_1-14"]]],["Angepasste Bedienelem. bei Wiederg.",[["Tasten für Wiederg. anp.","UG-09_Customize_0030#Customize_0030_2-1"],["Bildsprung mit Hauptwahlrad","UG-09_Customize_0030#Customize_0030_2-2"],["Bildsprung mit Taste + Schnellwahlrad","UG-09_Customize_0030#Customize_0030_2-3"]]],["Angep. Bedienelem./Zurücksetzen",[["Touch-Steuerung","UG-09_Customize_0030#Customize_0030_3-1"],["Alle angep. Bedienelem. lösch.","UG-09_Customize_0030#Customize_0030_3-2"]]]],[["Belichtung C.Fn",[["Einstellstufen","UG-10_Custom_0030#Custom_0030_1-1"],["ISO-Einstellstufen","UG-10_Custom_0030#Custom_0030_1-2"],["Empf.v.Mess./ISO Auto-Limit","UG-10_Custom_0030#Custom_0030_1-3"],["Automatisches Bracketingende","UG-10_Custom_0030#Custom_0030_1-4"],["Bracketing-Sequenz","UG-10_Custom_0030#Custom_0030_1-5"],["Anzahl Belichtungsreihenaufn.","UG-10_Custom_0030#Custom_0030_1-6"]]],["Belichtung C.Fn",[["Safety Shift","UG-10_Custom_0030#Custom_0030_1-7"],["Selbe Belicht.f.neue Blende","UG-10_Custom_0030#Custom_0030_1-8"],["Messmeth. AE-Speich. n. Fokus","UG-10_Custom_0030#Custom_0030_1-9"],["Einst.Verschlusszeitenbereich","UG-10_Custom_0030#Custom_0030_1-10"],["Einstellung Blendenbereich","UG-10_Custom_0030#Custom_0030_1-11"]]],["Sonstige C.Fn/Zurücksetzen",[["Schneidedaten hinzufügen","UG-10_Custom_0030#Custom_0030_2-1"],["Standard-Löschoption","UG-10_Custom_0030#Custom_0030_2-2"],["Ohne Objektiv auslösen","UG-10_Custom_0030#Custom_0030_2-3"],["Obj. b. Abschalt. einziehen","UG-10_Custom_0030#Custom_0030_2-4"],["Alle C.Fn löschen","UG-10_Custom_0030#Custom_0030_2-5"]]]],[["Verw. Mein Menü",[["Registerkarte My Menu hinzuf.","UG-10_Custom_0050#Custom_0050_1"],["Alle Reg.karten My Menu lösch","UG-10_Custom_0050#Custom_0050_4"],["Alle Positionen löschen","UG-10_Custom_0050#Custom_0050_4"],["Menüanzeige","UG-10_Custom_0050#Custom_0050_5"]]]]];
+const MT=[
+ {k:'aufn',c:'#d8262f',f:0,m:1},{k:'af',c:'#c4318d',f:2,m:3},{k:'wied',c:'#2d6fdb',f:4},{k:'komm',c:'#8a54d4',f:5},
+ {k:'einst',c:'#d9ae14',f:6},{k:'anp',c:'#e07b22',f:7},{k:'cfn',c:'#ee9a1d',f:8},{k:'my',c:'#38a453',f:9}];
+const MI={"aufn": "<svg viewBox=\"0 0 24 20\" fill=\"currentColor\"><path d=\"M2 6h5l2-3h6l2 3h5v12H2z\"/><circle cx=\"12\" cy=\"11.5\" r=\"4\" fill=\"#000\"/><circle cx=\"12\" cy=\"11.5\" r=\"2.4\"/></svg>", "af": "<svg viewBox=\"0 0 24 20\"><text x=\"12\" y=\"15\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Archivo,Inter,sans-serif\">AF</text></svg>", "wied": "<svg viewBox=\"0 0 24 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"14\"/><path d=\"M9.5 6.5v7l6-3.5z\" fill=\"currentColor\" stroke=\"none\"/></svg>", "komm": "<svg viewBox=\"0 0 24 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 14l5-6 4 4 5-6 4 3\"/><path d=\"M3 9v5h5M21 4v5h-5\"/></svg>", "einst": "<svg viewBox=\"0 0 24 20\" fill=\"currentColor\"><path d=\"M15.5 2.5a5 5 0 0 0-5.6 6.7L3 16.1 5 18l6.9-6.9a5 5 0 0 0 6.7-5.6l-3 3-2.6-.6-.6-2.6z\"/></svg>", "anp": "<svg viewBox=\"0 0 24 20\" fill=\"currentColor\"><rect x=\"1\" y=\"6\" width=\"13\" height=\"10\" rx=\"2\"/><rect x=\"4\" y=\"3.5\" width=\"5\" height=\"3\" rx=\"1\"/><circle cx=\"7.5\" cy=\"11\" r=\"2.6\" fill=\"#000\"/><rect x=\"16\" y=\"6\" width=\"7\" height=\"2\"/><rect x=\"16\" y=\"10\" width=\"7\" height=\"2\"/><rect x=\"16\" y=\"14\" width=\"7\" height=\"2\"/></svg>", "cfn": "<svg viewBox=\"0 0 24 20\"><text x=\"12\" y=\"14\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Archivo,Inter,sans-serif\">C.Fn</text></svg>", "my": "<svg viewBox=\"0 0 24 20\" fill=\"currentColor\"><path d=\"M12 1.5l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 15.3l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z\"/></svg>"};
+MT.forEach((t,i)=>{t.n=TABS[i];t.ico=MI[t.k]});
+const mpages=(ti,mov)=>MP[mov&&MT[ti].m!=null?MT[ti].m:MT[ti].f];
+const nrm=t=>t.toLowerCase().replace(/[^a-z0-9äöüß]/g,'');
+const MAL={zuerkennendesmotiv:'motivzerkennen'};
+function mfind(ti,mov,name){const ps=mpages(ti,mov),q=MAL[nrm(name)]||nrm(name);let hit=null;
+ ps.forEach((pg,pi)=>pg[1].forEach((it,ii)=>{if(hit)return;const n=nrm(it[0]);if(n===q)hit=[pi,ii]}));
+ if(!hit)ps.forEach((pg,pi)=>pg[1].forEach((it,ii)=>{if(hit)return;const n=nrm(it[0]);if(n.length>3&&q.length>3&&(n.startsWith(q.slice(0,6))||q.startsWith(n.slice(0,6))))hit=[pi,ii]}));
+ return hit}
+// Kamera-Menü zeichnen. o: {ti,mov,pi,ii,val,tap,big}
+function cmenu(o){const t=MT[o.ti],ps=mpages(o.ti,o.mov),pg=ps[o.pi]||ps[0];const B=o.tap?'button type="button"':'div',E=o.tap?'button':'div';
+ const tabs=MT.map((x,i)=>`<${B} class="ct${i===o.ti?' a':''}" style="--tc:${x.c}" ${o.tap?`data-mt="${i}" aria-label="${esc(x.n)}"`:''}>${x.ico}</${E}>`).join('');
+ const nums=ps.map((_,i)=>`<${B} class="cn${i===o.pi?' a':''}" ${o.tap?`data-mp="${i}" aria-label="Seite ${i+1}"`:''}>${i+1}</${E}>`).join('');
+ const max=o.big?99:6;let items=pg[1];let off=0;if(!o.big&&o.ii!=null&&o.ii>=max)off=o.ii-max+1;items=items.slice(off,off+max);
+ const rows=items.map((it,j)=>{const i=j+off;return `<${B} class="cr${i===o.ii?' a':''}" ${o.tap?`data-mi="${i}"`:''}><span>${esc(it[0])}</span>${i===o.ii&&o.val?`<em>${esc(o.val)}</em>`:o.tap?'<i>›</i>':''}</${E}>`}).join('');
+ return `<div class="cm${o.big?' big':''}" style="--tc:${t.c}"><div class="cts">${tabs}</div><div class="cns"><b>${esc(t.n)}${t.m!=null?(o.mov?' · Movie':' · Foto'):''}</b>${nums}</div><div class="cti">${esc(pg[0])}</div><div class="crs">${rows}</div></div>`}
+
 let cur=null,idx=0;
 
 $('groups').innerHTML=['Fotos','Video','Technik'].map(g=>`<h2>${g}</h2><div class="list">${D.filter(x=>x.g===g).map(x=>`<button type="button" class="it" data-id="${x.id}"><b>${esc(x.mode)}</b><span>${esc(x.n)}</span><i>${x.s.length} Schritte</i></button>`).join('')}</div>`).join('');
@@ -493,6 +552,8 @@ function screen(s,x){
   const tab=m[1].trim(),item=m[2].split(' › ')[0].trim(),ti=TABS.indexOf(tab);
   let val='';const a=t.slice(t.indexOf('}')).match(/auf „([^“]+)“/);if(a)val=a[1];else{const sub=m[2].split(' › ')[1];if(sub)val=sub}
   if(ti>=0){
+   const mov=mv||/Movie-Aufnahme|Zeitraffer/.test(t)&&ti<2;const hit=mfind(ti,mov,item);
+   if(hit)return [cmenu({ti,mov,pi:hit[0],ii:hit[1],val}),`Menü: ${TABS[ti]}, Seite ${hit[0]+1}`];
    const tabs=TABS.map((n,i)=>`<i class="${i===ti?'a':''}">${i===ti?esc(n):TABK[i]}</i>`).join('');
    const rows=[0,1,2,3,4].map(i=>i===1?`<div class="h"><span>${esc(item)}</span><em>${esc(val)}</em></div>`:'<div class="ph"></div>').join('');
    return [`<div class="mt">${tabs}</div><div class="ml">${rows}</div>`,'Menü: Taste MENU']
@@ -552,7 +613,7 @@ function draw(){
  store.set('pos-'+x.id,idx);store.set('last',x.id);
  scrollTo(0,0);
 }
-function view(v){for(const s of ['home','wiz','qv'])$(s).classList.toggle('on',s===v)}
+function view(v){for(const s of ['home','wiz','qv','mv'])$(s).classList.toggle('on',s===v)}
 function home(){view('home');history.replaceState(null,'','#start');}
 let qsel=store.get('qsel')||'alo';
 function qview(){
@@ -561,6 +622,30 @@ function qview(){
  const f=QF[qsel],r=R[f.r],cv=f.cur(v);
  $('fd').innerHTML=`<h3>${esc(f.n)}</h3><p class="how">${esc(f.how)}</p>${f.o.length?`<ul class="ops">${f.o.map(([a,b,ic])=>`<li class="${a===cv?'cur':''}${ic?' ic':''}">${ic?`<i class="oi">${SV[ic]||`<em>${ic}</em>`}</i>`:''}<b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`:''}${r?`<p class="ref">Anleitung: <a href="${B}${r[0]}.html">${r[1]}</a></p>`:''}<p class="ref">So änderst du ein Feld: Taste Q/SET drücken, Feld mit Schnellwahlrad oder Multi-Controller wählen, Wert mit dem Hauptwahlrad ändern. Manche Felder öffnen mit SET eine eigene Seite.</p>`;
 }
+
+// Menü-Ansicht mit Verlauf
+let ms={ti:0,mov:false,pi:0,ii:null};
+const relD=(href)=>{const b=href.split('#')[0];return D.filter(x=>x.s.some(st=>R[st.r]&&R[st.r][0]===b))};
+function mhash(o){return '#menu/'+o.ti+'/'+(o.mov?'m':'f')+'/'+o.pi+(o.ii!=null?'/'+o.ii:'')}
+function mparse(h){const m=h.match(/^#menu(?:\/(\d)\/([fm])\/(\d+)(?:\/(\d+))?)?$/);if(!m)return null;if(!m[1])return {ti:0,mov:false,pi:0,ii:null};const o={ti:+m[1],mov:m[2]==='m',pi:+m[3],ii:m[4]!=null?+m[4]:null};if(!MT[o.ti])return null;const ps=mpages(o.ti,o.mov);if(o.pi>=ps.length)o.pi=0;if(o.ii!=null&&o.ii>=ps[o.pi][1].length)o.ii=null;return o}
+let mdepth=0;
+function mgo(o,push){ms=o;if(push!==false){if(location.hash!==mhash(o)){history.pushState(null,'',mhash(o));mdepth++}}else history.replaceState(null,'',mhash(o));mdraw()}
+function mdraw(){const t=MT[ms.ti];
+ $('mtg').innerHTML=t.m!=null?`<button type="button" data-mm="0" class="${ms.mov?'':'a'}">Foto</button><button type="button" data-mm="1" class="${ms.mov?'a':''}">Movie</button>`:'';
+ $('mscr').innerHTML=cmenu({ti:ms.ti,mov:ms.mov,pi:ms.pi,ii:ms.ii,tap:true,big:true});
+ const pg=mpages(ms.ti,ms.mov)[ms.pi];
+ if(ms.ii==null){$('md').innerHTML=`<div class="mback"><button type="button" data-mb="1"><kbd>MENU</kbd>Zurück</button></div>`;return}
+ const it=pg[1][ms.ii],rel=relD(it[1]);
+ $('md').innerHTML=`<div class="md"><h3>${esc(it[0])}</h3><p class="pth">${esc(t.n)}${t.m!=null?(ms.mov?' (Movie)':' (Foto)'):''} › Seite ${ms.pi+1} · ${esc(pg[0])}</p><a class="btn" href="${B}${it[1].includes('#')?it[1].replace('#','.html#'):it[1]+'.html'}" target="_blank" rel="noopener">In der Anleitung lesen</a>${rel.length?`<b>Passende Vorhaben</b><div class="rel">${rel.map(x=>`<button type="button" class="it" data-id="${x.id}"><b>${esc(x.mode)}</b><span>${esc(x.n)}</span></button>`).join('')}</div>`:''}<div class="mback"><button type="button" data-mb="1"><kbd>MENU</kbd>Zurück zur Liste</button></div></div>`;
+ $('md').scrollIntoView({block:'nearest'})}
+function showM(o){view('mv');mdepth=0;mgo(o||ms,true);scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-mt],[data-mp],[data-mi],[data-mm],[data-mb]');if(!a||!$('mv').classList.contains('on'))return;e.stopPropagation();const d=a.dataset;
+ if(d.mt!=null)return mgo({ti:+d.mt,mov:ms.mov&&MT[+d.mt].m!=null,pi:0,ii:null});
+ if(d.mp!=null)return mgo({...ms,pi:+d.mp,ii:null});
+ if(d.mi!=null)return mgo({...ms,ii:+d.mi});
+ if(d.mm!=null)return mgo({...ms,mov:d.mm==='1',pi:0,ii:null});
+ if(d.mb!=null){if(mdepth>1){history.back()}else if(ms.ii!=null)mgo({...ms,ii:null},false);else home()}},true);
+addEventListener('popstate',()=>{const o=mparse(location.hash);if(o){view('mv');ms=o;if(mdepth>0)mdepth--;mdraw()}else if($('mv').classList.contains('on')){mdepth=0;home()}});
 function showQ(){view('qv');qview();history.replaceState(null,'','#display');scrollTo(0,0)}
 function step(d){if(!cur)return;if(idx+d>cur.s.length){store.set('pos-'+cur.id,0);home();return}if(idx+d<0)return;idx+=d;draw()}
 
@@ -570,7 +655,7 @@ function find(q){
  for(const x of D){const hay=(x.k+' '+x.n).toLowerCase();let s=0;for(const t of w){if(hay.includes(t))s+=2;else if(hay.split(' ').some(h=>h.length>3&&t.startsWith(h.slice(0,4))))s+=1}if(s>bs){bs=s;best=x}}
  return best;
 }
-document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)return open(c.dataset.id,0);const t=e.target.closest('[data-tab]');if(t)return t.dataset.tab==='qv'?showQ():home();const f=e.target.closest('[data-f]');if(f){qsel=f.dataset.f;store.set('qsel',qsel);qview();$('fd').scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)return open(c.dataset.id,0);const t=e.target.closest('[data-tab]');if(t)return t.dataset.tab==='qv'?showQ():t.dataset.tab==='mv'?showM():home();const f=e.target.closest('[data-f]');if(f){qsel=f.dataset.f;store.set('qsel',qsel);qview();$('fd').scrollIntoView({block:'nearest'})}});
 $('prev').addEventListener('click',()=>step(-1));
 $('next').addEventListener('click',()=>step(1));
 $('home-btn').addEventListener('click',home);
@@ -580,7 +665,7 @@ let sx=null,sy=0;
 $('wiz').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 $('wiz').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&(!cur||h!==cur.id||!$('wiz').classList.contains('on')))open(h)});
-const h0=location.hash.slice(1);if(byId[h0])open(h0);else if(h0==='display')showQ();
+const h0=location.hash.slice(1);if(byId[h0])open(h0);else if(h0==='display')showQ();else{const mo=mparse(location.hash);if(mo){view('mv');ms=mo;mdraw()}}
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
