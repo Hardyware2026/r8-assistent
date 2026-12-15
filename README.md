@@ -1,11 +1,12 @@
-# Kamera-Assistent EOS R8 Mark II
+# Kamera-Assistenten (Canon EOS R8 Mark II und EOS 70D)
 
-Offline-Web-App: Vorhaben wählen und die Canon EOS R8 Mark II Schritt für Schritt einstellen, mit gezeichnetem Kameradisplay und Erklärung aller Felder des Schnelleinstellungsbildschirms.
+Offline-Web-Apps: Vorhaben wählen und die Kamera Schritt für Schritt einstellen, mit gezeichnetem Kameradisplay.
 
-Installieren: Seite in Chrome auf dem Handy öffnen, dann ⋮ › „App installieren“.
+Jede Kamera ist eine eigene, getrennt installierbare App (eigener Ordner, eigener Scope, eigene Manifest-id):
 
-Inhalte nach der offiziellen deutschen Bedienungsanleitung von Canon: https://cam.start.canon/de/C026/manual/html/index.html
+- EOS R8 Mark II: https://hardyware2026.github.io/r8-assistent/r8/ (Anleitung: https://cam.start.canon/de/C026/manual/html/index.html)
+- EOS 70D: https://hardyware2026.github.io/r8-assistent/70d/ (Anleitung: Canon-PDF EOS_70D_Instruction_Manual_DE.pdf)
 
-## EOS 70D
+Die Startseite https://hardyware2026.github.io/r8-assistent/ ist nur eine Auswahlseite. Die `sw.js` im Hauptordner meldet den alten Service Worker der früheren R8-Version ab.
 
-Variante für die Canon EOS 70D im Unterordner `70d/`: https://hardyware2026.github.io/r8-assistent/70d/
+Installieren: Seite in Chrome auf dem Handy öffnen, dann ⋮ › „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.
