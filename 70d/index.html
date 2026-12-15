@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EOS 70D Assistent</title>
+<meta name="claude:search" content="Offline-fähige Smartphone-App: Einstellungsassistent für die Canon EOS 70D auf Deutsch. Vorhaben wählen und Schritt für Schritt einstellen, mit nachgezeichnetem Schnelleinstellungsbildschirm, LCD-Anzeige, Sucher und allen Menü-Registerkarten. Verweise auf die Seiten der offiziellen Bedienungsanleitung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141618;--card:#1e2124;--line:#30353a;--ink:#eef0f1;--mute:#a2a8ad;--red:#e0392d;--hl:#ffd23f;--scr:#0a0b0c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.v{display:none;min-height:100%;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:560px;margin:0 auto}
+.v.on{display:flex;flex-direction:column}
+h1{font:800 32px/1.05 Archivo,system-ui,sans-serif;margin:8px 0 6px}
+.sub{color:var(--mute);margin:0 0 16px}
+form{display:flex;gap:8px}
+#q{flex:1;font:16px Inter,sans-serif;min-height:50px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#0e0f10;color:#fff}
+#q:focus{outline:none;border-color:var(--red)}
+.go{min-height:50px;padding:0 16px;border:0;border-radius:12px;background:var(--red);font-weight:600}
+#hint{color:var(--mute);font-size:14px;min-height:1.4em;margin:6px 0 4px}
+h2{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 8px}
+.list{display:grid;gap:8px}
+.it{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:left}
+.it b{display:grid;place-items:center;flex:none;width:46px;height:34px;border-radius:8px;background:#000;color:#fff;font:800 14px Archivo,sans-serif}
+.it span{flex:1}
+.it i{font-style:normal;color:var(--mute);font-size:14px}
+.foot{color:var(--mute);font-size:13px;margin-top:22px}
+.foot a{color:inherit}
+/* wizard */
+.top{display:flex;align-items:center;gap:10px}
+.back{min-width:44px;min-height:44px;border:0;background:var(--card);border-radius:12px;font-size:22px;line-height:1}
+.tt{flex:1}
+.tt b{display:block;font:800 18px/1.2 Archivo,sans-serif}
+.tt span{font-size:13px;color:var(--mute)}
+.dots{display:flex;gap:4px;margin:12px 0}
+.dots i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.dots i.d{background:var(--red)}
+.cam{background:linear-gradient(#2a2d30,#1a1c1e);border-radius:22px;padding:12px;box-shadow:inset 0 1px 0 #ffffff14,0 8px 24px #0006}
+.scr{position:relative;aspect-ratio:3/2;background:var(--scr);border-radius:8px;overflow:hidden;font-family:Inter,sans-serif;color:#fff;border:2px solid #000}
+.cap{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:8px;gap:8px}
+.body{flex:1;padding:14px 2px 8px}
+.num{font:800 15px Archivo,sans-serif;color:var(--red)}
+.st{font-size:19px;font-weight:600;line-height:1.35;margin:4px 0 8px}
+.sd{color:var(--mute);margin:0 0 10px}
+.ref{font-size:14px;color:var(--mute)}
+.ref a{color:inherit}
+kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #444;border-radius:6px;padding:0 6px;white-space:nowrap}
+.path{color:var(--hl);font-weight:600}
+.tips{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:12px}
+.tips b{font:800 16px Archivo,sans-serif}
+.tips ul{margin:6px 0 0;padding-left:18px}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;position:sticky;bottom:0;padding-top:10px;background:linear-gradient(transparent,var(--bg) 30%)}
+.nav button{min-height:56px;border-radius:14px;border:0;font-weight:600;font-size:17px}
+#prev{background:var(--card)}
+#next{background:var(--red)}
+#prev:disabled{opacity:.35}
+/* screen drawings */
+.mt{display:flex;height:16%;background:#16181a}
+.mt i{flex:1;border-right:1px solid #000;font-style:normal;font-size:10px;display:grid;place-items:center;color:#888}
+.mt i.a{flex:3.5;background:var(--red);color:#fff;font-weight:600;font-size:12px}
+.ml{padding:3% 4%;display:grid;gap:4%;height:84%;grid-template-rows:repeat(5,1fr)}
+.ml div{border-radius:4px;background:#1c1f22;display:flex;align-items:center;padding:0 3%}
+.ml div.ph::before{content:"";height:28%;width:45%;background:#2c3034;border-radius:3px}
+.ml div.ph::after{content:"";height:28%;width:18%;background:#25292c;border-radius:3px;margin-left:auto}
+.ml div.h{background:#2b2f33;outline:2px solid var(--hl);justify-content:space-between;font-size:clamp(12px,3.6vw,16px);font-weight:600;gap:8px}
+.ml div.h em{font-style:normal;color:var(--hl);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv{position:absolute;inset:0;background:linear-gradient(#5d7c96 0 45%,#7c8b6b 45% 70%,#4d5a40 70%)}
+.lv .sun{position:absolute;left:68%;top:14%;width:12%;aspect-ratio:1;border-radius:50%;background:#f4e3a1}
+.lv .hill{position:absolute;left:-10%;right:30%;top:38%;height:40%;background:#6b7a5c;border-radius:50% 50% 0 0}
+.lv .tree{position:absolute;left:30%;top:30%;width:16%;height:46%;background:radial-gradient(circle at 50% 30%,#3e5233 0 38%,transparent 39%),linear-gradient(90deg,transparent 46%,#4a3826 46% 54%,transparent 54%)}
+.af{position:absolute;left:42%;top:30%;width:16%;height:26%;border:2px solid #fff;border-radius:3px}
+.af.g{border-color:#3fd26a}.af.b{border-color:#46a0ff}
+.bar{position:absolute;left:0;right:0;bottom:0;height:20%;background:#000c;display:flex;align-items:center;justify-content:space-around;font-weight:600;font-size:clamp(11px,3.4vw,15px)}
+.bar span{padding:2px 5px;border-radius:4px}
+.bar span.h{outline:2px solid var(--hl);color:var(--hl)}
+.tl{position:absolute;left:3%;top:4%;font:800 clamp(14px,4vw,18px) Archivo,sans-serif;background:#000a;padding:1px 7px;border-radius:4px}
+.tr{position:absolute;right:3%;top:4%;font-size:12px;background:#000a;padding:2px 7px;border-radius:4px}
+.rec{color:#fff;background:var(--red)}
+.frame{position:absolute;inset:4px;border:3px solid var(--red);border-radius:6px}
+.ov{position:absolute;left:4%;right:4%;bottom:6%;background:#111e;border-radius:8px;padding:3%;display:grid;gap:6px}
+.ov .r{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:4px;align-items:center}
+.ov .r>*{font-size:clamp(9px,2.7vw,12px);text-align:center;padding:4px 2px;border-radius:4px;background:#25292d;line-height:1.15}
+.ov .r>b{background:none;color:var(--mute);font-weight:500}
+.ov .r>.h{outline:2px solid var(--hl);color:var(--hl);background:#3a3410}
+.dial{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,#2a2d30,#0c0d0e)}
+.knob{width:52%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#3a3e42 0 4deg,#2a2d30 4deg 8deg);display:grid;place-items:center;box-shadow:0 6px 0 #000,inset 0 0 0 6px #1d1f21;position:relative}
+.knob::before{content:"";position:absolute;top:-9%;left:50%;width:4%;height:12%;background:#fff;transform:translateX(-50%);border-radius:2px}
+.knob b{width:66%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#4a4e52,#2e3134);display:grid;place-items:center;font:800 clamp(22px,8vw,40px) Archivo,sans-serif;color:var(--hl)}
+.dl{position:absolute;bottom:6%;font-size:13px;color:var(--mute)}
+.sw{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,#2a2d30,#0c0d0e)}
+.sw div{display:flex;gap:6px;background:#000;padding:6px;border-radius:30px}
+.sw span{padding:10px 18px;border-radius:24px;color:#888;font-weight:600}
+.sw span.h{background:var(--hl);color:#000}
+.zm{position:absolute;left:30%;top:22%;width:40%;height:44%;border:2px solid #fff;box-shadow:0 0 0 999px #0007}
+.pk{position:absolute;left:30%;top:30%;width:16%;height:46%;outline:2px dashed #ff4fd8;border-radius:40% 40% 4px 4px}
+.tri{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,#2a2d30,#0c0d0e)}
+.tri svg{width:34%;height:auto}
+@media(prefers-reduced-motion:no-preference){.scr>*{animation:f .18s ease-out}@keyframes f{from{opacity:.3}}}
+/* Q-Bildschirm */
+.q{position:absolute;inset:0;background:#141c22;padding:3% 3% 2%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1.25fr 1fr 1fr 1fr .8fr;gap:2.2%;font-family:Archivo,Inter,sans-serif}
+.q .f{border:1.5px solid #c9ced2;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:clamp(10px,3.3vw,17px);background:#10161a;padding:0 2px;white-space:nowrap;overflow:hidden;position:relative}
+.q .f svg{height:62%;width:auto;max-width:90%}
+.q .f.mode{border:0;background:none;justify-content:flex-start;font-size:clamp(20px,7vw,34px)}
+.q .f.mode small{font-size:45%;margin-left:2px;align-self:flex-end;margin-bottom:12%}
+.q .f.iso small{font-size:45%;border:1px solid #fff;padding:0 2px;margin-right:4px;align-self:flex-start;margin-top:10%}
+.q .f.chg{border-color:var(--hl);color:var(--hl)}
+.q .f.chg svg{color:var(--hl)}
+.q .f.sel{outline:3px solid #f5a623;outline-offset:1px;z-index:1}
+.q .back{border:1.5px solid #c9ced2;border-radius:4px;background:#888;display:grid;place-items:center;color:#222;font-size:clamp(12px,3.6vw,18px)}
+.q .lab{border-radius:3px;background:#8a8d90;color:#fff;display:grid;place-items:center;font:600 clamp(11px,3.3vw,16px) Inter,sans-serif;overflow:hidden;white-space:nowrap}
+.q button.f{cursor:pointer;font-family:inherit}
+.scale{letter-spacing:-.5px;font-size:clamp(9px,2.9vw,15px)!important}
+/* Tabbar und Feldansicht */
+.tabs{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;padding-top:10px;margin-top:auto;background:linear-gradient(transparent,var(--bg) 30%)}
+.tabs button{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.tabs button.a{background:var(--ink);color:#000;border-color:var(--ink)}
+.fd{background:var(--card);border-radius:14px;padding:14px;margin-top:12px}
+.fd h3{margin:0 0 4px;font:800 21px/1.15 Archivo,sans-serif}
+.fd .how{color:var(--mute);margin:6px 0 10px;font-size:15px}
+.ops{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ops li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:10px;background:#15181b;font-size:15px}
+.ops li b{font-weight:600}
+.ops li span{color:var(--mute)}
+.ops li.cur{outline:2px solid var(--hl)}
+.ops li.cur b::after{content:" · bei dir";color:var(--hl);font-weight:500}
+.note{font-size:14px;color:var(--hl);margin-top:8px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips2 span{font-size:14px;padding:4px 10px;border-radius:999px;background:#2a2414;color:var(--hl)}
+@media(max-width:380px){.ops li{grid-template-columns:minmax(0,1fr)}}
+.ops li.ic{grid-template-columns:52px minmax(0,9.5em) minmax(0,1fr);align-items:center}
+.oi{display:grid;place-items:center;width:52px;height:40px;border:1.5px solid #c9ced2;border-radius:6px;background:#10161a;color:#fff}
+.oi svg{width:30px;height:24px}
+.oi em{font:800 12px/1.05 Archivo,Inter,sans-serif;text-align:center;font-style:normal}
+@media(max-width:380px){.ops li.ic{grid-template-columns:52px minmax(0,1fr)}.ops li.ic span{grid-column:2}}
+
+/* Kamera-Menü */
+.cm{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;font-family:Inter,sans-serif}
+.cts{display:flex;background:#1b1d1f;height:15%}
+.ct{flex:1;display:grid;place-items:center;color:var(--tc);opacity:.75;border:0;background:none;padding:0;border-right:1px solid #000}
+.ct svg{height:62%;width:auto;max-width:80%}
+.ct.a{background:var(--tc);color:#fff;opacity:1;flex:1.4}
+.cns{display:flex;align-items:center;gap:2px;height:11%;padding:0 2%;background:#000;border-bottom:2px solid var(--tc);overflow:hidden}
+.cns b{font:600 clamp(9px,2.6vw,13px) Inter,sans-serif;color:var(--tc);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn{min-width:1.5em;height:78%;display:grid;place-items:center;font:700 clamp(9px,2.6vw,13px) Inter,sans-serif;color:#9aa0a5;border:0;background:none;border-radius:2px;padding:0 2px}
+.cn.a{background:var(--tc);color:#fff}
+.cti{height:11%;display:flex;align-items:center;justify-content:center;background:#5a5f64;color:#fff;font:600 clamp(10px,2.9vw,14px) Inter,sans-serif;white-space:nowrap;overflow:hidden;padding:0 3%}
+.crs{flex:1;display:grid;grid-template-rows:repeat(6,1fr);padding:0 1.5%}
+.cr{display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-bottom:1px solid #2a2d30;background:none;color:#fff;font:500 clamp(10px,3vw,15px) Inter,sans-serif;padding:0 2.5%;text-align:left;white-space:nowrap;overflow:hidden}
+.cr span{overflow:hidden;text-overflow:ellipsis}
+.cr.a{outline:2px solid #f5a623;outline-offset:-2px;border-radius:2px}
+.cr em{font-style:normal;color:#fff;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.cr i{font-style:normal;color:#777}
+.cm.big{position:relative;inset:auto;border-radius:8px;overflow:hidden;border:2px solid #000}
+.cm.big .cts{height:46px}.cm.big .cns{height:auto;min-height:34px;flex-wrap:wrap;padding:4px 8px}.cm.big .cn{height:26px;min-width:26px;font-size:14px}.cm.big .cns b{font-size:14px;flex-basis:100%}
+.cm.big .cti{height:36px;font-size:15px}.cm.big .crs{display:block}.cm.big .cr{width:100%;min-height:48px;font-size:16px;white-space:normal}
+.mback{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.mback button{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.mback kbd{font:700 12px Inter,sans-serif;background:#fff;color:#000;border-radius:3px;padding:1px 4px;margin-right:6px}
+.mtg{display:flex;gap:6px;margin:0 0 10px}.mtg button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}.mtg button.a{background:var(--ink);color:#000}
+.md{margin-top:12px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.md h3{margin:0 0 4px;font:800 20px Archivo,sans-serif}.md .pth{color:var(--mute);font-size:14px;margin:0 0 10px}
+.md a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;margin:8px 0}
+.md .rel{display:grid;gap:6px;margin-top:8px}
+
+/* 70D */
+.q .f.ae{border:0;background:none;font-size:clamp(14px,4.4vw,22px);color:#cfd3d6}
+.q .f.tv,.q .f.av{font-size:clamp(13px,4.4vw,22px)}
+.q .f.flash svg{height:55%}
+.cts{height:17%}
+.ct{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#c9ccce;opacity:.8}
+.ct .dots{display:block;font-style:normal;font-size:7px;line-height:1;letter-spacing:1px;height:7px;color:inherit}
+.ct svg{height:52%;max-width:85%}
+.ct.a{flex:1.3;color:#fff}
+.cns{height:10%}
+.crs{grid-template-rows:repeat(7,1fr)}
+.cr em{color:#9fd0ff}
+.cm.big .cts{height:52px}.cm.big .ct svg{height:24px}.cm.big .ct .dots{font-size:9px;height:9px}
+.lcd{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,#2a2d30,#0c0d0e)}
+.lcdp{width:78%;background:#b8c3ad;color:#1b211a;border-radius:6px;padding:3% 4%;display:grid;gap:6px;font-family:Archivo,Inter,sans-serif;box-shadow:inset 0 0 0 3px #8f9a86}
+.lcdp .l1{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:clamp(18px,6vw,30px)}
+.lcdp .l1 small{font-size:40%;margin-right:3px}
+.lcdp .l2{font-size:clamp(9px,2.8vw,13px);text-align:center;font-weight:600}
+.lcdp .l3{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:clamp(11px,3.4vw,16px)}
+.lcdp svg{height:1.4em;width:auto}
+.lcdp .h{outline:2px solid #1b211a;background:#1b211a;color:#b8c3ad;border-radius:3px;padding:0 4px}
+.lcd .dl{bottom:4%}
+.vf{position:absolute;inset:0;background:#0b0d0c;display:grid;place-items:center}
+.vf svg{width:62%;height:auto;margin-top:-6%}
+.vf rect{fill:none;stroke:#5d655f;stroke-width:1}
+.vf rect.on{stroke:#ff4436;stroke-width:1.6;fill:#ff443633}
+.vf .br{fill:none;stroke:#e8ecee;stroke-width:1.4}
+.vfb{position:absolute;left:0;right:0;bottom:14%;text-align:center;color:#8be27a;font:700 clamp(11px,3.4vw,15px) Archivo,sans-serif;letter-spacing:.5px;white-space:pre}
+.vf .dl{bottom:4%}
+.vfm{position:absolute;inset:0;box-shadow:inset 0 0 0 8px #000,inset 0 0 40px 10px #000c;pointer-events:none}
+.lvl{position:absolute;left:18%;right:18%;top:48%;height:3px;background:#3fd26a;border-radius:2px}
+.lvl i{position:absolute;left:50%;top:-6px;width:3px;height:15px;background:#3fd26a}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141618">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<section class="v on" id="home">
+ <h1>Kamera-Assistent</h1>
+ <p class="sub">Canon EOS 70D. Vorhaben wählen und Schritt für Schritt einstellen.</p>
+ <form id="f"><input id="q" type="search" autocomplete="off" placeholder="Was hast du vor?"><button class="go" type="submit">Los</button></form>
+ <div id="hint" aria-live="polite"></div>
+ <div id="groups"></div>
+ <p class="foot">Nach der offiziellen deutschen <a href="https://gdlp01.c-wss.com/gds/2/0300012002/04/EOS_70D_Instruction_Manual_DE.pdf" target="_blank" rel="noopener">Bedienungsanleitung der EOS 70D</a> (PDF von Canon). Jeder Schritt verweist auf die Seite dort. Die Displays sind vereinfacht nachgezeichnet.</p>
+ <div class="tabs"><button type="button" class="a" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button></div>
+</section>
+
+<section class="v" id="qv">
+ <h1>Display erklärt</h1>
+ <p class="sub">Der Schnelleinstellungsbildschirm in den Modi P, Tv, Av, M und B: INFO-Taste drücken, bis die Aufnahmefunktionen erscheinen, dann Taste Q. Tippe ein Feld an.</p>
+ <div class="cam"><div class="scr" id="qscr"></div><div class="cap"><span>Taste Q</span><span>vereinfachte Darstellung</span></div></div>
+ <div class="fd" id="fd"></div>
+ <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" class="a" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button></div>
+</section>
+
+<section class="v" id="mv">
+ <h1>Menüs der Kamera</h1>
+ <p class="sub">Alle Registerkarten wie auf dem Display der 70D, mit Voreinstellungen. Tippe oben eine Karte und dann einen Eintrag. Im Movie-Modus (Schalter auf Movie) erscheinen Movie 1 und 2 statt Livebild 1 und 2. Mit „Zurück“ oder der Zurück-Taste deines Handys gehst du einen Schritt zurück.</p>
+ <div id="mtg" class="mtg"></div>
+ <div id="mscr"></div>
+ <div id="md"></div>
+ <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" class="a" data-tab="mv">Menüs</button></div>
+</section>
+
+<section class="v" id="wiz">
+ <div class="top"><button class="back" id="home-btn" type="button" aria-label="Zur Übersicht">‹</button><div class="tt"><b id="wt"></b><span id="wc"></span></div></div>
+ <div class="dots" id="dots"></div>
+ <div class="cam"><div class="scr" id="scr" role="img"></div><div class="cap"><span id="sl"></span><span>vereinfachte Darstellung</span></div></div>
+ <div class="body" id="body"></div>
+ <div class="nav"><button id="prev" type="button">Zurück</button><button id="next" type="button">Weiter</button></div>
+</section>
+
+<script>
+{
+const B='https://gdlp01.c-wss.com/gds/2/0300012002/04/EOS_70D_Instruction_Manual_DE.pdf';
+const LNK=p=>B+'#page='+p;
+// Verweise: [Seite der Bedienungsanleitung, Titel]. PDF-Seite = gedruckte Seite.
+const R={
+ teile:[20,'Teilebezeichnungen'],ein:[35,'Einschalten der Kamera'],wahl:[24,'Modus-Wahlrad'],grund:[44,'Grundsätzliches'],
+ lock:[48,'Multifunktionssperre'],schnell:[50,'Schnelleinstellung'],menue:[52,'Menüfunktionen'],piep:[59,'Piep-Ton'],wasser:[65,'Elektronische Wasserwaage'],
+ aplus:[72,'Automatische Motiverkennung'],ca:[78,'Kreativ-Automatik'],scn:[81,'Besondere Szene (SCN)'],portraet:[82,'Porträtaufnahmen'],
+ landsch:[83,'Landschaftsaufnahmen'],nah:[84,'Nahaufnahmen'],sportscn:[85,'Motive in Bewegung'],nachtp:[86,'Nachtporträt'],nacht:[87,'Nachtaufnahmen ohne Stativ'],
+ hdrgl:[88,'HDR-Gegenlicht'],afb:[100,'AF-Betrieb'],afber:[103,'AF-Bereich'],afsel:[105,'AF-Messfeld wählen'],mf:[110,'Manueller Fokus'],
+ drive:[111,'Betriebsart'],self:[113,'Selbstauslöser'],qual:[116,'Bildaufnahmequalität'],iso:[120,'ISO-Empfindlichkeit'],stil:[126,'Bildstil'],
+ wb:[134,'Weißabgleich'],wbk:[138,'Weißabgleichkorrektur'],wbb:[139,'Weißabgleich-Bracketing'],alo:[140,'Auto Lighting Optimizer'],nr:[141,'High ISO Rauschreduzierung'],
+ nrl:[143,'Rauschreduzierung bei Langzeitbelichtung'],tonwert:[145,'Tonwert Priorität'],p:[158,'Programmautomatik'],tv:[160,'Blendenautomatik (Tv)'],
+ av:[162,'Verschlusszeitautomatik (Av)'],m:[164,'Manuelle Belichtung'],mess:[165,'Messmethode'],korr:[167,'Belichtungskorrektur'],aeb:[168,'Belichtungsreihe (AEB)'],
+ ael:[170,'AE-Speicherung'],b:[171,'Langzeitbelichtung'],hdr:[172,'HDR-Aufnahmen'],mehrf:[175,'Mehrfachbelichtungen'],spiegel:[182,'Spiegelverriegelung'],
+ okular:[183,'Okularabdeckung'],fern:[184,'Auslösekabel und Fernbedienung'],blitz:[188,'Interner Blitz'],blitzk:[193,'Blitzbelichtungskorrektur'],
+ lv:[216,'Livebild-Aufnahmen'],lvaf:[233,'AF-Methode im Livebild'],touch:[245,'Touch-Auslöser'],lvmf:[247,'Manuell fokussieren mit Vergrößerung'],
+ movie:[252,'Movies mit automatischer Belichtung'],moviem:[256,'Movies mit manueller Belichtung'],mgr:[265,'Movie-Aufnahmegröße'],ton:[268,'Tonaufnahme'],
+ msaf:[273,'Movie-Servo-AF'],snap:[277,'Video-Schnappschüsse'],cust:[383,'Individualsteuerung'],cmode:[390,'Individual-Aufnahmemodus C'],
+ info:[394,'INFO-Taste'],menues:[408,'Menüeinstellungen (Übersicht)'],wlan:[413,'WLAN (Einstellung 3)']
+};
+const K=s=>s.replace(/\[([^\]]+)\]/g,'<kbd>$1</kbd>').replace(/\{([^}]+)\}/g,'<span class="path">$1</span>');
+const W=(m,r)=>({t:`Modus-Wahlrad auf [${m}] drehen.`,d:'Dabei die Sperrtaste in der Mitte des Wahlrads gedrückt halten.',r:r||'wahl'});
+
+// gemeinsame Bausteine
+const S={
+ on:{t:'Hauptschalter auf [ON] stellen.',d:'Der Schalter sitzt links neben dem Modus-Wahlrad.',r:'ein'},
+ movieOn:{t:'Schalter für Livebild-/Movie-Aufnahmen auf [Movie] stellen.',d:'Der Schalter sitzt rechts neben dem Sucher um die Start-/Stopptaste. Der Spiegel klappt hoch, das Bild erscheint auf dem Display. Im Menü erscheinen die Karten Movie 1 und Movie 2.',r:'movie'},
+ lvOn:{t:'Schalter für Livebild-/Movie-Aufnahmen auf [Livebild] stellen und die [Start-/Stopptaste] drücken.',d:'Das Livebild erscheint auf dem Display. Erneut drücken beendet es.',r:'lv'},
+ oneShot:{t:'AF-Betrieb auf One-Shot AF stellen: [AF-Taste] oben auf der Kamera drücken, mit dem [Hauptwahlrad] „ONE SHOT“ wählen.',d:'Vorher den Fokussierschalter am Objektiv auf AF stellen. Bei Schärfe leuchtet im Sucher der Schärfenindikator, die Schärfe bleibt gespeichert, solange du halb drückst.',r:'afb'},
+ servo:{t:'AF-Betrieb auf AI Servo AF stellen: [AF-Taste] drücken, mit dem [Hauptwahlrad] „AI SERVO“ wählen.',d:'Die Kamera führt den Fokus nach, solange der Auslöser halb gedrückt ist.',r:'afb'},
+ single:{t:'AF-Bereich auf Einzelfeld-AF stellen: [AF-Bereich-Taste] (hinter dem Auslöser) drücken, bis im Sucher ein einzelnes Feld leuchtet.',d:'Mit dem Multi-Controller verschiebst du das Feld, SET wählt das mittlere.',r:'afber'},
+ half:{t:'Auslöser halb durchdrücken, um scharfzustellen, dann ganz durchdrücken.',d:'Langsam durchdrücken verhindert Verwackeln.',r:'grund'},
+ tripod:{t:'Kamera auf ein Stativ setzen.',d:'Die Anleitung empfiehlt für Langzeit- und Nachtaufnahmen ein Stativ.',r:'b'},
+ self2:{t:'2-Sek.-Selbstauslöser wählen: [DRIVE-Taste] drücken, mit dem [Hauptwahlrad] „2 Sek.“ wählen.',d:'So löst du aus, ohne die Kamera auf dem Stativ zu berühren.',r:'self'},
+ iso:{t:'ISO einstellen: [ISO-Taste] oben drücken, mit dem [Hauptwahlrad] den Wert wählen oder AUTO.',d:'Einstellbar ist ISO 100 bis 12800 in Drittelstufen. Bei „A“ wählt die Kamera selbst.',r:'iso'},
+ iso100:{t:'Niedrige ISO wählen: [ISO-Taste] drücken, mit dem [Hauptwahlrad] ISO 100 einstellen.',d:'Wenig Rauschen und mehr Spielraum für lange Zeiten.',r:'iso'}
+};
+
+const D=[
+// ---------- FOTO ----------
+{id:'portraet',g:'Fotos',n:'Porträt mit unscharfem Hintergrund',k:'porträt portrait person gesicht bokeh hintergrund unscharf freistellen menschen frau mann kind',mode:'Av',v:[['Blende','kleinste Zahl, z. B. f/2.8'],['AF','One-Shot, Einzelfeld'],['ISO','AUTO'],['Bildstil','Porträt']],
+ lead:'Im Modus Av wählst du die Blende, die Kamera passt die Verschlusszeit an. Eine kleine Blendenzahl macht den Hintergrund weich.',
+ s:[S.on,W('Av','av'),{t:'Mit dem [Hauptwahlrad] eine möglichst kleine Blendenzahl einstellen, z. B. F2.8 oder F4.',d:'Die Anleitung zeigt: niedrige Blendenzahl, verschwommener Hintergrund. Die kleinste mögliche Zahl hängt vom Objektiv ab.',r:'av'},S.oneShot,S.single,{t:'Das AF-Messfeld mit dem [Multi-Controller] auf das Auge legen, das der Kamera am nächsten ist.',r:'afsel'},{t:'Bildstil Porträt wählen: {Menü › Aufnahme 4 › Bildstil} auf „Porträt“.',d:'Für schöne Hauttöne, das Bild wirkt weicher.',r:'stil'},S.half],
+ tips:['Großer Abstand zwischen Person und Hintergrund verstärkt die Unschärfe.','Tele-Einstellung des Zooms verwenden und den Oberkörper formatfüllend aufnehmen.','Einfacher, dunkler Hintergrund hebt die Person hervor.'],
+ alt:['einfach','Lieber vollautomatisch? Nimm SCN › Porträt.']},
+{id:'einfach',g:'Fotos',n:'Porträt ganz einfach (SCN)',k:'porträt automatik einfach anfänger scn szene',mode:'SCN',v:[['Szene','Porträt'],['Betriebsart','Reihe langsam'],['AF','automatisch'],['Blitz','automatisch']],
+ lead:'Der Modus Porträt unter SCN verwischt den Hintergrund und macht Haut und Haar weicher. Die Kamera übernimmt die Werte.',
+ s:[S.on,W('SCN','scn'),{t:'[Q-Taste] drücken, oben links das Szenensymbol wählen und mit dem [Hauptwahlrad] „Porträt“ einstellen.',d:'Mit SET öffnet sich alternativ eine Liste aller Szenen.',r:'scn'},{t:'Auf das Gesicht scharfstellen: Auslöser halb drücken, das AF-Messfeld auf dem Gesicht muss aufleuchten.',r:'portraet'},{t:'Auslöser ganz durchdrücken. Gedrückt halten macht eine Serie mit ca. 3 Bildern pro Sekunde.',r:'portraet'}],
+ tips:['Teleobjektiv oder Tele-Ende des Zooms verwenden.','Bei Nahaufnahmen des Gesichts auf die Augen fokussieren.']},
+{id:'sport',g:'Fotos',n:'Sport und Action, Serienbilder',k:'sport action bewegung schnell serie serienbild läufer fußball auto fahrzeug motorrad rennen kinder spielen',mode:'Tv',v:[['Zeit','z. B. 1/1000 s'],['AF','AI Servo, Zone'],['Betriebsart','Reihe schnell, ca. 7 B/s'],['ISO','AUTO']],
+ lead:'Im Modus Tv bestimmst du die Verschlusszeit. Kurze Zeiten frieren Bewegung ein, AI Servo AF führt den Fokus nach.',
+ s:[S.on,W('Tv','tv'),{t:'Mit dem [Hauptwahlrad] eine kurze Verschlusszeit einstellen, z. B. 1/1000.',d:'In der Anleitung friert 1/2000 s eine Bewegung ein, 1/30 s verwischt sie.',r:'tv'},S.iso,S.servo,{t:'AF-Bereich auf Zonen-AF stellen: [AF-Bereich-Taste] drücken, dann die [AF-Bereich-Taste] erneut drücken, bis eine Zone leuchtet.',d:'Mehrere Felder erfassen das Motiv leichter. Mit dem Multi-Controller wählst du die Zone.',r:'afber'},{t:'Betriebsart Reihenaufnahme schnell wählen: [DRIVE-Taste] drücken, mit dem [Hauptwahlrad] „Reihenaufnahme mit hoher Geschwindigkeit“ wählen.',d:'Bis ca. 7 Bilder pro Sekunde, solange du den Auslöser gedrückt hältst.',r:'drive'},{t:'Motiv anvisieren, Auslöser halb drücken, mitziehen und ganz durchdrücken.',r:'afb'}],
+ tips:['Blinkt der kleinste Blendenwert im Sucher, ist es zu dunkel: längere Zeit oder höhere ISO.','Ohne Einstellen: SCN › Sport.'],
+ alt:['tiere','Scheue Tiere oder Vögel? Siehe Tiere und Vögel.']},
+{id:'tiere',g:'Fotos',n:'Tiere und Vögel',k:'tier tiere vogel vögel hund katze pferd wildlife zoo haustier leise',mode:'Tv',v:[['Zeit','z. B. 1/1000 s'],['AF','AI Servo, Einzelfeld'],['Betriebsart','Leise Reihenaufnahme'],['ISO','AUTO']],
+ lead:'Kurze Zeit gegen Bewegungsunschärfe, ein einzelnes AF-Feld für das Auge des Tiers und eine leise Serie, die scheue Tiere weniger stört.',
+ s:[S.on,W('Tv','tv'),{t:'Mit dem [Hauptwahlrad] eine kurze Zeit wählen, z. B. 1/1000.',r:'tv'},S.iso,S.servo,S.single,{t:'Leise Reihenaufnahme wählen: [DRIVE-Taste] drücken, mit dem [Hauptwahlrad] „Leise Reihenaufnahme“ wählen.',d:'Max. ca. 3 Bilder pro Sekunde mit weniger Auslösegeräusch.',r:'drive'},{t:'AF-Messfeld mit dem [Multi-Controller] auf das Auge oder den Kopf des Tiers legen und auslösen.',r:'afsel'}],
+ tips:['Die 70D hat keine Tiererkennung. Das manuell gewählte Feld ist der Startpunkt für AI Servo AF.','Durch den Sucher zu fotografieren ist schneller als mit dem Livebild.']},
+{id:'landschaft',g:'Fotos',n:'Landschaft, alles scharf',k:'landschaft berge natur weit schärfentiefe alles scharf architektur stadt horizont',mode:'Av',v:[['Blende','hohe Zahl, z. B. f/11'],['ISO','100'],['Bildstil','Landschaft'],['Hilfe','Wasserwaage']],
+ lead:'Eine hohe Blendenzahl vergrößert die Schärfentiefe, Vorder- und Hintergrund werden scharf.',
+ s:[S.on,W('Av','av'),{t:'Mit dem [Hauptwahlrad] eine hohe Blendenzahl einstellen, z. B. F11.',d:'Die Anleitung zeigt F32 als Beispiel für scharfen Vorder- und Hintergrund.',r:'av'},S.iso100,S.oneShot,{t:'Bildstil Landschaft wählen: {Menü › Aufnahme 4 › Bildstil} auf „Landschaft“.',d:'Für leuchtende Blau- und Grüntöne in scharfen Bildern.',r:'stil'},{t:'Horizont gerade halten: [INFO-Taste] drücken, bis die elektronische Wasserwaage erscheint.',d:'Im Sucher geht es mit {Menü › Aufnahme 1 › Wasserwaage} auf „Einblenden“.',r:'wasser'},S.half],
+ tips:['Blinkt die Verschlusszeit, Blende oder ISO anpassen.','Mit der Schärfentiefe-Prüftaste vorne am Objektivbajonett siehst du die Schärfe vorab.'],
+ alt:['gegenlicht','Heller Himmel, dunkler Vordergrund? Siehe HDR-Modus.']},
+{id:'nachthand',g:'Fotos',n:'Nachtaufnahme ohne Stativ',k:'nacht abend dunkel stadt lichter ohne stativ freihand',mode:'SCN',v:[['Szene','Nachtaufn. ohne Stativ'],['Bilder','4 werden kombiniert'],['RAW','nicht möglich'],['Halt','ruhig']],
+ lead:'Die Kamera nimmt vier Bilder auf und legt sie zu einem hellen Bild mit weniger Verwacklung zusammen.',
+ s:[S.on,W('SCN','scn'),{t:'[Q-Taste] drücken, oben links das Szenensymbol wählen und mit dem [Hauptwahlrad] „Nachtaufnahme ohne Stativ“ einstellen.',r:'nacht'},{t:'Kamera fest und ruhig halten, scharfstellen und auslösen.',d:'Bis alle vier Aufnahmen verarbeitet sind, zeigt die Kamera „buSY“.',r:'nacht'}],
+ tips:['Personen mit aufs Bild? Über die Q-Taste „Blitz ein“ wählen, die Person muss bis zur vierten Aufnahme stillhalten.','Lichtpunkte im Livebild schwer scharfzustellen? Objektiv auf MF stellen.'],
+ alt:['langzeit','Mit Stativ geht mehr: siehe Langzeitbelichtung.']},
+{id:'langzeit',g:'Fotos',n:'Langzeitbelichtung, Feuerwerk, Sterne',k:'langzeit langzeitbelichtung feuerwerk sterne astro milchstraße bulb b nacht stativ lichtspuren',mode:'B',v:[['Blende','frei wählbar'],['Zeit','so lange gedrückt'],['ISO','fest (AUTO = 400)'],['Auslöser','Kabel RS-60E3']],
+ lead:'Im Modus B bleibt der Verschluss offen, solange der Auslöser ganz durchgedrückt ist. Mit Auslösekabel oder Fernbedienung wackelt nichts.',
+ s:[S.on,S.tripod,W('B','b'),{t:'Mit dem [Hauptwahlrad] die Blende einstellen.',r:'b'},{t:'ISO festlegen: [ISO-Taste] drücken, mit dem [Hauptwahlrad] einen Wert wählen.',d:'Bei ISO AUTO nutzt die Kamera im Modus B ISO 400.',r:'iso'},{t:'Fokussierschalter am Objektiv auf MF stellen und mit dem Entfernungsring scharfstellen.',d:'Bei Dunkelheit am besten im Livebild mit Vergrößerung auf einen hellen Stern oder ein Licht.',r:'mf'},{t:'Rauschreduzierung einschalten: {Menü › Aufnahme 4 › Rauschred. bei Langzeitbel.} auf „Auto“.',d:'Wirkt ab 1 Sekunde. Danach rechnet die Kamera etwa so lange wie die Belichtung gedauert hat.',r:'nrl'},{t:'Auslösekabel RS-60E3 an der Fernbedienungsbuchse anschließen.',d:'Ohne Kabel: Fernbedienung RC-6 und den Selbstauslöser 2 Sek./Fernsteuerung.',r:'fern'},{t:'Auslöser am Kabel ganz durchdrücken und so lange halten, wie belichtet werden soll.',d:'Die verstrichene Zeit steht oben auf der LCD-Anzeige.',r:'b'}],
+ tips:['Nicht in die Sonne oder starke Lichtquellen richten.','Damit kein Licht durch den Sucher fällt, die Okularabdeckung am Trageriemen aufsetzen.','Gegen Spiegelvibrationen hilft {Aufnahme 2 › Spiegelverriegelung}.']},
+{id:'wasser',g:'Fotos',n:'Bewegung verwischen (Wasser, Mitzieher)',k:'wasser wasserfall fluss verwischen bewegungsunschärfe seidig dynamik mitzieher schwenken',mode:'Tv',v:[['Zeit','lang, z. B. 1/15 s'],['ISO','100'],['AF','One-Shot'],['Halt','Stativ']],
+ lead:'Lange Verschlusszeiten lassen Bewegtes weich verlaufen, das Bild wirkt dynamischer.',
+ s:[S.on,S.tripod,W('Tv','tv'),{t:'Mit dem [Hauptwahlrad] eine lange Verschlusszeit wählen, z. B. 1/15 oder 0"5.',d:'Die Anleitung zeigt 1/30 s als Beispiel für verwischte Bewegung. Anzeige 0"5 = 0,5 Sek.',r:'tv'},S.iso100,S.oneShot,S.self2,S.half],
+ tips:['Blinkt der höchste Blendenwert, ist es zu hell: kürzere Zeit oder ein ND-Filter.','Für Mitzieher die Kamera mit dem Motiv schwenken und dabei auslösen, etwa bei 1/30.']},
+{id:'makro',g:'Fotos',n:'Nahaufnahme, Blumen, Makro',k:'makro nah nahaufnahme blume insekt detail klein produkt fokus manuell',mode:'Av',v:[['Blende','z. B. f/8'],['Fokus','MF + Lupe'],['Auslöser','2 Sek.'],['Extra','Spiegelverriegelung']],
+ lead:'Für kleine Motive ganz nah heran, im Livebild vergrößern und sauber von Hand fokussieren.',
+ s:[S.on,S.tripod,W('Av','av'),{t:'Mit dem [Hauptwahlrad] eine mittlere Blende wählen, z. B. F8.',r:'av'},S.lvOn,{t:'Fokussierschalter am Objektiv auf MF stellen.',r:'lvmf'},{t:'[Vergrößerungstaste] drücken, Rahmen mit dem [Multi-Controller] auf das Motiv schieben, erneut drücken für 5- oder 10-fach.',r:'lvmf'},{t:'Mit dem Entfernungsring scharfstellen.',r:'lvmf'},S.self2,S.half],
+ tips:['Den Mindestabstand des Objektivs beachten. Gemessen wird ab der Bildebenen-Markierung oben an der Kamera.','Einfacher Hintergrund hebt kleine Motive ab.'],
+ alt:['einfachnah','Ohne Technik: SCN › Nahaufnahme.']},
+{id:'einfachnah',g:'Fotos',n:'Nahaufnahme ganz einfach (SCN)',k:'nahaufnahme einfach blume automatik scn',mode:'SCN',v:[['Szene','Nahaufnahme'],['Zoom','Tele-Ende'],['Abstand','so nah wie möglich'],['Hintergrund','ruhig']],
+ lead:'Der Modus Nahaufnahme unter SCN stellt alles für kleine Motive wie Blumen ein.',
+ s:[S.on,W('SCN','scn'),{t:'[Q-Taste] drücken, oben links das Szenensymbol wählen und mit dem [Hauptwahlrad] „Nahaufnahme“ einstellen.',r:'nah'},{t:'So nah heran, wie das Objektiv erlaubt, beim Zoom die Tele-Einstellung nutzen.',d:'Blinkt der Schärfenindikator, bist du zu nah.',r:'nah'},S.half]},
+{id:'gruppe',g:'Fotos',n:'Gruppenfoto mit mir selbst (Selbstauslöser)',k:'gruppe gruppenfoto selbstauslöser selfie familie ich mit drauf timer',mode:'P',v:[['Modus','P'],['Betriebsart','10 Sek.'],['AF','One-Shot'],['Halt','Stativ']],
+ lead:'Mit dem 10-Sekunden-Selbstauslöser bleibt Zeit, dich ins Bild zu stellen.',
+ s:[S.on,S.tripod,W('P','p'),S.oneShot,{t:'Selbstauslöser 10 Sek. wählen: [DRIVE-Taste] drücken, mit dem [Hauptwahlrad] „10 Sek.“ wählen.',r:'self'},{t:'Auf eine Person scharfstellen, die etwa so weit weg steht wie du später.',d:'Oder auf einen Gegenstand an deinem späteren Platz.',r:'self'},{t:'Okularabdeckung vom Trageriemen auf den Sucher setzen.',d:'Sonst kann Licht durch den Sucher die Belichtung verfälschen.',r:'okular'},{t:'Auslöser ganz durchdrücken und ins Bild gehen.',d:'Zwei Sekunden vor der Aufnahme leuchtet die Lampe dauerhaft und der Signalton wird schneller.',r:'self'}],
+ tips:['Abbrechen: [DRIVE-Taste] drücken.','Danach das Bild in der Wiedergabe auf Schärfe prüfen.','Mit der Fernbedienung RC-6 kannst du auch aus dem Bild heraus auslösen.']},
+{id:'gegenlicht',g:'Fotos',n:'Gegenlicht und starke Kontraste (HDR)',k:'gegenlicht kontrast hdr sonne himmel fenster schatten lichter',mode:'Av',v:[['HDR','Dynamikbereich Auto'],['Qualität','nur JPEG'],['AEB','aus'],['Ergebnis','ein fertiges Bild']],
+ lead:'Für helle Himmel und dunkle Schatten zugleich: Der HDR-Modus macht drei Aufnahmen und setzt sie in der Kamera zu einem JPEG zusammen.',
+ s:[S.on,W('Av','hdr'),{t:'Falls eine Belichtungsreihe (AEB) eingestellt ist, zuerst ausschalten: {Menü › Aufnahme 3 › Beli.korr./AEB}, mit dem [Hauptwahlrad] den Bereich wieder auf eine Markierung zusammenziehen.',d:'Mit AEB, Weißabgleich-Bracketing, Multi-Shot-Rauschreduzierung, Mehrfachbelichtung oder Langzeitbelichtung lässt sich der HDR-Modus nicht wählen.',r:'hdr'},{t:'Bildqualität auf JPEG stellen: {Menü › Aufnahme 1 › Bildqualität}, RAW mit dem [Hauptwahlrad] auf „–“.',d:'Bei RAW oder RAW+JPEG ist der HDR-Modus gesperrt.',r:'qual'},{t:'{Menü › Aufnahme 4 › HDR-Modus} öffnen und „Dynbereich einst.“ auf „Auto“ stellen.',d:'Höhere Werte (±1, ±2, ±3) ergeben einen größeren Dynamikbereich.',r:'hdr'},{t:'„HDR fortsetzen“ wählen: „Nur 1 Aufn.“ oder „Jede Aufn.“.',d:'Bei „Nur 1 Aufn.“ schaltet sich der HDR-Modus nach dem Bild wieder ab.',r:'hdr'},{t:'„Auto Bildabgleich“ auf „Aktivieren“ für Aufnahmen aus der Hand, mit Stativ auf „Deaktivieren“.',r:'hdr'},{t:'Auslöser ganz durchdrücken. Die Kamera macht drei Bilder und speichert das HDR-Bild.',r:'hdr'}],
+ alt:['belreihe','Lieber selbst am Computer zusammensetzen? Zur Belichtungsreihe (AEB)'],
+ tips:['Ruhig halten oder Stativ nutzen.','Ohne Einstellen: SCN › HDR-Gegenlicht.','Die drei Einzelbilder werden nicht gespeichert.']},
+{id:'belreihe',g:'Fotos',n:'Belichtungsreihe (AEB) bei starken Kontrasten',k:'belichtungsreihe aeb bracketing gegenlicht kontrast hdr computer lightroom spreizen',mode:'Av',v:[['AEB','±1 (z. B.)'],['HDR-Modus','aus'],['Betriebsart','Reihe'],['Ergebnis','drei Bilder']],
+ lead:'Drei Bilder mit unterschiedlicher Helligkeit, die du später am Computer zu einem HDR-Bild zusammensetzt oder aus denen du das beste aussuchst.',
+ s:[S.on,W('Av','aeb'),{t:'Falls der HDR-Modus eingeschaltet ist, zuerst ausschalten: {Menü › Aufnahme 4 › HDR-Modus} auf „HDR deaktiv.“.',d:'Solange der HDR-Modus aktiv ist, lässt sich AEB nicht einstellen.',r:'hdr'},{t:'{Menü › Aufnahme 3 › Beli.korr./AEB} öffnen und mit dem [Hauptwahlrad] die Markierungen spreizen, z. B. auf ±1.',d:'Mit ◀ ▶ verschiebst du die ganze Reihe heller oder dunkler. SET übernimmt.',r:'aeb'},{t:'Betriebsart Reihenaufnahme wählen: [DRIVE-Taste] drücken, mit dem [Hauptwahlrad] eine Reihenaufnahme wählen.',d:'Dann macht ein langer Druck alle drei Bilder: normal, dunkler, heller. Bei Einzelbild drückst du dreimal.',r:'aeb'},{t:'Auslöser ganz durchdrücken und gedrückt halten, bis drei Bilder gemacht sind.',r:'aeb'}],
+ alt:['gegenlicht','Lieber ein fertiges Bild aus der Kamera? Zum HDR-Modus'],
+ tips:['AEB schaltet sich nicht von allein ab. Ausschalten: Bereich wieder auf eine Markierung stellen, oder Kamera ausschalten.','Mit Blitz und Langzeitbelichtung geht AEB nicht.','Stativ hilft, damit die drei Bilder deckungsgleich sind.']},
+{id:'blitz',g:'Fotos',n:'Mit dem eingebauten Blitz aufhellen',k:'blitz interner blitz aufhellen schatten innen dunkel gesicht gegenlicht fill flash',mode:'P',v:[['Blitz','Taste mit Blitzsymbol'],['Korrektur','z. B. −1'],['Reichweite','ca. 1–4 m bei ISO 100–400'],['Rote Augen','optional']],
+ lead:'Der eingebaute Blitz hellt Gesichter auf, etwa im Schatten oder bei Gegenlicht. Mit der Blitzbelichtungskorrektur wirkt er natürlicher.',
+ s:[S.on,W('P','p'),{t:'[Blitztaste] (Blitzsymbol, vorne neben dem Blitzgehäuse) drücken, der Blitz klappt aus.',d:'In P, Tv, Av, M und B klappst du den Blitz selbst aus. Zum Einklappen mit dem Finger herunterdrücken.',r:'blitz'},{t:'Blitzbelichtungskorrektur einstellen: [Q-Taste] drücken, das Feld mit Blitzsymbol wählen und mit dem [Schnellwahlrad] z. B. auf −1 stellen.',d:'Minus macht den Blitz schwächer und natürlicher, Plus stärker.',r:'blitzk'},{t:'Gegen rote Augen: {Menü › Aufnahme 2 › R.Aug. Ein/Aus} auf „Aktiv“.',r:'blitz'},S.half],
+ tips:['Mindestens 1 m Abstand halten und die Gegenlichtblende abnehmen, sonst wird der untere Bildteil dunkel.','Im Modus P wählt die Kamera mit Blitz 1/60 bis 1/250 Sek.']},
+{id:'leise',g:'Fotos',n:'Leise fotografieren',k:'leise lautlos still geräuschlos kirche hochzeit theater konzert diskret piep',mode:'Av',v:[['Betriebsart','Leise Einzelaufnahme'],['Piep-Ton','Deaktivieren'],['Blitz','aus'],['Livebild','Leise LV-Aufnahme']],
+ lead:'Die 70D hat einen Spiegel, ganz lautlos geht es nicht. Leise Betriebsarten und ein abgeschalteter Piep-Ton machen sie aber deutlich unauffälliger.',
+ s:[S.on,W('Av','av'),{t:'Leise Einzelaufnahme wählen: [DRIVE-Taste] drücken, mit dem [Hauptwahlrad] „Geräuschlose Einzelbildaufnahme“ wählen.',d:'Für Serien gibt es die leise Reihenaufnahme mit max. ca. 3 Bildern pro Sekunde.',r:'drive'},{t:'Piep-Ton abschalten: {Menü › Aufnahme 1 › Piep-Ton} auf „Deaktivieren“.',r:'piep'},{t:'Blitz eingeklappt lassen.',d:'In den Kreativ-Programmen klappt der Blitz nur aus, wenn du die Blitztaste drückst.',r:'blitz'},S.half],
+ tips:['Im Livebild ist es mit {Livebild 2 › Leise LV-Aufnahme} „Modus 1“ noch etwas leiser.']},
+{id:'heller',g:'Fotos',n:'Bild heller oder dunkler machen',k:'heller dunkler belichtung korrektur zu hell zu dunkel überbelichtet unterbelichtet',mode:'Av',v:[['Modus','P, Tv, Av'],['Rad','Schnellwahlrad'],['Bereich','±5 Stufen'],['Bleibt','bis zurückgestellt']],
+ lead:'Mit der Belichtungskorrektur verschiebst du die Helligkeit gegenüber der Kameramessung.',
+ s:[{t:'Kreativ-Programm nutzen: P, Tv oder Av.',d:'Im Modus M wirkt die Korrektur nur mit ISO AUTO.',r:'korr'},{t:'Auslöser halb drücken und die Belichtungsstufenanzeige im Sucher ansehen.',r:'korr'},{t:'[Schnellwahlrad] drehen: nach rechts heller, nach links dunkler.',d:'Dreht sich nichts? Den Schalter LOCK unter dem Schnellwahlrad nach unten schieben.',r:'korr'},{t:'Auslösen und das Bild prüfen. Zum Zurücksetzen die Markierung wieder auf die Mitte drehen.',d:'Mehr als ±3 Stufen geht über die Q-Taste oder {Aufnahme 3 › Beli.korr./AEB}.',r:'korr'}],
+ tips:['Bei hellen Motiven wie Schnee eher Plus, bei dunklen eher Minus.','Auto Lighting Optimizer kann ein absichtlich dunkles Bild wieder aufhellen. Dann in {Aufnahme 3} auf „Aus“ stellen.']},
+{id:'farben',g:'Fotos',n:'Farben stimmen nicht (Weißabgleich)',k:'farbe farben weißabgleich gelbstich blaustich kunstlicht warm kalt kelvin',mode:'P',v:[['WB','AWB oder Lichtquelle'],['Kunstlicht','ca. 3200 K'],['Tageslicht','ca. 5200 K'],['Schatten','ca. 7000 K']],
+ lead:'Der Weißabgleich sorgt dafür, dass Weiß auch weiß aussieht.',
+ s:[{t:'Kreativ-Programm wählen, z. B. P. In den Automatik-Modi stellt die Kamera AWB fest ein.',r:'wb'},{t:'{Menü › Aufnahme 3 › Weißabgleich} öffnen.',d:'Schneller: [Q-Taste] drücken und das Feld AWB wählen.',r:'wb'},{t:'Die passende Lichtquelle wählen: Tageslicht, Schatten, Wolkig, Kunstlicht, Leuchtstoff oder Blitz.',d:'Kunstlicht ca. 3200 K, Leuchtstoff ca. 4000 K, Tageslicht ca. 5200 K, Wolkig ca. 6000 K, Schatten ca. 7000 K.',r:'wb'},{t:'Für exakte Farben: ein weißes Blatt formatfüllend fotografieren und unter {Aufnahme 3 › Manueller Weißabgleich} als Vorlage wählen. Danach Weißabgleich auf das Symbol für Manuell stellen.',r:'wb'}],
+ tips:['Fein nachkorrigieren: {Aufnahme 3 › WB-Shift/Bkt.}.','Bei RAW kannst du den Weißabgleich später noch frei ändern.']},
+{id:'raw',g:'Fotos',n:'Beste Bildqualität (RAW)',k:'raw qualität bildqualität jpeg nachbearbeitung lightroom dateiformat cr2',mode:'—',v:[['RAW','RAW (20 M)'],['JPEG','optional L Fein'],['Software','Digital Photo Professional'],['Endung','.CR2']],
+ lead:'RAW speichert die Rohdaten des Sensors für die spätere Bearbeitung am Computer.',
+ s:[{t:'{Menü › Aufnahme 1 › Bildqualität} öffnen.',r:'qual'},{t:'Mit dem [Hauptwahlrad] „RAW“ wählen (M-RAW und S-RAW sind kleiner).',r:'qual'},{t:'Mit ◀ ▶ zusätzlich eine JPEG-Größe wählen oder auf „–“ lassen.',d:'Bei RAW + JPEG entstehen zwei Dateien mit gleicher Nummer: .CR2 und .JPG.',r:'qual'},{t:'Mit [SET] übernehmen.',r:'qual'}],
+ tips:['In SCN › Nachtaufnahme ohne Stativ und HDR-Gegenlicht sowie im HDR-Modus gibt es kein RAW.','RAW-Bilder lassen sich in der Kamera unter {Wiedergabe 1 › RAW-Bildbearbeitung} in JPEG umwandeln.']},
+{id:'mehrfach',g:'Fotos',n:'Mehrfachbelichtung',k:'mehrfachbelichtung doppelbelichtung mehrere bilder übereinander kreativ mond',mode:'Av',v:[['Belichtungen','2 bis 9'],['Steuerung','Additiv / Durchschnitt …'],['Livebild','zeigt Vorschau'],['Bleibt','Nur 1 Bild / fortsetzen']],
+ lead:'Zwei bis neun Aufnahmen werden in der Kamera zu einem Bild übereinandergelegt, etwa für Mond und Landschaft.',
+ s:[S.on,W('Av','mehrf'),{t:'{Menü › Aufnahme 4 › Mehrfachbelichtg.} öffnen und „Mehrfachbelichtg.“ auf „Aktivieren“.',r:'mehrf'},{t:'„Mehrfachbel. Strg“ wählen, z. B. „Durchschnitt“, damit das Bild nicht zu hell wird. Bei „Additiv“ die Einzelbilder dunkler belichten.',r:'mehrf'},{t:'„Anzahl Belichtg.“ einstellen, z. B. 2.',r:'mehrf'},S.lvOn,{t:'Erste Aufnahme machen, dann die nächste. Im Livebild siehst du die bisherigen Bilder überlagert.',r:'mehrf'}],
+ tips:['Mit eingeschaltetem WLAN, HDR-Modus oder Weißabgleich-Bracketing ist keine Mehrfachbelichtung möglich.']},
+// ---------- VIDEO ----------
+{id:'videofhd',g:'Video',n:'Full-HD-Video aufnehmen',k:'video film movie hd full hd filmen aufnehmen clip vlog',mode:'P',v:[['Größe','1920x1080, 25 B/s (PAL)'],['AF','Movie-Servo-AF'],['Fokus','Gesicht+Verfolgung'],['Ton','Automatisch']],
+ lead:'Einfacher Weg zum Full-HD-Film mit automatischer Belichtung und Dauerfokus.',
+ s:[S.on,W('P','movie'),S.movieOn,{t:'{Menü › Movie 2 › Movie-Aufn.größe}: „1920x1080“ mit 25 Bildern/s wählen (bei Videosystem PAL).',d:'IPB ergibt kleinere Dateien, ALL-I eignet sich besser zum Schneiden.',r:'mgr'},{t:'{Menü › Movie 1 › Movie-Servo-AF} auf „Aktivieren“.',d:'Die Kamera hält das Motiv durchgehend scharf, auch ohne halb zu drücken.',r:'msaf'},{t:'{Menü › Movie 1 › AF-Methode} auf „Gesicht+Verfolg.“ stellen.',d:'Ein Gesicht wird erkannt und verfolgt. Antippen auf dem Display wählt ein anderes Motiv.',r:'lvaf'},{t:'Aufnahme starten: [Start-/Stopptaste] drücken. Erneut drücken beendet die Aufnahme.',d:'Während der Aufnahme steht oben rechts ein roter Punkt.',r:'movie'}],
+ tips:['Eine Aufnahme dauert höchstens 29 Min. 59 Sek.','Objektivgeräusche nimmt das eingebaute Mikrofon mit auf. Ein externes Mikrofon hilft, STM-Objektive sind leiser.'],
+ alt:['videom','Mehr Kontrolle über den Look? Video manuell belichten.']},
+{id:'videom',g:'Video',n:'Video mit manueller Belichtung',k:'video manuell belichtung filmlook verschlusszeit blende iso cinematic m',mode:'M',v:[['Zeit','z. B. 1/50 s'],['Blende','Schnellwahlrad'],['ISO','ISO-Taste'],['AF','Movie-Servo-AF']],
+ lead:'Verschlusszeit, Blende und ISO bleiben fest, die Helligkeit springt nicht.',
+ s:[S.on,W('M','moviem'),S.movieOn,{t:'ISO einstellen: [ISO-Taste] drücken und mit dem [Hauptwahlrad] einen Wert wählen.',d:'Bei AUTO regelt die Kamera ISO 100 bis 6400 selbst.',r:'moviem'},{t:'Verschlusszeit mit dem [Hauptwahlrad], Blende mit dem [Schnellwahlrad] einstellen.',d:'Bei 25 B/s sind 1/30 bis 1/4000 möglich, 1/50 wirkt natürlich. Halb drücken zeigt die Belichtungsstufe.',r:'moviem'},{t:'Aufnahme starten: [Start-/Stopptaste] drücken.',r:'movie'}],
+ tips:['Werte während der Aufnahme nicht ändern, sonst springt die Belichtung und das Drehgeräusch wird aufgenommen.','Bei Leuchtstoff- oder LED-Licht kann eine andere Verschlusszeit Flackern verursachen.']},
+{id:'snap',g:'Video',n:'Video-Schnappschüsse (Kurzclips)',k:'video schnappschuss kurz clip album reise highlights 2 4 8 sekunden',mode:'P',v:[['Länge','2, 4 oder 8 Sek.'],['Album','neu oder anhängen'],['Größe','Full HD'],['Ton','ja']],
+ lead:'Die Kamera nimmt kurze Clips gleicher Länge auf und hängt sie zu einem Album aneinander, etwa für die Höhepunkte einer Reise.',
+ s:[S.on,W('P','snap'),S.movieOn,{t:'{Menü › Movie 2 › Video-Schnappschuss} auf „Aktivieren“.',r:'snap'},{t:'„Albumeinstellungen“: „Neues Album erstellen“ und eine Länge wählen, z. B. 4 Sek.',r:'snap'},{t:'[Start-/Stopptaste] drücken. Nach der eingestellten Zeit stoppt die Aufnahme von selbst, danach Clip speichern.',r:'snap'}],
+ tips:['Weitere Clips hängst du mit „Vorhandenem Album hinzufügen“ an.']},
+// ---------- TECHNIK ----------
+{id:'manuell',g:'Technik',n:'Ganz manuell fotografieren (M)',k:'manuell m alles selbst zeit blende iso belichtungsmesser',mode:'M',v:[['Zeit','Hauptwahlrad'],['Blende','Schnellwahlrad'],['ISO','fest oder AUTO'],['Kontrolle','Belichtungsskala']],
+ lead:'Du stellst Zeit und Blende selbst ein und richtest dich nach der Belichtungsstufenanzeige.',
+ s:[S.on,W('M','m'),S.iso,{t:'Verschlusszeit mit dem [Hauptwahlrad], Blende mit dem [Schnellwahlrad] einstellen.',d:'Dreht sich das Schnellwahlrad nicht, den Schalter LOCK nach unten schieben.',r:'m'},{t:'Halb drücken: Die Markierung auf der Skala zeigt die Abweichung vom Standardwert. Auf die Mitte bringen oder bewusst abweichen.',r:'m'},S.half],
+ tips:['Mit ISO AUTO passt die Kamera die ISO an, die Belichtung stimmt dann trotz M meist von selbst.','Die AE-Speicherungstaste (Sternchen) speichert bei ISO AUTO die ISO.']},
+{id:'mf',g:'Technik',n:'Manuell scharfstellen',k:'manuell fokus mf scharfstellen autofokus klappt nicht lupe vergrößerung',mode:'MF',v:[['Fokus','MF am Objektiv'],['Hilfe','Livebild-Lupe'],['Lupe','5x / 10x'],['Prüfen','Schärfenindikator']],
+ lead:'Wenn der Autofokus nicht greift, im Livebild vergrößern und von Hand scharfstellen.',
+ s:[{t:'Fokussierschalter am Objektiv auf MF stellen.',r:'mf'},S.lvOn,{t:'[Vergrößerungstaste] drücken, mit dem [Multi-Controller] den Rahmen verschieben, erneut drücken für 5x oder 10x.',r:'lvmf'},{t:'Mit dem Entfernungsring scharfstellen, dann nochmals [Vergrößerungstaste] für die Gesamtansicht.',r:'lvmf'},S.half],
+ tips:['Auch durch den Sucher hilft der Schärfenindikator: Halb drücken, er leuchtet, sobald das aktive Feld scharf ist.']},
+{id:'livebild',g:'Technik',n:'Mit dem Display fotografieren (Livebild, Touch)',k:'livebild live view display bildschirm touch antippen auslösen dreh display klappdisplay bodennah über kopf',mode:'P',v:[['Schalter','Livebild'],['AF','Gesicht+Verfolg.'],['Touch','Touch-Auslöser'],['Display','dreh- und schwenkbar']],
+ lead:'Mit dem schwenkbaren Display fotografierst du bodennah oder über Kopf. Antippen stellt scharf und löst auf Wunsch aus.',
+ s:[S.on,S.lvOn,{t:'{Menü › Livebild 1 › AF-Methode} auf „Gesicht+Verfolg.“ stellen.',d:'„FlexiZone - Single“ eignet sich, wenn du eine genaue Stelle wählen willst.',r:'lvaf'},{t:'{Menü › Livebild 1 › Touch-Auslöser} auf „Aktiv“.',d:'Oder unten links im Livebild auf das Symbol für den Touch-Auslöser tippen.',r:'touch'},{t:'Auf das Motiv tippen: Die Kamera stellt scharf und löst aus.',r:'touch'}],
+ tips:['Das Display lässt sich ausklappen und drehen, das schützt es auch beim Transport, wenn es zur Kamera zeigt.','Im Livebild ist der Akku schneller leer: ca. 230 Aufnahmen pro Ladung.']},
+{id:'wlan',g:'Technik',n:'Bilder aufs Handy (WLAN)',k:'wlan wifi handy smartphone app camera connect übertragen fernsteuern teilen',mode:'—',v:[['Menü','Einstellung 3'],['WLAN','Aktiv'],['App','Canon Camera Connect'],['Modell','nur 70D (W)']],
+ lead:'Die EOS 70D (W) überträgt Bilder per WLAN aufs Handy und lässt sich mit der App fernsteuern. Die Variante 70D (N) hat kein WLAN.',
+ s:[{t:'Auf dem Handy die App Canon Camera Connect installieren.'},{t:'{Menü › Einstellung 3 › WLAN} auf „Aktiv“.',r:'wlan'},{t:'{Menü › Einstellung 3 › WLAN-Funktion} öffnen und „Mit Smartphone verbinden“ wählen.',d:'Beim ersten Mal einen Spitznamen für die Kamera eingeben.',r:'wlan'},{t:'Den Anweisungen auf dem Display folgen und das Handy mit dem WLAN der Kamera verbinden, dann die App öffnen.',d:'Die Schritte im Einzelnen stehen in der separaten Bedienungsanleitung für die WLAN-Funktion.',r:'wlan'}],
+ tips:['Bei eingeschaltetem WLAN sind keine Mehrfachbelichtungen möglich.','Ist die Kamera per Kabel mit Computer oder Drucker verbunden, lässt sich WLAN nicht einschalten.']}
+];
+
+const SV={
+ alo:'<svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="2" width="24" height="24"/><circle cx="14" cy="11" r="4" fill="currentColor"/><path d="M7 24c1-6 13-6 14 0" fill="currentColor"/><path d="M5 6h4M5 10h3M5 14h4" stroke-width="1.6"/><rect x="24" y="16" width="4" height="12" fill="currentColor" stroke="none"/><rect x="30" y="12" width="4" height="16" fill="currentColor" stroke="none"/><rect x="36" y="18" width="3" height="10" fill="currentColor" stroke="none"/></svg>',
+ klar:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l8-9 7 7 8-9 6 5"/><path d="M4 12v8h8M40 4v8h-8" /><path d="M5 19 3 21M39 5l2-2"/></svg>',
+ cam:'<svg viewBox="0 0 44 26" fill="currentColor"><rect x="2" y="6" width="24" height="17" rx="3"/><rect x="8" y="2" width="9" height="6" rx="1"/><circle cx="14" cy="14" r="5" fill="#10161a"/><rect x="29" y="7" width="13" height="3"/><rect x="29" y="13" width="13" height="3"/><rect x="29" y="19" width="13" height="3"/></svg>',
+ flash:'<svg viewBox="0 0 30 24" fill="currentColor"><rect x="1" y="1" width="28" height="22" rx="2"/><path d="M8 3 4 13h5l-3 8 9-11h-5l3-7z" fill="#10161a"/><path d="M17 6h5M19.5 3.5v5M17 17h6" stroke="#10161a" stroke-width="2"/><path d="M13 21 27 3" stroke="#10161a" stroke-width="1.5"/></svg>',
+ m_mehr:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 3H3v18h5M22 3h5v18h-5"/><circle cx="15" cy="12" r="5.5"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
+ m_sel:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 3H3v18h5M22 3h5v18h-5"/><circle cx="15" cy="12" r="5.5"/></svg>',
+ m_spot:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 3H3v18h5M22 3h5v18h-5"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>',
+ m_mitte:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 3H3v18h5M22 3h5v18h-5"/></svg>',
+ single:'<svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="3" y="3" width="24" height="14"/></svg>',
+ wb_sun:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="12" r="5"/><path d="M15 1.5v3M15 19.5v3M4.5 12h3M22.5 12h3M7.6 4.6l2.1 2.1M20.3 17.3l2.1 2.1M7.6 19.4l2.1-2.1M20.3 6.7l2.1-2.1"/></svg>',
+ wb_shade:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 14 3l11 8"/><path d="M6 9v12h16V9"/><path d="M9 20l8-8M13 20l7-7M17 20l4-4" stroke-width="1.6"/></svg>',
+ wb_cloud:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19h15a5 5 0 0 0 0-10 7 7 0 0 0-13-1A5.5 5.5 0 0 0 8 19z"/></svg>',
+ wb_bulb:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 15a6 6 0 1 1 7 0v3h-7z"/><path d="M12 21h6"/><path d="M15 1.5v1.5M5.5 9h1.5M23 9h1.5M8 3.5l1 1M22 3.5l-1 1" stroke-width="2"/></svg>',
+ wb_fluo:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="22" height="6" rx="3"/><path d="M8 3v3M15 2v3M22 3v3M8 18v3M15 19v3M22 18v3" stroke-width="2"/></svg>',
+ wb_flash:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2 9 13h6l-3 9 9-12h-6l3-8z" fill="currentColor"/></svg>',
+ wb_custom:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10c0-4 4-7 7-7s7 3 7 7-3 3-7 3-7 1-7-3z" fill="currentColor"/><path d="M5 22l5-6 5 6zM15 22l5-6 5 6z"/></svg>',
+ alo_off:'<svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="22" height="22"/><circle cx="13" cy="10" r="3.6" fill="currentColor"/><path d="M6.5 22c1-5.5 12-5.5 13 0" fill="currentColor"/><text x="33" y="26" font-size="8" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">OFF</text></svg>',
+ alo_low:'<svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="22" height="22"/><circle cx="13" cy="10" r="3.6" fill="currentColor"/><path d="M6.5 22c1-5.5 12-5.5 13 0" fill="currentColor"/><rect x="26.0" y="21" width="3.4" height="5" fill="currentColor" stroke="none"/><rect x="30.5" y="18" width="3.4" height="8" fill="currentColor" stroke="none"/></svg>',
+ alo_std:'<svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="22" height="22"/><circle cx="13" cy="10" r="3.6" fill="currentColor"/><path d="M6.5 22c1-5.5 12-5.5 13 0" fill="currentColor"/><rect x="26.0" y="19" width="3.4" height="7" fill="currentColor" stroke="none"/><rect x="30.5" y="15" width="3.4" height="11" fill="currentColor" stroke="none"/><rect x="35.0" y="17" width="3.4" height="9" fill="currentColor" stroke="none"/></svg>',
+ alo_high:'<svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="22" height="22"/><circle cx="13" cy="10" r="3.6" fill="currentColor"/><path d="M6.5 22c1-5.5 12-5.5 13 0" fill="currentColor"/><rect x="26.0" y="16" width="3.4" height="10" fill="currentColor" stroke="none"/><rect x="30.5" y="11" width="3.4" height="15" fill="currentColor" stroke="none"/><rect x="35.0" y="7" width="3.4" height="19" fill="currentColor" stroke="none"/></svg>',
+ af_spot:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="16" height="16"/><rect x="12.5" y="9.5" width="5" height="5" fill="currentColor"/></svg>',
+ af_single:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="14" height="14"/></svg>',
+ af_exp:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12.8" y="9.8" width="4.4" height="4.4" /><rect x="12.8" y="2.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="12.8" y="16.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="5.8" y="9.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="19.8" y="9.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/></svg>',
+ af_surr:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.8" y="2.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="5.8" y="9.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="5.8" y="16.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="12.8" y="2.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="12.8" y="9.8" width="4.4" height="4.4" /><rect x="12.8" y="16.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="19.8" y="2.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="19.8" y="9.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/><rect x="19.8" y="16.8" width="4.4" height="4.4" fill="currentColor" stroke="none"/></svg>',
+ af_zone:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v18h5M22 3h5v18h-5"/><text x="15" y="17" font-size="10" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">1-3</text></svg>',
+ af_all:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2H2v6M23 2h5v6M7 22H2v-6M23 22h5v-6"/></svg>',
+ dr_hp:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="20" height="13"/><path d="M3 6v13h20"/><text x="17" y="13" font-size="10" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">H+</text></svg>',
+ dr_h:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="20" height="13"/><path d="M3 6v13h20"/><text x="17" y="13" font-size="10" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">H</text></svg>',
+ dr_l:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="20" height="13"/><path d="M3 6v13h20"/><text x="17" y="13" font-size="10" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">L</text></svg>',
+ dr_10:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="8.5"/><path d="M11 6v6l4 3"/><text x="28" y="17" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">10</text></svg>',
+ dr_2:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="8.5"/><path d="M11 6v6l4 3"/><text x="28" y="17" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">2</text></svg>',
+ dr_c:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="8.5"/><path d="M11 6v6l4 3"/><text x="28" y="17" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">C</text></svg>',
+ q_raw:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="40" height="20" rx="2" fill="currentColor" stroke="none"/><text x="22" y="17" font-size="14" font-weight="800" text-anchor="middle" fill="#10161a" stroke="none" font-family="Archivo,Inter,sans-serif">RAW</text></svg>',
+ q_craw:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><text x="22" y="17" font-size="14" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">CRAW</text></svg>',
+ q_fl:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22A20 20 0 0 1 22 2V22Z" fill="currentColor" stroke="none"/><text x="34" y="20" font-size="18" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">L</text></svg>',
+ q_nl:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22V17H7V12H12V7H17V2H22V22Z" fill="currentColor" stroke="none"/><text x="34" y="20" font-size="18" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">L</text></svg>',
+ q_fm:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22A20 20 0 0 1 22 2V22Z" fill="currentColor" stroke="none"/><text x="34" y="20" font-size="18" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">M</text></svg>',
+ q_nm:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22V17H7V12H12V7H17V2H22V22Z" fill="currentColor" stroke="none"/><text x="34" y="20" font-size="18" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">M</text></svg>',
+ q_fs:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22A20 20 0 0 1 22 2V22Z" fill="currentColor" stroke="none"/><text x="34" y="20" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">S1</text></svg>',
+ q_s2:'<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><text x="22" y="18" font-size="17" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">S2</text></svg>',
+ c_style:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="24" height="20" rx="3"/><text x="15" y="17" font-size="14" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">A</text></svg>',
+ c_filter:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="9" r="6"/><circle cx="19" cy="9" r="6"/><circle cx="15" cy="16" r="6"/></svg>',
+ wbk_grid:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="20" height="20"/><path d="M15 2v20M5 12h20" stroke-width="1"/><circle cx="15" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>'
+};
+
+// ---------- Symbole ----------
+const T_=(t,fs)=>`<text x="50%" y="70%" font-size="${fs||12}" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">${t}</text>`;
+const stIco=l=>`<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="2" width="18" height="20" rx="2"/><path d="M6 17l4-6 3 4 2-2 3 4z" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><text x="32" y="18" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">${l}</text></svg>`;
+Object.assign(SV,{
+ wlan:'<svg viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="11" r="2.2" fill="currentColor" stroke="none"/><path d="M8.5 6.5a6.5 6.5 0 0 0 0 9M17.5 6.5a6.5 6.5 0 0 1 0 9M5 3a11 11 0 0 0 0 16M21 3a11 11 0 0 1 0 16"/><path d="M13 14v9"/><text x="34" y="23" font-size="9" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">OFF</text></svg>',
+ wbk:'<svg viewBox="0 0 30 24"><text x="15" y="11" font-size="11" font-weight="800" text-anchor="middle" fill="currentColor" font-family="Archivo,Inter,sans-serif">WB</text><text x="15" y="22" font-size="10" font-weight="800" text-anchor="middle" fill="currentColor" font-family="Archivo,Inter,sans-serif">+/−</text></svg>',
+ wbb:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="2" width="15" height="11" fill="currentColor"/><text x="10.5" y="11" font-size="8" font-weight="800" text-anchor="middle" fill="#10161a" stroke="none" font-family="Archivo,Inter,sans-serif">WB</text><path d="M21 7v14H8"/><path d="M25 11v13H12"/></svg>',
+ dr_s:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="22" height="15"/><text x="15" y="16" font-size="11" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">S</text></svg>',
+ dr_sc:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="20" height="13"/><path d="M3 6v13h20"/><text x="17" y="13" font-size="10" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Archivo,Inter,sans-serif">S</text></svg>',
+ dr_cont:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="20" height="13"/><path d="M3 6v13h20"/></svg>',
+ af_1:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="6" width="12" height="12"/></svg>',
+ af_zone:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H4v18h5M21 3h5v18h-5"/><rect x="11" y="8" width="3" height="3" fill="currentColor"/><rect x="16" y="8" width="3" height="3" fill="currentColor"/><rect x="11" y="13" width="3" height="3" fill="currentColor"/><rect x="16" y="13" width="3" height="3" fill="currentColor"/></svg>',
+ af_auto:'<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 3H3v18h6M21 3h6v18h-6"/></svg>',
+ flashq:'<svg viewBox="0 0 30 24" fill="currentColor"><rect x="1" y="1" width="28" height="22" rx="2"/><path d="M8 3 4 13h5l-3 8 9-11h-5l3-7z" fill="#10161a"/><path d="M17 6h5M19.5 3.5v5M17 17h6" stroke="#10161a" stroke-width="2"/><path d="M13 21 27 3" stroke="#10161a" stroke-width="1.5"/></svg>'
+});
+const ST={'Auto':'A','Standard':'S','Porträt':'P','Landschaft':'L','Neutral':'N','Natürlich':'F','Monochrom':'M'};
+
+// ---------- Schnelleinstellungsbildschirm (Taste Q) ----------
+
+const QD={mode:'P',tv:'1/125',av:'F5.6',iso:'AUTO',comp:0,aeb:false,flash:'±0',style:'Auto',wb:'AWB',alo:'Standard',afop:'ONE SHOT',afarea:'auto',drive:'Einzelbild',meter:'mehr',qual:'L Fein'};
+const QS={
+ portraet:{mode:'Av',av:'F2.8',tv:'1/500',afarea:'single',style:'Porträt'},einfach:{mode:'SCN',drive:'Reihe L'},
+ sport:{mode:'Tv',tv:'1/1000',av:'F4',afop:'AI SERVO',afarea:'zone',drive:'Reihe H'},tiere:{mode:'Tv',tv:'1/1000',av:'F5.6',afop:'AI SERVO',afarea:'single',drive:'Leise Reihe'},
+ landschaft:{mode:'Av',av:'F11',tv:'1/60',iso:'100',style:'Landschaft'},nachthand:{mode:'SCN'},langzeit:{mode:'B',tv:'BULB',av:'F8',iso:'400',afop:'MF'},
+ wasser:{mode:'Tv',tv:'1/15',av:'F16',iso:'100',drive:'2 Sek.'},makro:{mode:'Av',av:'F8',tv:'1/30',afop:'MF',drive:'2 Sek.'},einfachnah:{mode:'SCN'},
+ gruppe:{mode:'P',drive:'10 Sek.'},gegenlicht:{mode:'Av'},belreihe:{mode:'Av',aeb:true,drive:'Reihe H'},blitz:{mode:'P',tv:'1/60',flash:'−1'},
+ leise:{mode:'Av',drive:'Leise Einzel'},heller:{mode:'Av',comp:1},farben:{mode:'P',wb:'Kunstlicht'},raw:{mode:'P',qual:'RAW'},mehrfach:{mode:'Av'},
+ manuell:{mode:'M',iso:'400'},mf:{mode:'Av',afop:'MF'},livebild:{mode:'P'},wlan:{mode:'P'}
+};
+const MET={mehr:['m_mehr','Mehrfeldmessung'],sel:['m_sel','Selektivmessung'],spot:['m_spot','Spotmessung'],mitte:['m_mitte','Mittenbetonte Integralmessung']};
+const DRV={'Einzelbild':'single','Reihe H':'dr_h','Reihe L':'dr_l','Leise Einzel':'dr_s','Leise Reihe':'dr_sc','10 Sek.':'dr_10','2 Sek.':'dr_2'};
+const DRN={'Einzelbild':'Einzelbild','Reihe H':'Reihenaufnahme mit hoher Geschwindigkeit','Reihe L':'Reihenaufnahme mit niedriger Geschwindigkeit','Leise Einzel':'Geräuschlose Einzelbildaufnahme','Leise Reihe':'Leise Reihenaufnahme','10 Sek.':'Selbstauslöser 10 Sek./Fernsteuerung','2 Sek.':'Selbstauslöser 2 Sek./Fernsteuerung'};
+const AFA={single:['af_1','Einzelfeld-AF (Manuelle Wahl)'],zone:['af_zone','AF-Messfeldwahl in Zone'],auto:['af_auto','Automatische Wahl der 19 AF-Messfelder']};
+const WBI={'Tageslicht':'wb_sun','Schatten':'wb_shade','Wolkig':'wb_cloud','Kunstlicht':'wb_bulb','Leuchtstoff':'wb_fluo','Blitz':'wb_flash','Manuell':'wb_custom'};
+function scale(c,aeb){const a=['-3','.','.','2','.','.','1','.','.','0','.','.','1','.','.','2','.','.','+3'];return a.map((x,i)=>{const p=i-9;const m=aeb?(p===c-3||p===c||p===c+3):p===c*3;return m?`<u style="text-decoration-color:var(--hl);text-decoration-thickness:3px">${x==='.'?'·':x}</u>`:x}).join('')}
+
+function qcells(v){
+ return [
+  ['mode',2,esc(v.mode)],['tv',3,esc(v.tv)],['av',2,esc(v.av)],['ae',1,'✱'],['iso',4,`<small>ISO</small>${esc(v.iso)}`],
+  ['comp',7,`<span class="scale">${scale(v.comp,v.aeb)}</span>`],['flash',3,SV.flashq+'&nbsp;'+esc(v.flash)],['wlan',2,SV.wlan],
+  ['style',2,stIco(ST[v.style]||'A')],['wb',2,WBI[v.wb]?SV[WBI[v.wb]]:'AWB'],['wbk',2,SV.wbk],['wbb',2,SV.wbb],['alo',2,SV.alo],['cust',2,SV.cam],
+  ['afop',3,esc(v.afop)],['afarea',2,SV[AFA[v.afarea][0]]],['drive',2,SV[DRV[v.drive]]||esc(v.drive)],['meter',2,SV[MET[v.meter][0]]],['qual',3,v.qual==='L Fein'?SV.q_fl:v.qual==='RAW'?SV.q_raw:esc(v.qual)]
+ ];
+}
+function qscreen(v,opt){
+ opt=opt||{};const chg=opt.chg||new Set();const sel=opt.sel;const tag=opt.tap?'button':'div';
+ const cells=qcells(v).map(([id,span,html])=>`<${tag} ${opt.tap?`type="button" data-f="${id}" aria-label="${esc(QF[id].n)}"`:''} class="f ${id} ${chg.has(id)?'chg':''} ${sel===id?'sel':''}" style="grid-column:span ${span}">${html}</${tag}>`).join('');
+ const labTxt=sel?QF[sel].val(v):'';
+ return `<div class="q">${cells}<div class="back" style="grid-column:span 2">↩</div><div class="lab" style="grid-column:span 10">${esc(labTxt)}</div></div>`;
+}
+const O=(a)=>a.map(x=>Array.isArray(x)?x:[x,'']);
+const QF={
+ mode:{n:'Aufnahmemodus',r:'wahl',how:'Wird am Modus-Wahlrad eingestellt (Sperrtaste in der Mitte gedrückt halten). Nur im Modus SCN wählst du hier mit dem Hauptwahlrad die Szene.',val:v=>v.mode,cur:v=>v.mode,
+  o:O([['A+','Automatische Motiverkennung, die Kamera stellt alles ein'],['Blitz aus','Vollautomatik ohne Blitz, z. B. im Museum'],['CA','Kreativ-Automatik: Hintergrund unscharf/scharf, Betriebsart, Blitz wählbar'],['SCN','Besondere Szene: Porträt, Landschaft, Nahaufnahme, Sport, Nachtporträt, Nachtaufnahme ohne Stativ, HDR-Gegenlicht'],['P','Programmautomatik: Zeit und Blende automatisch'],['Tv','Blendenautomatik: du wählst die Zeit'],['Av','Verschlusszeitautomatik: du wählst die Blende'],['M','Manuelle Belichtung'],['B','Langzeitbelichtung, so lange der Auslöser gedrückt ist'],['C','Individual-Aufnahmemodus mit gespeicherten Einstellungen']])},
+ tv:{n:'Verschlusszeit',r:'tv',how:'Feld wählen, mit dem Hauptwahlrad ändern. Geht in Tv und M. „125“ heißt 1/125 Sek., 0"5 heißt 0,5 Sek.',val:v=>'Verschlusszeit '+v.tv,cur:()=>'',o:O([['Kurz, z. B. 1/1000','Friert Bewegung ein'],['Mittel, z. B. 1/125','Für die meisten Aufnahmen aus der Hand'],['Lang, z. B. 1/15 oder 1"','Bewegung verwischt, Stativ verwenden'],['BULB','Nur im Modus B: offen, solange du drückst']])},
+ av:{n:'Blende',r:'av',how:'Feld wählen, mit dem Hauptwahlrad ändern. Geht in Av und M. Kleine Zahl = unscharfer Hintergrund, große Zahl = mehr Schärfentiefe.',val:v=>'Blende '+v.av,cur:()=>'',o:O([['Klein, z. B. F2.8','Viel Licht, Hintergrund weich'],['Mittel, z. B. F8','Gute Schärfe bei den meisten Objektiven'],['Groß, z. B. F16','Vorder- und Hintergrund scharf']])},
+ ae:{n:'AE-Speicherung (Anzeige)',r:'ael',how:'Das Sternchen leuchtet, wenn du die Belichtung mit der Taste ✱ hinten rechts gespeichert hast. Im Schnelleinstellungsbildschirm lässt es sich nicht einstellen.',val:()=>'AE-Speicherung',cur:()=>'',o:[]},
+ iso:{n:'ISO-Empfindlichkeit',r:'iso',how:'Feld wählen, mit dem Hauptwahlrad oder Schnellwahlrad ändern. Schneller geht es mit der ISO-Taste oben. Höhere ISO = heller bei wenig Licht, aber mehr Rauschen. Das kleine D+ darunter erscheint bei Tonwert Priorität.',val:v=>'ISO '+v.iso,cur:v=>v.iso==='AUTO'?'AUTO':'Manueller Wert',
+  o:O([['AUTO','Kamera wählt die ISO selbst, in P/Tv/Av/M bis ISO 12800'],['Manueller Wert','ISO 100 bis 12800 in Drittelstufen, z. B. 100 bei Sonne, 1600 abends'],['H (25600)','Erweiterter Wert, freischalten unter Aufnahme 3 › ISO-Empfindl. Einstellungen › ISO-Bereich']])},
+ comp:{n:'Belichtungskorrektur / AEB',r:'korr',how:'Feld wählen und SET: ◀ ▶ macht dunkler oder heller (bis ±5 Stufen), das Hauptwahlrad spreizt die Belichtungsreihe (AEB). In P, Tv, Av und in M mit ISO AUTO.',val:v=>v.aeb?'AEB eingestellt':v.comp?((v.comp>0?'+':'')+v.comp+' Stufe'):'±0',cur:v=>v.aeb?'AEB':v.comp>0?'Heller (Plus)':v.comp<0?'Dunkler (Minus)':'0',
+  o:O([['0','Belichtung wie gemessen, Markierung in der Mitte','±0'],['Heller (Plus)','Markierung nach rechts','+'],['Dunkler (Minus)','Markierung nach links','−'],['AEB','Drei Markierungen: normal, dunkler, heller. Bleibt eingeschaltet, bis du es zurückstellst','AEB']])},
+ flash:{n:'Blitzbelichtungskorrektur',r:'blitzk',how:'Feld wählen, mit Haupt- oder Schnellwahlrad ändern. Wirkt beim eingebauten Blitz und bei Speedlites. Plus macht den Blitz stärker, Minus schwächer.',val:v=>'Blitzbelichtungskorr. '+v.flash,cur:v=>v.flash==='±0'?'±0':v.flash.startsWith('−')?'Minus':'Plus',
+  o:O([['±0','Blitzleistung wie gemessen','±0'],['Plus','Mehr Blitzlicht','+'],['Minus','Weniger Blitzlicht, natürlicher','−']])},
+ wlan:{n:'WLAN-Funktion',r:'wlan',how:'Feld wählen und SET: öffnet die WLAN-Funktion. „OFF“ heißt, WLAN ist aus (Einstellung 3 › WLAN). Verändert die Bilder nicht. Die 70D (N) hat kein WLAN.',val:()=>'WLAN-Funktion',cur:()=>'',
+  o:O([['Bilder zwischen Kameras übertragen','Zu einer anderen Canon-Kamera mit WLAN'],['Mit Smartphone verbinden','App Camera Connect: Bilder ansehen, übertragen, fernsteuern'],['Fernsteuerung (EOS Utility)','Vom Computer aus steuern'],['Vom WLAN-Drucker drucken',''],['Hochladen zum Webservice',''],['Bilder auf DLNA-Geräten anzeigen','z. B. auf einem Fernseher']])},
+ style:{n:'Bildstil',r:'stil',how:'Feld wählen, mit dem Hauptwahlrad ändern. Mit SET und INFO passt du Schärfe, Kontrast, Farbsättigung und Farbton an. Die Zahlen unten rechts (z. B. 3, 0, 0, 0) sind diese Werte.',val:v=>v.style,cur:v=>v.style,
+  o:O([['Auto','Farbton automatisch, lebendige Farben bei Natur und Abendlicht (Voreinstellung)',stIco('A')],['Standard','Lebhaft, scharf, für die meisten Motive',stIco('S')],['Porträt','Schöne Hauttöne, weicher',stIco('P')],['Landschaft','Leuchtendes Blau und Grün, sehr scharf',stIco('L')],['Neutral','Gedämpft, zum Bearbeiten am Computer',stIco('N')],['Natürlich','Farbtreu bei Tageslicht, matt',stIco('F')],['Monochrom','Schwarzweiß',stIco('M')],['Anw. Def. 1–3','Eigene Stile',stIco('1')]]).map(([a,b,ic])=>{const k='st_'+a;SV[k]=ic;return [a,b,k]})},
+ wb:{n:'Weißabgleich',r:'wb',how:'Feld wählen, mit dem Hauptwahlrad ändern. Sorgt dafür, dass Weiß auch weiß aussieht. In den Automatik-Modi immer AWB.',val:v=>v.wb,cur:v=>v.wb,
+  o:O([['AWB','Automatisch, ca. 3000–7000 K','AWB'],['Tageslicht','ca. 5200 K','wb_sun'],['Schatten','ca. 7000 K','wb_shade'],['Wolkig','ca. 6000 K, auch Dämmerung und Sonnenuntergang','wb_cloud'],['Kunstlicht','ca. 3200 K, Glühlampen','wb_bulb'],['Leuchtstoff','ca. 4000 K','wb_fluo'],['Blitz','automatisch, sonst ca. 6000 K','wb_flash'],['Manuell','Nach einem weißen Referenzbild (Aufnahme 3 › Manueller Weißabgleich)','wb_custom'],['Farbtemperatur (K)','2500–10000 K, in 100er-Schritten mit dem Hauptwahlrad','K']])},
+ wbk:{n:'Weißabgleichkorrektur',r:'wbk',how:'Feld wählen und SET: Mit dem Multi-Controller verschiebst du die Markierung im Raster. B = Blau, A = Gelb, M = Magenta, G = Grün, je 9 Stufen. Die Löschtaste setzt zurück.',val:()=>'Weißabgleichkorrektur 0,0',cur:()=>'0,0',
+  o:O([['0,0','Keine Korrektur','wbk_grid'],['B / A','Nach links (Blau) oder rechts (Gelb)','B◀▶A'],['G / M','Nach oben (Grün) oder unten (Magenta)','G▲▼M']])},
+ wbb:{n:'Weißabgleich-Bracketing',r:'wbb',how:'Feld wählen und SET, dann mit dem Schnellwahlrad die Streuung einstellen. Pro Auslösung entstehen drei Bilder mit unterschiedlichem Farbton, ±3 Stufen.',val:()=>'Weißabgleich-Bracketing ±0',cur:()=>'Aus',
+  o:O([['Aus','Ein Bild pro Auslösung (Voreinstellung)'],['Blau/Gelb','Drei Bilder: normal, blauer, gelber'],['Magenta/Grün','Drei Bilder: normal, magenta, grüner']])},
+ alo:{n:'Auto Lighting Optimizer',r:'alo',how:'Feld wählen, mit dem Hauptwahlrad ändern. Hellt zu dunkle oder kontrastarme Bilder automatisch auf. Mehr Balken = stärkere Wirkung. Bei Tonwert Priorität fest auf Aus.',val:v=>'Auto Lighting Optimizer: '+v.alo,cur:v=>v.alo,
+  o:O([['Aus','Keine Korrektur, gut wenn du bewusst dunkel belichten willst','alo_off'],['Gering','Leichte Aufhellung','alo_low'],['Standard','Normale Aufhellung (Voreinstellung)','alo_std'],['Hoch','Starke Aufhellung, eventuell mehr Rauschen','alo_high']])},
+ cust:{n:'Individualsteuerung',r:'cust',how:'Feld wählen und SET: Es öffnet sich die Individualsteuerung (auch unter Individualfunktionen › C.Fn III › 4). Dort legst du fest, was Tasten und Wahlräder tun. Ändert die Bilder nicht, nur die Bedienung.',val:()=>'Individualsteuerung',cur:()=>'',
+  o:O([['Auslöser halb gedrückt','Voreinstellung: Messung und AF Start'],['AF-ON-Taste','Voreinstellung: Messung und AF Start. Beliebt: AF nur noch hier starten („Back-Button-Fokus“)'],['AE-Speicherungstaste ✱','Voreinstellung: AE-Speicherung'],['Schärfentiefe-Prüftaste','Voreinstellung: Schärfentiefe-Kontrolle'],['SET-Taste','z. B. Bildqualität, Bildstil oder Menüanzeige zuweisen'],['Hauptwahlrad / Schnellwahlrad','Im Modus M: Verschlusszeit bzw. Blende, tauschbar']])},
+ afop:{n:'AF-Betrieb',r:'afb',how:'Feld wählen, mit dem Hauptwahlrad ändern. Schneller mit der AF-Taste oben. Bei MF steht der Fokussierschalter am Objektiv auf MF.',val:v=>v.afop,cur:v=>v.afop==='AI SERVO'?'AI Servo AF':v.afop==='MF'?'MF':v.afop==='AI FOCUS'?'AI Focus AF':'One-Shot AF',
+  o:O([['One-Shot AF','Für stillstehende Motive, Schärfe bleibt bei halb gedrücktem Auslöser','ONE SHOT'],['AI Focus AF','Wechselt selbst zu AI Servo, wenn sich das Motiv bewegt','AI FOCUS'],['AI Servo AF','Für bewegte Motive, Fokus wird nachgeführt','AI SERVO'],['MF','Manueller Fokus am Entfernungsring (Schalter am Objektiv)','MF']])},
+ afarea:{n:'AF-Bereich-Auswahlmodus',r:'afber',how:'Feld wählen und SET, oder die AF-Bereich-Taste hinter dem Auslöser drücken. Legt fest, mit welchen der 19 AF-Felder die Kamera scharfstellt.',val:v=>AFA[v.afarea][1],cur:v=>AFA[v.afarea][1],
+  o:O([['Einzelfeld-AF (Manuelle Wahl)','Ein Feld, das du mit dem Multi-Controller wählst','af_1'],['AF-Messfeldwahl in Zone','Eine von fünf Zonen, gut für bewegte Motive','af_zone'],['Automatische Wahl der 19 AF-Messfelder','Alle Felder, die Kamera wählt meist das Nächstgelegene (Voreinstellung, in Automatik-Modi immer)','af_auto']])},
+ drive:{n:'Betriebsart',r:'drive',how:'Feld wählen, mit dem Hauptwahlrad ändern. Schneller mit der DRIVE-Taste oben.',val:v=>DRN[v.drive],cur:v=>DRN[v.drive],
+  o:O([['Einzelbild','Ein Bild pro Druck','single'],['Reihenaufnahme mit hoher Geschwindigkeit','Max. ca. 7 Bilder/s','dr_h'],['Reihenaufnahme mit niedriger Geschwindigkeit','Max. ca. 3 Bilder/s','dr_l'],['Geräuschlose Einzelbildaufnahme','Weniger Auslösegeräusch','dr_s'],['Leise Reihenaufnahme','Max. ca. 3 Bilder/s, leiser','dr_sc'],['Selbstauslöser 10 Sek./Fernsteuerung','Zeit, um selbst ins Bild zu gehen, auch mit RC-6','dr_10'],['Selbstauslöser 2 Sek./Fernsteuerung','Auslösen ohne Wackeln auf dem Stativ','dr_2']])},
+ meter:{n:'Messmethode',r:'mess',how:'Feld wählen, mit dem Hauptwahlrad ändern. Schneller mit der Messmethoden-Taste oben. Bestimmt, welcher Bildteil für die Helligkeit gemessen wird.',val:v=>MET[v.meter][1],cur:v=>MET[v.meter][1],
+  o:O([['Mehrfeldmessung','Universal, auch bei Gegenlicht (Voreinstellung)','m_mehr'],['Selektivmessung','Mitte, ca. 7,7 % des Bildes, gut bei hellem Hintergrund','m_sel'],['Spotmessung','Nur ca. 3 % in der Mitte, für ein bestimmtes Detail','m_spot'],['Mittenbetonte Integralmessung','Ganzes Bild, Mitte zählt mehr','m_mitte']])},
+ qual:{n:'Bildaufnahmequalität',r:'qual',how:'Feld wählen und SET: Hauptwahlrad für RAW, ◀ ▶ für JPEG. Ein Strich „–“ heißt: dieses Format aus. Oben stehen Pixelzahl und Anzahl möglicher Aufnahmen.',val:v=>v.qual,cur:v=>v.qual==='RAW'?'RAW':'JPEG L Fein',
+  o:O([['RAW','Rohdaten zum Bearbeiten (.CR2), 20 Megapixel','q_raw'],['M-RAW / S-RAW','Rohdaten mit 11 bzw. 5 Megapixel','RAW'],['JPEG L Fein','Glatte Kurve = Fein. 20 Megapixel, beste JPEG-Qualität (Voreinstellung)','q_fl'],['JPEG L Normal','Treppe = Normal, stärker komprimiert','q_nl'],['JPEG M / S1','8,9 bzw. 5 Megapixel','q_fm'],['S2 / S3','2,5 bzw. 0,3 Megapixel, für Bilderrahmen und E-Mail','q_s2'],['RAW + JPEG','Beides gleichzeitig, gleiche Dateinummer','RAW+L']])}
+};
+function qvals(x){return Object.assign({},QD,QS[x.id]||{})}
+function qchg(v){return new Set(Object.keys(QD).filter(k=>JSON.stringify(v[k])!==JSON.stringify(QD[k])).map(k=>k==='aeb'?'comp':k))}
+
+const byId=Object.fromEntries(D.map(x=>[x.id,x]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const PRE='eos70d-';
+const store={get(k){try{return JSON.parse(localStorage.getItem(PRE+k))}catch(e){return null}},set(k,v){try{localStorage.setItem(PRE+k,JSON.stringify(v))}catch(e){}}};
+
+// ---------- Menüs ----------
+// Gruppen: Farbe und Symbol
+const MG={z:{c:'#d8262f',n:'Aufnahme'},A:{c:'#d8262f',n:'Livebild'},Z:{c:'#d8262f',n:'Movie'},w:{c:'#2d6fdb',n:'Wiedergabe'},e:{c:'#d9ae14',n:'Einstellung'},c:{c:'#e07b22',n:'Individualfunktionen'},m:{c:'#38a453',n:'My Menu'}};
+const MICO={
+ z:'<svg viewBox="0 0 24 18" fill="currentColor"><path d="M2 5h5l2-3h6l2 3h5v11H2z"/><circle cx="12" cy="10.5" r="4" fill="#000"/><circle cx="12" cy="10.5" r="2.3"/></svg>',
+ A:'<svg viewBox="0 0 24 18" fill="currentColor"><path d="M3 4h4l1.5-2h5L15 4h4v9H3z"/><rect x="5" y="14" width="12" height="3" rx="1"/><circle cx="11" cy="8.5" r="3" fill="#000"/></svg>',
+ Z:'<svg viewBox="0 0 24 18" fill="currentColor"><path d="M2 3h4l1.5-2h4L13 3h3v7H2z"/><circle cx="8" cy="6.5" r="2.4" fill="#000"/><rect x="6" y="11" width="10" height="6" rx="1"/><path d="M16 12l5-2v8l-5-2z"/></svg>',
+ w:'<svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="2" width="18" height="14"/><path d="M10 6l5 3-5 3z" fill="currentColor" stroke="none"/></svg>',
+ e:'<svg viewBox="0 0 24 18" fill="currentColor"><path d="M15.5 1.5a4.5 4.5 0 0 0-4.2 6.1L4 15l2 2 7.4-7.3a4.5 4.5 0 0 0 6.1-4.2l-2.6 2.6-2.6-.7-.7-2.6z"/></svg>',
+ c:'<svg viewBox="0 0 24 18" fill="currentColor"><path d="M4 4h4l1.5-2h5L16 4h4v7H4z"/><circle cx="12" cy="7.5" r="2.4" fill="#000"/><path d="M6 13h12v4H6z" opacity=".75"/><path d="M8 14h2v2H8zM11 14h2v2h-2zM14 14h2v2h-2z" fill="#000"/></svg>',
+ m:'<svg viewBox="0 0 24 18" fill="currentColor"><path d="M12 1l3.1 6.3 6.9 1-5 4.8 1.2 6.9L12 16.8 5.8 20l1.2-6.9-5-4.8 6.9-1z" transform="scale(.9) translate(1.3 0)"/></svg>'
+};
+// Einträge: [Name, Voreinstellung, Seite]
+const MD={
+ z1:['z',1,[['Bildqualität','L Fein',116],['Gitter im Sucher','Deaktiv',64,'f'],['Wasserwaage','Ausblenden',66,'f'],['Piep-Ton','Aktivieren',59],['Auslöser ohne Karte betätigen','ON',32],['Rückschauzeit','2 Sek.',60]]],
+ z2:['z',2,[['Objektiv-Aberrationskorrektur','',146],['Blitzsteuerung','',195,'f'],['R.Aug. Ein/Aus','Deaktiv',190,'f'],['Spiegelverriegelung','Deaktiv',182]]],
+ z3:['z',3,[['Beli.korr./AEB','±0',167,'f'],['Belichtungskorr.','±0',167,'m'],['ISO-Empfindl. Einstellungen','',120],['Auto Lighting Optimizer','Standard',140],['Weißabgleich','AWB',134],['Manueller Weißabgleich','',135],['WB-Shift/Bkt.','0,0/±0',138],['Farbraum','sRGB',155]]],
+ z4:['z',4,[['Bildstil','Auto',126],['Rauschred. bei Langzeitbel.','OFF',143],['High ISO Rauschreduzierung','Standard',141],['Tonwert Priorität','OFF',145],['Staublöschungsdaten','',341],['Mehrfachbelichtg.','Deaktiv',175,'f'],['HDR-Modus','HDR deaktiv.',172,'f']]],
+ A1:['A',1,[['Livebild-Aufnahme','Aktiv',228],['AF-Methode','Gesicht+Verfolg.',233],['Kontinuierl.AF','Aktivieren',228],['Touch-Auslöser','Deaktiv',229],['Gitteranzeige','Aus',229],['Seitenverhältnis','3:2',229],['Belichtungssimul.','Aktiv',230]]],
+ A2:['A',2,[['Leise LV-Aufnahme','Modus 1',231],['Messtimer','16 Sek.',232]]],
+ Z1:['Z',1,[['AF-Methode','Gesicht+Verfolg.',273],['Movie-Servo-AF','Aktivieren',273],['Leise LV-Aufnahme','Modus 1',275],['Messtimer','16 Sek.',275]]],
+ Z2:['Z',2,[['Gitteranzeige','Aus',276],['Movie-Aufn.größe','1920x1080',265],['Digitalzoom','Deaktivieren',267],['Tonaufnahme','Automatisch',268],['Timecode','',270],['Video-Schnappschuss','Deaktivieren',277]]],
+ w1:['w',1,[['Bilder schützen','',320],['Bild rotieren','',301],['Bilder löschen','',322],['Druckauftrag','',355],['Fotobuch-Einstellung','',359],['Kreativfilter','',335],['RAW-Bildbearbeitung','',328]]],
+ w2:['w',2,[['Größe ändern','',333],['Bewertung','',302],['Diaschau','',312],['Bildsprung mit Hauptwahlrad','',297]]],
+ w3:['w',3,[['Überbelichtungswarnung','Deaktiv',294],['AF-Messfeldanzeige','Deaktiv',294],['Wiedergaberaster','Aus',291],['Histogrammanzeige','Helligkeit',295],['Movie Wg.-Zähler','Aufnahmezeit',271],['Strg über HDMI','Deaktiv',317]]],
+ e1:['e',1,[['Ordner wählen','',149],['Datei-Nr.','Reihenauf.',151],['Autom. Drehen','Ein',325],['Karte formatieren','',57],['Eye-Fi-Einstellungen','nur mit Eye-Fi-Karte',401]]],
+ e2:['e',2,[['Auto.Absch.aus','1 Min.',59],['LCD-Helligkeit','',324],['LCD Aus/Ein','Auslöser',60,'f'],['Datum/Zeit/Zone','',37],['Sprache','Deutsch',39],['GPS-Geräteeinstellungen','nur mit GP-E2',null]]],
+ e3:['e',3,[['Videosystem','PAL',265],['Erläuterungen','Aktiv',69],['Touch-Steuerung','Standard',56],['INFO-Taste Anzeigeoptionen','',394],['WLAN','Deaktiv',413],['WLAN-Funktion','',413]]],
+ e4:['e',4,[['Sensorreinigung','',340],['Info Akkuladung','',396],['Anzeige Zertifizierungs-Logo','',393],['Individual-Aufnahmemodus (C-Modus)','',390],['Alle Kamera-Einst.löschen','',61],['Copyright-Informationen','',153],['Firmware-Vers.','',null]]],
+ c1:['c',0,[['C.Fn I: Belichtung','',365],['C.Fn II: Autofokus','',368],['C.Fn III: Operation/Weiteres','',375],['Alle C.Fn löschen','',362]]],
+ m1:['m',0,[['My Menu Einstellungen','',389]]]
+};
+const MSET={f:['z1','z2','z3','z4','A1','A2','w1','w2','w3','e1','e2','e3','e4','c1','m1'],m:['z1','z2','z3','z4','Z1','Z2','w1','w2','w3','e1','e2','e3','e4','c1','m1']};
+const tname=k=>{const [g,n]=MD[k];return MG[g].n+(n?' '+n:'')};
+const titems=(k,mov)=>MD[k][2].filter(it=>!it[3]||it[3]===(mov?'m':'f'));
+const nrm=t=>t.toLowerCase().replace(/[^a-z0-9äöüß]/g,'');
+function mfind(k,mov,name){const q=nrm(name),its=titems(k,mov);let i=its.findIndex(it=>nrm(it[0])===q);if(i<0)i=its.findIndex(it=>{const n=nrm(it[0]);return n.length>3&&q.length>3&&(n.startsWith(q.slice(0,6))||q.startsWith(n.slice(0,6)))});return i<0?null:i}
+// Kamera-Menü zeichnen. o: {mov,ti,ii,val,tap,big}
+function cmenu(o){const set=MSET[o.mov?'m':'f'],k=set[o.ti],g=MD[k][0],col=MG[g].c,B_=o.tap?'button type="button"':'div',E=o.tap?'button':'div';
+ const tabs=set.map((kk,i)=>{const [gg,n]=MD[kk];return `<${B_} class="ct${i===o.ti?' a':''}" style="--tc:${MG[gg].c}" ${o.tap?`data-mt="${i}" aria-label="${esc(tname(kk))}"`:''}><i class="dots">${n?'•'.repeat(n):'&nbsp;'}</i>${MICO[gg]}</${E}>`}).join('');
+ const its=titems(k,o.mov),max=o.big?99:7;let off=0;if(!o.big&&o.ii!=null&&o.ii>=max)off=o.ii-max+1;
+ const rows=its.slice(off,off+max).map((it,j)=>{const i=j+off,v=i===o.ii&&o.val?o.val:it[1];return `<${B_} class="cr${i===o.ii?' a':''}" ${o.tap?`data-mi="${i}"`:''}><span>${esc(it[0])}</span><em>${esc(v)}</em></${E}>`}).join('');
+ return `<div class="cm${o.big?' big':''}" style="--tc:${col}"><div class="cts">${tabs}</div><div class="cns"><b>${esc(tname(k))}${o.mov&&/[zZ]/.test(g)?' · Movie-Modus':''}</b></div><div class="crs">${rows}</div></div>`}
+
+function tabIdx(name,mov){const set=MSET[mov?'m':'f'];return set.findIndex(k=>tname(k)===name)}
+
+let cur=null,idx=0;
+$('groups').innerHTML=['Fotos','Video','Technik'].map(g=>`<h2>${g}</h2><div class="list">${D.filter(x=>x.g===g).map(x=>`<button type="button" class="it" data-id="${x.id}"><b>${esc(x.mode)}</b><span>${esc(x.n)}</span><i>${x.s.length} Schritte</i></button>`).join('')}</div>`).join('');
+
+// ---------- Zeichnungen ----------
+function lcd(x,h){const v=qvals(x),c=k=>h===k?' h':'';
+ return `<div class="lcd"><div class="lcdp"><div class="l1"><b>${esc(v.tv==='BULB'?'buLb':v.tv.replace('1/',''))}</b><b>${esc(v.av.replace('F',''))}</b><span class="${c('iso')}"><small>ISO</small>${esc(v.iso==='AUTO'?'A':v.iso)}</span></div><div class="l2"><span class="sc">${scale(v.comp,v.aeb)}</span></div><div class="l3"><span class="${c('af')}">${esc(v.afop)}</span><span class="${c('drive')}">${SV[DRV[v.drive]]}</span><span class="${c('meter')}">${SV[MET[v.meter][0]]}</span><span>${SV.q_fl}</span></div></div><div class="dl">LCD-Anzeige oben auf der Kamera</div></div>`}
+const AFP=[[3,0],[4,1],[5,2],[4,3],[3,4]];
+function vf(x,mode){let pts='';let n=0;AFP.forEach(([cnt,r])=>{for(let i=0;i<cnt;i++){const xx=50+(i-(cnt-1)/2)*11,yy=22+r*14;const on=mode==='single'?(r===2&&i===2):mode==='zone'?(Math.abs(r-2)<=1&&Math.abs(xx-50)<12):true;pts+=`<rect x="${xx-3.5}" y="${yy-4}" width="7" height="8" class="${on?'on':''}"/>`;n++}});
+ return `<div class="vf"><svg viewBox="0 0 100 90">${mode==='auto'?'<path class="br" d="M20 12h-6v62h6M80 12h6v62h-6"/>':''}${pts}</svg><div class="vfb">${esc(qvals(x).tv)}  ${esc(qvals(x).av)}  ISO ${esc(qvals(x).iso)}</div><div class="dl">Blick durch den Sucher: ${esc(AFA[mode][1])}</div></div>`}
+function sw(opts,h,label){return `<div class="sw"><div>${opts.map(o=>`<span class="${o===h?'h':''}">${o}</span>`).join('')}</div><div class="dl">${label}</div></div>`}
+function screen(s,x){
+ const t=s.t;let m;const mv=x.g==='Video';
+ if(/Hauptschalter/.test(t))return [sw(['OFF','ON'],'ON','Hauptschalter links neben dem Modus-Wahlrad'),'Hauptschalter'];
+ if(/Schalter für Livebild/.test(t)){const mov=/\[Movie\]/.test(t);return [sw(['Livebild','Movie'],mov?'Movie':'Livebild','Schalter um die Start-/Stopptaste'),'Livebild-/Movie-Schalter']}
+ if(m=t.match(/Modus-Wahlrad auf \[([^\]]+)\]/)){const l=m[1];return [`<div class="dial"><div class="knob"><b>${esc(l)}</b></div><div class="dl">Sperrtaste drücken und auf ${esc(l)} drehen</div></div>`,'Modus-Wahlrad']}
+ if(m=t.match(/\{(?:Menü › )?([^›}]+) › ([^}]+)\}/)){
+  const tab=m[1].trim(),item=m[2].split(' › ')[0].trim();
+  let val='';const a=t.slice(t.indexOf('}')).match(/auf „([^“]+)“/);if(a)val=a[1];
+  const mov=mv||/^Movie/.test(tab);const ti=tabIdx(tab,mov);
+  if(ti>=0){const ii=mfind(MSET[mov?'m':'f'][ti],mov,item);return [cmenu({mov,ti,ii,val}),`Menü: ${tab}`]}
+ }
+ if(/\[Q-Taste\]/.test(t)){const sel=/Szenensymbol/.test(t)?'mode':/Blitz/.test(t)?'flash':/AWB|Weißabgleich/.test(t)?'wb':'iso';const v=qvals(x);return [qscreen(v,{sel}),'Taste Q: Schnelleinstellung']}
+ if(/\[DRIVE-Taste\]/.test(t))return [lcd(x,'drive'),'DRIVE-Taste'];
+ if(/\[AF-Taste\]/.test(t))return [lcd(x,'af'),'AF-Taste'];
+ if(/\[ISO-Taste\]/.test(t))return [lcd(x,'iso'),'ISO-Taste'];
+ if(/\[AF-Bereich-Taste\]|AF-Messfeld mit dem/.test(t))return [vf(x,qvals(x).afarea),'Sucher, AF-Messfelder'];
+ if(/Wasserwaage/.test(t))return [live(x,'')+'<div class="lvl"><i></i></div>','Elektronische Wasserwaage'];
+ if(/Vergrößerung|Entfernungsring/.test(t))return [live(x,'',false,false,true)+'<div class="zm"></div>','Livebild, manueller Fokus'];
+ if(/Start-\/Stopptaste\] drücken\. |Aufnahme starten|Nach der eingestellten Zeit/.test(t))return [live(x,'',true,false,true)+'<div class="frame"></div>','Aufnahme läuft'];
+ if(/^Kamera auf ein Stativ/.test(t))return ['<div class="tri"><svg viewBox="0 0 100 110" fill="none" stroke="#cfd3d6" stroke-width="5" stroke-linecap="round"><rect x="25" y="4" width="50" height="30" rx="5" fill="#2c2f32"/><circle cx="50" cy="19" r="10" fill="#111"/><path d="M50 38v18M50 56 20 104M50 56l30 48M50 56v48"/></svg><div class="dl">Kamera auf Stativ</div></div>','Vorbereitung'];
+ let h='';
+ if(/Verschlusszeit/.test(t)&&/Blende/.test(t))h='tb';else if(/Verschlusszeit|kurze Zeit|lange Zeit/.test(t))h='t';else if(/Blende|Blendenzahl/.test(t))h='b';else if(/Belichtungs|heller|dunkler/.test(t))h='e';else if(/ISO/.test(t))h='i';
+ const af=/halb|scharf|Fokus|tippen/.test(t);const lvw=mv||/Livebild|Display|tippen/.test(t)||x.id==='livebild';
+ return [live(x,h,false,af,lvw),lvw?'Livebild auf dem Display':'Sucheranzeige']
+}
+function live(x,h,rec,af,lvw){
+ const v=qvals(x);const mode=x.mode==='MF'||x.mode==='—'?'Av':x.mode;
+ const c=k=>h.includes(k)?'h':'';
+ return `<div class="lv"><div class="sun"></div><div class="hill"></div><div class="tree"></div></div>${af?`<div class="af ${v.afop==='AI SERVO'?'b':'g'}"></div>`:''}${lvw?`<div class="tl">${esc(mode)}</div><div class="tr ${rec?'rec':''}">${rec?'● REC':x.g==='Video'?'STBY':esc(v.afop)}</div>`:'<div class="vfm"></div>'}<div class="bar"><span class="${c('t')}">${esc(v.tv)}</span><span class="${c('b')}">${esc(v.av)}</span><span class="${c('e')}">${v.comp?'+'+v.comp:'±0'}</span><span class="${c('i')}">ISO ${esc(v.iso)}</span></div>`;
+}
+
+function open(id,i){
+ cur=byId[id];if(!cur)return home();
+ idx=Math.max(0,Math.min(i??(store.get('pos-'+id)||0),cur.s.length));
+ view('wiz');
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ draw();
+}
+function summary(){
+ const x=cur,vid=x.g==='Video';
+ $('wt').textContent=x.n;$('wc').textContent='Ergebnis';
+ $('dots').innerHTML=x.s.concat([0]).map(()=>'<i class="d"></i>').join('');
+ let body;
+ if(!vid){const v=qvals(x),c=qchg(v);$('scr').innerHTML=qscreen(v,{chg:c});$('scr').setAttribute('aria-label','Schnelleinstellungsbildschirm');$('sl').textContent='Taste Q';
+  body=`<div class="num">Geschafft</div><p class="st">So sollte dein Schnelleinstellungsbildschirm jetzt ungefähr aussehen.</p><p class="sd">Drück an der Kamera die INFO-Taste, bis die Aufnahmefunktionen erscheinen, dann die Taste Q, und vergleiche. Gelb markiert ist, was sich gegenüber der Grundeinstellung geändert hat. Werte wie 1/125 oder ISO 100 sind Beispiele. In den Modi SCN und A+ sieht der Bildschirm einfacher aus.</p><div class="chips2">${[...c].map(k=>`<span>${esc(QF[k].n)}: ${esc(QF[k].val(v))}</span>`).join('')}</div>`;}
+ else{$('scr').innerHTML=live(x,'',false,false,true);$('scr').setAttribute('aria-label','Movie-Aufnahmebereitschaft');$('sl').textContent='Movie-Aufnahmebereitschaft';
+  body=`<div class="num">Geschafft</div><p class="st">Die Kamera ist bereit für die Aufnahme.</p><p class="sd">Im Movie-Modus zeigt die Taste Q eigene Felder. Prüfe dort Movie-Aufnahmegröße und AF-Methode.</p>`;}
+ body+=`${x.tips?`<div class="tips"><b>Tipps</b><ul>${x.tips.map(t=>`<li>${K(t)}</li>`).join('')}</ul></div>`:''}${x.alt?`<div class="tips"><button type="button" class="it" data-id="${x.alt[0]}" style="width:100%"><span>${esc(x.alt[1])}</span></button></div>`:''}${vid?'':`<div class="tips"><button type="button" class="it" data-tab="qv" style="width:100%"><span>Alle Felder und Optionen erklärt</span></button></div>`}`;
+ $('body').innerHTML=body;$('prev').disabled=false;$('next').textContent='Fertig';
+ store.set('pos-'+x.id,idx);scrollTo(0,0);
+}
+const refA=r=>r?`<a href="${LNK(r[0])}" target="_blank" rel="noopener">${esc(r[1])}, S. ${r[0]}</a>`:'';
+function draw(){
+ if(idx>=cur.s.length)return summary();
+ const x=cur,s=x.s[idx],n=x.s.length,r=R[s.r];
+ $('wt').textContent=x.n;$('wc').textContent=`Schritt ${idx+1} von ${n}`;
+ $('dots').innerHTML=x.s.concat([0]).map((_,i)=>`<i class="${i<=idx?'d':''}"></i>`).join('');
+ const [html,lab]=screen(s,x);$('scr').innerHTML=html;$('scr').setAttribute('aria-label',lab);$('sl').textContent=lab;
+ const last=idx===n-1;
+ $('body').innerHTML=`<div class="num">Schritt ${idx+1}</div><p class="st">${K(s.t)}</p>${s.d?`<p class="sd">${K(s.d)}</p>`:''}${r?`<div class="ref">Anleitung: ${refA(r)}</div>`:''}`;
+ $('prev').disabled=idx===0;$('next').textContent=last?'Ergebnis zeigen':'Weiter';
+ store.set('pos-'+x.id,idx);store.set('last',x.id);
+ scrollTo(0,0);
+}
+function view(v){for(const s of ['home','wiz','qv','mv'])$(s).classList.toggle('on',s===v)}
+function home(){view('home');history.replaceState(null,'','#start');}
+let qsel=store.get('qsel')||'alo';if(!QF[qsel])qsel='alo';
+function qview(){
+ const v=Object.assign({},QD,{mode:'M'});
+ $('qscr').innerHTML=qscreen(v,{tap:true,sel:qsel});
+ const f=QF[qsel],r=R[f.r],cv=f.cur(v);
+ $('fd').innerHTML=`<h3>${esc(f.n)}</h3><p class="how">${esc(f.how)}</p>${f.o.length?`<ul class="ops">${f.o.map(([a,b,ic])=>`<li class="${a===cv?'cur':''}${ic?' ic':''}">${ic?`<i class="oi">${SV[ic]||`<em>${ic}</em>`}</i>`:''}<b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`:''}${r?`<p class="ref">Anleitung: ${refA(r)}</p>`:''}<p class="ref">So änderst du ein Feld: INFO-Taste drücken, bis die Aufnahmefunktionen erscheinen, dann Taste Q. Feld mit dem Multi-Controller wählen, Wert mit dem Hauptwahlrad oder Schnellwahlrad ändern. SET öffnet bei manchen Feldern eine eigene Seite.</p>`;
+}
+
+// ---------- Menü-Ansicht mit Verlauf ----------
+let ms={mov:false,ti:0,ii:null};
+const relD=(p)=>D.filter(x=>x.s.some(st=>R[st.r]&&R[st.r][0]===p));
+function mhash(o){return '#menu/'+(o.mov?'m':'f')+'/'+o.ti+(o.ii!=null?'/'+o.ii:'')}
+function mparse(h){const m=h.match(/^#menu(?:\/([fm])\/(\d+)(?:\/(\d+))?)?$/);if(!m)return null;if(!m[1])return {mov:false,ti:0,ii:null};const o={mov:m[1]==='m',ti:+m[2],ii:m[3]!=null?+m[3]:null};const set=MSET[o.mov?'m':'f'];if(o.ti>=set.length)o.ti=0;if(o.ii!=null&&o.ii>=titems(set[o.ti],o.mov).length)o.ii=null;return o}
+let mdepth=0;
+function mgo(o,push){ms=o;if(push!==false){if(location.hash!==mhash(o)){history.pushState(null,'',mhash(o));mdepth++}}else history.replaceState(null,'',mhash(o));mdraw()}
+function mdraw(){const set=MSET[ms.mov?'m':'f'],k=set[ms.ti];
+ $('mtg').innerHTML=`<button type="button" data-mm="0" class="${ms.mov?'':'a'}">Foto (Sucher/Livebild)</button><button type="button" data-mm="1" class="${ms.mov?'a':''}">Movie</button>`;
+ $('mscr').innerHTML=cmenu({mov:ms.mov,ti:ms.ti,ii:ms.ii,tap:true,big:true});
+ if(ms.ii==null){$('md').innerHTML=`<div class="mback"><button type="button" data-mb="1"><kbd>MENU</kbd>Zurück</button></div>`;return}
+ const it=titems(k,ms.mov)[ms.ii],rel=it[2]?relD(it[2]):[];
+ $('md').innerHTML=`<div class="md"><h3>${esc(it[0])}</h3><p class="pth">${esc(tname(k))}${ms.mov?' (Movie-Modus)':''}${it[1]?` · Voreinstellung: ${esc(it[1])}`:''}</p>${it[2]?`<a class="btn" href="${LNK(it[2])}" target="_blank" rel="noopener">In der Anleitung lesen (S. ${it[2]})</a>`:'<p class="pth">Dazu steht in der Anleitung keine eigene Seite.</p>'}${rel.length?`<b>Passende Vorhaben</b><div class="rel">${rel.map(x=>`<button type="button" class="it" data-id="${x.id}"><b>${esc(x.mode)}</b><span>${esc(x.n)}</span></button>`).join('')}</div>`:''}<div class="mback"><button type="button" data-mb="1"><kbd>MENU</kbd>Zurück zur Liste</button></div></div>`;
+ $('md').scrollIntoView({block:'nearest'})}
+function showM(o){view('mv');mdepth=0;mgo(o||ms,true);scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-mt],[data-mi],[data-mm],[data-mb]');if(!a||!$('mv').classList.contains('on'))return;e.stopPropagation();const d=a.dataset;
+ if(d.mt!=null)return mgo({...ms,ti:+d.mt,ii:null});
+ if(d.mi!=null)return mgo({...ms,ii:+d.mi});
+ if(d.mm!=null){const mov=d.mm==='1';const k=MSET[ms.mov?'m':'f'][ms.ti];let ti=MSET[mov?'m':'f'].indexOf(k);if(ti<0)ti=4;return mgo({mov,ti,ii:null})}
+ if(d.mb!=null){if(mdepth>1){history.back()}else if(ms.ii!=null)mgo({...ms,ii:null},false);else home()}},true);
+addEventListener('popstate',()=>{const o=mparse(location.hash);if(o){view('mv');ms=o;if(mdepth>0)mdepth--;mdraw()}else if($('mv').classList.contains('on')){mdepth=0;home()}});
+function showQ(){view('qv');qview();history.replaceState(null,'','#display');scrollTo(0,0)}
+function step(d){if(!cur)return;if(idx+d>cur.s.length){store.set('pos-'+cur.id,0);home();return}if(idx+d<0)return;idx+=d;draw()}
+
+function find(q){
+ const w=q.toLowerCase().replace(/[^a-zäöüß0-9 ]/g,' ').split(/\s+/).filter(t=>t.length>2);
+ let best=null,bs=0;
+ for(const x of D){const hay=(x.k+' '+x.n).toLowerCase();let s=0;for(const t of w){if(hay.includes(t))s+=2;else if(hay.split(' ').some(h=>h.length>3&&t.startsWith(h.slice(0,4))))s+=1}if(s>bs){bs=s;best=x}}
+ return best;
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)return open(c.dataset.id,0);const t=e.target.closest('[data-tab]');if(t)return t.dataset.tab==='qv'?showQ():t.dataset.tab==='mv'?showM():home();const f=e.target.closest('[data-f]');if(f){qsel=f.dataset.f;store.set('qsel',qsel);qview();$('fd').scrollIntoView({block:'nearest'})}});
+$('prev').addEventListener('click',()=>step(-1));
+$('next').addEventListener('click',()=>step(1));
+$('home-btn').addEventListener('click',home);
+$('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const x=find(q);if(x){$('hint').textContent='';open(x.id,0)}else $('hint').textContent='Nichts Passendes gefunden. Andere Wörter probieren oder unten wählen.'});
+addEventListener('keydown',e=>{if(!$('wiz').classList.contains('on')||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let sx=null,sy=0;
+$('wiz').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('wiz').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&(!cur||h!==cur.id||!$('wiz').classList.contains('on')))open(h)});
+const h0=location.hash.slice(1);if(byId[h0])open(h0);else if(h0==='display')showQ();else{const mo=mparse(location.hash);if(mo){view('mv');ms=mo;mdraw()}}
+
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
