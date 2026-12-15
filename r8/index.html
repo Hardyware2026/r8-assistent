@@ -283,6 +283,11 @@ const R={
  afber:['UG-05_AF-Drive_0070','Auswählen des AF-Bereichs'],
  mf:['UG-05_AF-Drive_0080','Manueller Fokus'],
  drive:['UG-05_AF-Drive_0120','Auswählen der Betriebsart'],
+ strom:['UG-08_Set-up_0270','Stromsparmodus'],
+ dbr:['UG-04_Shooting_0690','Bildrate für Bildschirmanzeige'],
+ bhell:['UG-08_Set-up_0180','Bildschirmhelligkeit'],
+ flug:['UG-07_Network_0120','Flugzeugmodus'],
+ afanp:['UG-05_AF-Drive_0110','AF-Funktionen anpassen'],
  self:['UG-05_AF-Drive_0130','Verwenden des Selbstauslösers']
 };
 const K=s=>s.replace(/\[([^\]]+)\]/g,'<kbd>$1</kbd>').replace(/\{([^}]+)\}/g,'<span class="path">$1</span>');
@@ -411,7 +416,18 @@ const D=[
 {id:'mf',g:'Technik',n:'Manuell scharfstellen',k:'manuell fokus mf scharfstellen peaking autofokus klappt nicht',mode:'MF',v:[['Fokus','MF'],['Hilfe','Peaking'],['Lupe','Vergrößerung'],['Extra','Fokusassistent']],
  lead:'Wenn der Autofokus nicht greift, vergrößern und von Hand scharfstellen.',
  s:[{t:'Fokusmodus auf MF: Schalter am Objektiv oder {Menü › Autofokus › Fokussiermodus}.',r:'mf'},{t:'{Menü › Autofokus › Einst. für MF Peaking} auf „Ein“.',r:'mf'},{t:'Auf die Vergrößerungstaste tippen, mit dem [Multi-Controller] den Ausschnitt verschieben.',r:'mf'},{t:'Mit dem Fokusring scharfstellen, dann wieder auf die Vergrößerung tippen.',r:'mf'}],
- tips:['{Autofokus › Fokusassistent} auf „Ein“ zeigt, in welche Richtung du drehen musst.']}
+ tips:['{Autofokus › Fokusassistent} auf „Ein“ zeigt, in welche Richtung du drehen musst.']},
+{id:'akku',g:'Technik',n:'Akku sparen',k:'akku sparen strom stromsparen energie batterie lp-e17 laufzeit länger ausdauer leer akkuleistung stromsparmodus bildschirm aus sucher aus abschaltung flugzeugmodus bluetooth wlan helligkeit bildrate vorschau af kontinuierlicher af',mode:'Akku',noq:1,v:[['Stromsparmodus','kurze Zeiten'],['Bildrate','Stromsparen'],['Funk','Flugzeugmodus'],['Vorschau AF','Deaktiv.']],
+ lead:'Die R8 hat einen kleinen Akku (LP-E17), deshalb lohnen sich diese Einstellungen.',
+ s:[{t:'Stromsparmodus: {Menü › Einstellung › Stromsparmodus}. Stell „Bildschirm aus“, „Sucher aus“ und „Autom. Absch.“ auf kurze Zeiten, zum Beispiel 30 Sek. bis 1 Min.',d:'Das Einstellungs-Menü ist das gelbe Register. Was du „Display aus“ nennst, heißt an der Kamera „Bildschirm aus“. Es gibt dort auch noch den „Bildschirm-Dimmer“.',r:'strom'},
+  {t:'Bildrate der Anzeige: {Menü › Aufnahme › Display-Bildr. einst.} auf Stromsparen statt Flüssig stellen. Das senkt die Bildrate in Sucher und Display.',d:'An der R8 II heißt der Punkt „Display-Bildr. einst.“ (nicht „Anzeigeleistung“), und die andere Einstellung heißt „Flüssig“ (nicht „Gleichmäßig“).',r:'dbr'},
+  {t:'Display-Helligkeit etwas herunterdrehen: {Menü › Einstellung › Bildschirmhelligkeit}.',d:'Mit dem [Schnellwahlrad] einstellen, dann [Q/SET] drücken. Für den Sucher gibt es daneben „Sucherhelligkeit“.',r:'bhell'},
+  {t:'Bluetooth und WLAN ausschalten, wenn du sie nicht brauchst: {Menü › Kommunikation › Flugzeugmodus} auf „Ein“.',d:'Das Menü heißt an der Kamera „Kommunikationsfunktionen“, Seite „Netzwerkeinst.“. Dort kannst du auch einzeln über „WLAN-Einstellungen“ und „Bluetooth-Einstell.“ abschalten.',r:'flug'},
+  {t:'Servo-AF und Dauer-AF nur verwenden, wenn du sie wirklich brauchst: {Menü › Autofokus › AF-Betrieb} sonst auf „One-Shot AF“.',d:'Beim Filmen gilt das Gleiche für „Movie-Servo-AF“.',r:'afb'},
+  {t:'Außerdem {Menü › Autofokus › Vorschau AF} auf „Deaktiv.“ stellen.',d:'Was du „Kontinuierlicher AF“ nennst, heißt an der R8 II „Vorschau AF“ (Seite „AF-Funkt. anpassen“). Ist er an, stellt die Kamera schon vor dem Halbdrücken ständig scharf.',r:'afanp'},
+  {t:'Den Bildstabilisator schaltest du am Objektiv nur ein, wenn du ihn brauchst.',d:'Bei Objektiven ohne IS-Schalter geht das über {Aufnahme › IS (Bildstabilisator) Modus}.',r:'is'},
+  {t:'Den Monitor zuklappen und nur den Sucher nutzen, oder umgekehrt.',d:'Monitor mit dem Bildschirm nach innen an die Kamera klappen.',r:'teile'}],
+ tips:['Den Akkustand siehst du genau unter {Einstellung › Info Akkuladung}.','Einen geladenen Ersatzakku (LP-E17) mitnehmen.']}
 ];
 
 // ---------- Schnelleinstellungsbildschirm ----------
@@ -604,7 +620,7 @@ function screen(s,x){
  return [live(x,h,false,af),'Aufnahmebildschirm']
 }
 function live(x,h,rec,af){
- const mode=x.mode==='MF'||x.mode==='—'?'Av':x.mode;
+ const mode=x.mode==='MF'||x.mode==='—'||x.mode==='Akku'?'Av':x.mode;
  const T=x.id==='langzeit'?'BULB':/sport|tiere|vor/.test(x.id)?'1/1000':x.id==='wasser'?'1/15':x.g==='Video'?'1/50':'1/250';
  const A=/portraet/.test(x.id)?'F2.8':/landschaft/.test(x.id)?'F11':'F5.6';
  const c=k=>h.includes(k)?'h':'';
@@ -623,11 +639,13 @@ function summary(){
  $('wt').textContent=x.n;$('wc').textContent='Ergebnis';
  $('dots').innerHTML=x.s.concat([0]).map(()=>'<i class="d"></i>').join('');
  let body;
- if(!vid){const v=qvals(x),c=qchg(v);$('scr').innerHTML=qscreen(v,{chg:c});$('scr').setAttribute('aria-label','Schnelleinstellungsbildschirm');$('sl').textContent='Taste Q/SET';
+ if(x.noq){$('scr').innerHTML=live(x,'');$('scr').setAttribute('aria-label','Aufnahmebildschirm');$('sl').textContent='Aufnahmebildschirm';
+  body=`<div class="num">Geschafft</div><p class="st">Deine Kamera ist jetzt auf Akku sparen eingestellt.</p><p class="sd">Brauchst du WLAN, Bluetooth oder Servo-AF wieder, schalte sie einfach wieder ein.</p>`;}
+ else if(!vid){const v=qvals(x),c=qchg(v);$('scr').innerHTML=qscreen(v,{chg:c});$('scr').setAttribute('aria-label','Schnelleinstellungsbildschirm');$('sl').textContent='Taste Q/SET';
   body=`<div class="num">Geschafft</div><p class="st">So sollte dein Schnelleinstellungsbildschirm jetzt aussehen.</p><p class="sd">Drück an der Kamera die Taste Q/SET und vergleiche. Gelb markiert ist, was sich gegenüber der Grundeinstellung geändert hat. Werte wie ISO 100 sind Beispiele.</p><div class="chips2">${[...c].map(k=>`<span>${esc(QF[k].n)}: ${esc(QF[k].val(v))}</span>`).join('')}</div>`;}
  else{$('scr').innerHTML=live(x,'',false)+'<div class="tr">STBY</div>';$('scr').setAttribute('aria-label','Movie-Aufnahmebereitschaft');$('sl').textContent='Movie-Aufnahmebereitschaft';
   body=`<div class="num">Geschafft</div><p class="st">Die Kamera ist bereit für die Aufnahme.</p><p class="sd">Im Movie-Modus sieht der Schnelleinstellungsbildschirm anders aus. Prüfe dort Aufnahmegröße und Movie-Servo-AF.</p>`;}
- body+=`${x.tips?`<div class="tips"><b>Tipps</b><ul>${x.tips.map(t=>`<li>${K(t)}</li>`).join('')}</ul></div>`:''}${x.alt?`<div class="tips"><button type="button" class="it" data-id="${x.alt[0]}" style="width:100%"><span>${esc(x.alt[1])}</span></button></div>`:''}${vid?'':`<div class="tips"><button type="button" class="it" data-tab="qv" style="width:100%"><span>Alle Felder und Optionen erklärt</span></button></div>`}`;
+ body+=`${x.tips?`<div class="tips"><b>Tipps</b><ul>${x.tips.map(t=>`<li>${K(t)}</li>`).join('')}</ul></div>`:''}${x.alt?`<div class="tips"><button type="button" class="it" data-id="${x.alt[0]}" style="width:100%"><span>${esc(x.alt[1])}</span></button></div>`:''}${vid||x.noq?'':`<div class="tips"><button type="button" class="it" data-tab="qv" style="width:100%"><span>Alle Felder und Optionen erklärt</span></button></div>`}`;
  $('body').innerHTML=body;$('prev').disabled=false;$('next').textContent='Fertig';
  store.set('pos-'+x.id,idx);scrollTo(0,0);
 }
