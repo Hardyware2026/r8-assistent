@@ -207,6 +207,16 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .spj{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.spj button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
 .spc{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);scroll-margin-top:10px}
 .spc h2{margin:0 0 8px;font:800 20px Archivo,sans-serif;color:#5aa9ff}.spc ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:17px;line-height:1.35}.spc ul ul{margin-top:6px;list-style:circle}.spc em{font-style:normal;color:#ff6b5e;font-weight:600}
+.fab{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;box-shadow:0 2px 10px #0008;color:var(--ink)}
+.fab[hidden]{display:none}.fab svg{width:24px;height:24px}
+#home h1,#qv h1,#mv h1,#sp h1{padding-right:56px}
+#srchq{width:100%;box-sizing:border-box;min-height:52px;margin:12px 0 6px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:17px Inter,system-ui,sans-serif}
+#srchr h2{margin:16px 0 6px;font:800 16px Archivo,sans-serif;color:var(--mute)}
+#srchr .sri{display:block;width:100%;margin:0 0 6px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font:inherit}
+#srchr .sri b{display:block;font-size:16px}#srchr .sri small{display:block;color:var(--mute);font-size:13px;line-height:1.3}#srchr .sri span{display:block;font-size:14px;line-height:1.35;margin-top:3px}
+#srchr mark{background:none;color:var(--hl);font-weight:700}
+.srm{color:var(--mute);margin:14px 2px}
+.flash{animation:fl 2.4s ease-out}@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--hl);background:#ffd23f22}100%{box-shadow:0 0 0 0 transparent}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -214,10 +224,17 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
+<button type="button" class="fab" id="srchbtn" aria-label="Suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+<section class="v" id="srch">
+ <div class="top"><button class="back" id="srchback" type="button" aria-label="Zurück">‹</button><div class="tt"><b>Suche</b><span>in Vorhaben, Menüs, Display und Spickzettel</span></div></div>
+ <input id="srchq" type="search" autocomplete="off" enterkeyhint="search" placeholder="z. B. HDR PQ, ISO, Weißabgleich">
+ <div id="srchr" aria-live="polite"></div>
+ <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spickzettel</button></div>
+</section>
 <section class="v on" id="home">
  <h1>Kamera-Assistent</h1>
  <p class="sub">Canon EOS 100D. Such dir aus, was du fotografieren willst. Die App zeigt dir Schritt für Schritt, was du an der Kamera drückst.</p>
- <form id="f"><input id="q" type="search" autocomplete="off" placeholder="Was hast du vor? z. B. Porträt"><button class="go" type="submit">Los</button></form>
+ <form id="f"><input id="q" type="search" autocomplete="off" placeholder="Suche, z. B. Porträt, ISO"><button class="go" type="submit">Los</button></form>
  <div id="hint" aria-live="polite"></div>
  <div id="groups"></div>
  <p class="foot">Nach der offiziellen deutschen <a href="https://gdlp01.c-wss.com/gds/4/0300011124/04/EOS_100D_Instruction_Manual_DE.pdf" target="_blank" rel="noopener">Bedienungsanleitung der EOS 100D</a> (PDF von Canon). Jeder Schritt verweist auf die Seite in der Anleitung. Die Bildschirme sind vereinfacht nachgezeichnet. Funktioniert auch offline.</p>
@@ -717,7 +734,7 @@ function draw(){
  store.set('pos-'+x.id,idx);store.set('last',x.id);
  scrollTo(0,0);
 }
-function view(v){for(const s of ['home','wiz','qv','mv','sp'])$(s).classList.toggle('on',s===v)}
+function view(v){for(const s of ['home','wiz','qv','mv','sp','srch'])$(s).classList.toggle('on',s===v);$('srchbtn').hidden=v==='wiz'||v==='srch'}
 function home(){view('home');history.replaceState(null,'','#start');}
 let qsel=store.get('qsel')||'alo';if(!QF[qsel])qsel='alo';
 function qview(){
@@ -747,7 +764,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-mt],[data-
  if(d.mi!=null)return mgo({...ms,ii:+d.mi});
  if(d.mm!=null){const mov=d.mm==='1';const k=MSET[ms.mov?'m':'f'][ms.ti];let ti=MSET[mov?'m':'f'].indexOf(k);if(ti<0)ti=3;return mgo({mov,ti,ii:null})}
  if(d.mb!=null){if(mdepth>1){history.back()}else if(ms.ii!=null)mgo({...ms,ii:null},false);else home()}},true);
-addEventListener('popstate',()=>{const o=mparse(location.hash);if(o){view('mv');ms=o;if(mdepth>0)mdepth--;mdraw()}else if($('mv').classList.contains('on')){mdepth=0;home()}});
+addEventListener('popstate',()=>{const o=mparse(location.hash);if(o){view('mv');ms=o;if(mdepth>0)mdepth--;mdraw()}else if(location.hash!=='#suche'&&$('mv').classList.contains('on')){mdepth=0;home()}});
 function showS(){view('sp');history.replaceState(null,'','#spickzettel');scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sj]');if(b)document.getElementById('sp'+b.dataset.sj).scrollIntoView({behavior:'smooth',block:'start'})});
 function showQ(){view('qv');qview();history.replaceState(null,'','#display');scrollTo(0,0)}
@@ -763,7 +780,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c
 $('prev').addEventListener('click',()=>step(-1));
 $('next').addEventListener('click',()=>step(1));
 $('home-btn').addEventListener('click',home);
-$('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const x=find(q);if(x){$('hint').textContent='';open(x.id,0)}else $('hint').textContent='Nichts Passendes gefunden. Andere Wörter probieren oder unten wählen.'});
+$('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('hint').textContent='';srchOpen(q)});
 addEventListener('keydown',e=>{if(!$('wiz').classList.contains('on')||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 let sx=null,sy=0;
 $('wiz').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
@@ -771,6 +788,58 @@ $('wiz').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedT
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&(!cur||h!==cur.id||!$('wiz').classList.contains('on')))open(h)});
 const h0=location.hash.slice(1);if(byId[h0])open(h0);else if(h0==='display')showQ();else if(h0==='spickzettel')showS();else{const mo=mparse(location.hash);if(mo){view('mv');ms=mo;mdraw()}}
 
+// Suche über alle Bereiche
+const SN=t=>String(t||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,' ').trim();
+const SP=t=>String(t||'').replace(/\[([^\]]+)\]/g,'$1').replace(/[{}]/g,'');
+let SI=null,sLast='';
+function sIndex(){
+ const L=[],add=(c,title,path,text,go,hid)=>L.push({c,title,path,text:SP(text),nt:SN(title),nx:SN(title+' '+path+' '+SP(text)+' '+(hid||'')),go});
+ for(const x of D){
+  add('Vorhaben',x.n,(x.mode?x.mode+' · ':'')+x.s.length+' Schritte','',()=>open(x.id,0),x.k);
+  x.s.forEach((s,i)=>add('VS',x.n,'Schritt '+(i+1),s.t+' '+(s.d||''),()=>open(x.id,i)));
+  if(x.tips)add('VS',x.n,'Tipps im Ergebnis',x.tips.join(' '),()=>open(x.id,x.s.length));
+ }
+ const seen=new Set();
+ if(typeof MSET!=='undefined'){
+  for(const mov of [false,true])MSET[mov?'m':'f'].forEach((k,ti)=>titems(k,mov).forEach((it,ii)=>{const key=k+'|'+it[0];if(seen.has(key))return;seen.add(key);
+   add('Menüs',it[0],tname(k)+(mov?' (Movie-Modus)':''),it[1]?'Voreinstellung: '+it[1]:'',()=>showM({mov,ti,ii}))}));
+ }else{
+  MT.forEach((t,ti)=>(t.m!=null?[false,true]:[false]).forEach(mov=>mpages(ti,mov).forEach((pg,pi)=>pg[1].forEach((it,ii)=>{const key=ti+'|'+it[0];if(seen.has(key))return;seen.add(key);
+   add('Menüs',it[0],t.n+(t.m!=null&&mov?' (Movie)':'')+' › Seite '+(pi+1),pg[0],()=>showM({ti,mov,pi,ii}))}))));
+ }
+ for(const k in QF){const f=QF[k];add('Display erklärt',f.n,'Schnelleinstellungsbildschirm',f.how+' '+(f.o||[]).map(o=>o[0]+': '+o[1]).join(' · '),()=>{qsel=k;store.set('qsel',k);showQ();const e=$('fd');e.scrollIntoView({block:'center'});sFlash(e)})}
+ document.querySelectorAll('#sp .spc').forEach(c=>{const h=c.querySelector('h2').textContent;c.querySelectorAll('li').forEach(li=>{const cl=li.cloneNode(true);cl.querySelectorAll('ul').forEach(u=>u.remove());const t=cl.textContent.trim();
+  add('Spickzettel',t.length>70?t.slice(0,68)+'…':t,h,t,()=>{showS();li.scrollIntoView({block:'center'});sFlash(li)})})});
+ return L;
+}
+function sFlash(e){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function sSnip(raw,w){const lo=raw.toLowerCase();let p=-1;for(const t of w){const i=lo.indexOf(t);if(i>=0&&(p<0||i<p))p=i}if(p<0)return '';const a=Math.max(0,p-40);let s=raw.slice(a,a+130);if(a>0)s='…'+s.replace(/^\S*\s/,'');if(a+130<raw.length)s+='…';return s}
+function sMark(s,w){let h=esc(s);for(const t of w)if(t.length>1)h=h.replace(new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>');return h}
+function sRun(q){
+ sLast=q;const nq=SN(q),w=nq.split(' ').filter(Boolean),r=$('srchr');
+ if(nq.length<2){r.innerHTML='<p class="srm">Gib ein Stichwort ein, z. B. „HDR PQ“, „ISO“ oder „Selbstauslöser“. Du findest Vorhaben, Menüpunkte, Felder im Display und Punkte vom Spickzettel.</p>';return}
+ if(!SI)SI=sIndex();
+ const cq=nq.replace(/ /g,'');
+ const hit=e=>w.every(t=>e.nx.includes(t))||e.nx.replace(/ /g,'').includes(cq);
+ const score=e=>(e.nt===nq?100:0)+(e.nt.includes(nq)?40:0)+w.filter(t=>e.nt.includes(t)).length*10+(e.nt.startsWith(w[0])?5:0);
+ const G={'Vorhaben':[],'Menüs':[],'Display erklärt':[],'Spickzettel':[]},vs=new Map();
+ for(const e of SI){if(!hit(e))continue;if(e.c==='VS'){if(!vs.has(e.title))vs.set(e.title,e);continue}G[e.c].push(e)}
+ const vt=new Set(G['Vorhaben'].map(e=>e.title));for(const [t,e] of vs)if(!vt.has(t))G['Vorhaben'].push(e);
+ let html='',n=0;const list=[];
+ for(const c in G){const a=G[c].sort((x,y)=>score(y)-score(x)).slice(0,25);if(!a.length)continue;n+=a.length;
+  html+=`<h2>${c} (${a.length})</h2>`+a.map(e=>{list.push(e);const sn=e.c==='Spickzettel'?'':sSnip(e.text,w);return `<button type="button" class="sri" data-sr="${list.length-1}"><b>${sMark(e.title,w)}</b><small>${esc(e.path)}</small>${sn?`<span>${sMark(sn,w)}</span>`:''}</button>`}).join('')}
+ r.innerHTML=n?html:'<p class="srm">Nichts gefunden. Probier ein anderes oder kürzeres Wort, z. B. nur „HDR“.</p>';
+ r._l=list;
+}
+let sT=0;
+function srchOpen(q){if(!$('srch').classList.contains('on')){if(location.hash!=='#suche')history.pushState(null,'','#suche');view('srch')}scrollTo(0,0);if(q!=null)$('srchq').value=q;sRun($('srchq').value);if(q==null)setTimeout(()=>$('srchq').focus(),50)}
+$('srchbtn').addEventListener('click',()=>srchOpen());
+$('srchback').addEventListener('click',()=>{if(history.length>1)history.back();else home()});
+$('srchq').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(()=>sRun($('srchq').value),150)});
+$('srchq').addEventListener('keydown',e=>{if(e.key==='Enter')$('srchq').blur()});
+$('srchr').addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(!b)return;e.stopPropagation();const x=$('srchr')._l[+b.dataset.sr];if(x.c!=='Menüs')history.pushState(null,'','#suche');x.go()},true);
+addEventListener('popstate',()=>{if(location.hash==='#suche'){view('srch');if($('srchq').value!==sLast)sRun($('srchq').value)}else if($('srch').classList.contains('on')){const h=location.hash.slice(1);if(byId[h])open(h);else if(h==='display')showQ();else if(h==='spickzettel')showS();else{const mo=mparse(location.hash);if(mo){view('mv');ms=mo;mdraw()}else home()}}});
+if(location.hash==='#suche'){view('srch');sRun('')}
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
