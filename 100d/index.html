@@ -203,6 +203,10 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .q .f.mode.long{font-size:clamp(12px,3.8vw,19px);white-space:normal;line-height:1.1}
 .q .f.tx{justify-content:flex-start;padding:0 8px;font:600 clamp(10px,3vw,15px) Inter,sans-serif}
 .q .f.tonwert{font-size:clamp(9px,2.8vw,14px);color:#6d7479}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tabs button{font-size:14px;line-height:1.15;padding:0 4px}
+.spj{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.spj button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.spc{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);scroll-margin-top:10px}
+.spc h2{margin:0 0 8px;font:800 20px Archivo,sans-serif;color:#5aa9ff}.spc ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:17px;line-height:1.35}.spc ul ul{margin-top:6px;list-style:circle}.spc em{font-style:normal;color:#ff6b5e;font-weight:600}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -217,7 +221,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <div id="hint" aria-live="polite"></div>
  <div id="groups"></div>
  <p class="foot">Nach der offiziellen deutschen <a href="https://gdlp01.c-wss.com/gds/4/0300011124/04/EOS_100D_Instruction_Manual_DE.pdf" target="_blank" rel="noopener">Bedienungsanleitung der EOS 100D</a> (PDF von Canon). Jeder Schritt verweist auf die Seite in der Anleitung. Die Bildschirme sind vereinfacht nachgezeichnet. Funktioniert auch offline.</p>
- <div class="tabs"><button type="button" class="a" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button></div>
+ <div class="tabs"><button type="button" class="a" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spickzettel</button></div>
 </section>
 
 <section class="v" id="qv">
@@ -225,7 +229,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <p class="sub">Das sind die Aufnahmeeinstellungen in den Modi P, Tv, Av und M. Sie erscheinen nach dem Einschalten auf dem Display. Mit der Taste Q kannst du sie ändern. Tippe ein Feld an.</p>
  <div class="cam"><div class="scr" id="qscr"></div><div class="cap"><span>Taste Q</span><span>vereinfachte Darstellung</span></div></div>
  <div class="fd" id="fd"></div>
- <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" class="a" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button></div>
+ <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" class="a" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spickzettel</button></div>
 </section>
 
 <section class="v" id="mv">
@@ -234,7 +238,16 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <div id="mtg" class="mtg"></div>
  <div id="mscr"></div>
  <div id="md"></div>
- <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" class="a" data-tab="mv">Menüs</button></div>
+ <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" class="a" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spickzettel</button></div>
+</section>
+
+<section class="v" id="sp">
+ <h1>Spickzettel</h1>
+ <p class="sub">Die Grundlagen der Fotografie auf einen Blick. Tippe ein Thema an oder scrolle einfach.</p>
+ <div class="spj"><button type="button" data-sj="0">Vorbereitung &amp; Allgemeines</button><button type="button" data-sj="1">Autofokus</button><button type="button" data-sj="2">Blende + Schärfentiefe</button><button type="button" data-sj="3">Belichtung</button><button type="button" data-sj="4">Bildaufbau + Verbesserung</button></div>
+ <div class="spc" id="sp0"><h2>Vorbereitung &amp; Allgemeines</h2><ul><li>Die Kamera so oft wie möglich dabei haben</li><li>Akkus laden</li><li>Kamera und Objektive wenn notwendig reinigen</li><li>Auf festen Stand achten, linke Hand stützt das Objektiv!</li><li>Immer im Serienbildmodus arbeiten</li><li>Display abschalten um Strom zu sparen!</li><li>Unterwegs keine Bilder löschen!</li><li>EXIF Daten betrachten und bewerten</li></ul></div><div class="spc" id="sp1"><h2>Autofokus</h2><ul><li>Passendes Autofokusfeld wählen</li><li>Mit aktivem <em>AF-Feld</em> immer auf <em>kontrastreiche Stellen</em> zielen</li><li><em>Ruhende</em> Motive: Fokuspriorität: <em>One-Shot AF</em></li><li><em>Bewegte</em> Motive: Auslösepriorität: <em>AI Servo AF</em></li><li>Oft ist die <em>Belichtungsmessung</em> an das <em>AF-Feld gekoppelt</em> (z. B. Canon)</li></ul></div><div class="spc" id="sp2"><h2>Blende + Schärfentiefe</h2><ul><li>Av-Modus: Blende wird eingestellt, Kamera bestimmt Verschlusszeit</li><li><em>Kleine Blendenzahl</em>: geöffnete Blende (viel Licht kommt an) = <em>kleine Schärfentiefe</em></li><li><em>Große Blendenzahl</em>: geschlossene Blende (wenig Licht kommt an) = <em>große Schärfentiefe</em></li><li>Schärfentiefe ist abhängig vom Abstand zum Motiv:<ul><li><em>Geringer Abstand</em> zum Motiv » <em>Schärfentiefe kurz</em></li><li><em>Großer Abstand</em> zum Motiv » <em>Schärfentiefe größer</em></li></ul></li><li><em>Weitwinkel</em> = <em>große</em> Schärfentiefe</li><li><em>Teleaufnahmen</em> = <em>geringe</em> Schärfentiefe</li><li>Mit offener Blende beginnen, nur bei Bedarf abblenden</li><li>Schärfentiefe-Prüftaste (Abblendtaste) vorne neben dem Objektiv für die Vorschau der Schärfentiefe nutzen</li><li>Schärfentiefe dehnt sich beim Abblenden in beide Richtungen aus</li></ul></div><div class="spc" id="sp3"><h2>Belichtung</h2><ul><li>Belichtungskorrektur: Taste Av± gedrückt halten und das Hauptwahlrad drehen (die 100D hat kein Daumenrad)</li><li>Belichtungswert <em>speichern</em> mit der Taste <em>✱</em> (AE-Speicherung)</li><li>Automatischer Weißabgleich (AWB) ist meistens gut<ul><li>Rot- / Blaustich mit manuellem Weißabgleich korrigieren</li></ul></li><li>ISO nachregeln, wenn die Belichtungszeit länger als 1/Brennweite ist</li><li>Besser Bildrauschen als Verwackeln</li></ul></div><div class="spc" id="sp4"><h2>Bildaufbau + Verbesserung</h2><ul><li>Was ist das Motiv?</li><li>Was ist nicht das Motiv?</li><li>Mehrere Varianten testen</li><li>Arbeite langsam an das perfekte Bild ran</li><li>Warte den richtigen Augenblick ab</li><li>Übe Selbstkritik</li><li>Achte auf Farben, Linien, Strukturen, Muster</li><li>Spiegelungen bringen häufig interessante Effekte</li><li>Bildbearbeitung macht gute Bilder besser</li><li>Lerne die Regeln und brich sie!</li><li>Finde heraus, was dir gefällt</li><li>Entwickle deinen eigenen Bildstil!</li></ul></div>
+ <p class="foot">Hardys Spickzettel, Inhalt entnommen vom pixelcatcher.de-Spickzettel. Angepasst für die 100D: Belichtungskorrektur mit Taste Av± und Hauptwahlrad, weil die 100D kein Daumenrad hat.</p>
+ <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" class="a" data-tab="sp">Spickzettel</button></div>
 </section>
 
 <section class="v" id="wiz">
@@ -704,7 +717,7 @@ function draw(){
  store.set('pos-'+x.id,idx);store.set('last',x.id);
  scrollTo(0,0);
 }
-function view(v){for(const s of ['home','wiz','qv','mv'])$(s).classList.toggle('on',s===v)}
+function view(v){for(const s of ['home','wiz','qv','mv','sp'])$(s).classList.toggle('on',s===v)}
 function home(){view('home');history.replaceState(null,'','#start');}
 let qsel=store.get('qsel')||'alo';if(!QF[qsel])qsel='alo';
 function qview(){
@@ -735,6 +748,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-mt],[data-
  if(d.mm!=null){const mov=d.mm==='1';const k=MSET[ms.mov?'m':'f'][ms.ti];let ti=MSET[mov?'m':'f'].indexOf(k);if(ti<0)ti=3;return mgo({mov,ti,ii:null})}
  if(d.mb!=null){if(mdepth>1){history.back()}else if(ms.ii!=null)mgo({...ms,ii:null},false);else home()}},true);
 addEventListener('popstate',()=>{const o=mparse(location.hash);if(o){view('mv');ms=o;if(mdepth>0)mdepth--;mdraw()}else if($('mv').classList.contains('on')){mdepth=0;home()}});
+function showS(){view('sp');history.replaceState(null,'','#spickzettel');scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sj]');if(b)document.getElementById('sp'+b.dataset.sj).scrollIntoView({behavior:'smooth',block:'start'})});
 function showQ(){view('qv');qview();history.replaceState(null,'','#display');scrollTo(0,0)}
 function step(d){if(!cur)return;if(idx+d>cur.s.length){store.set('pos-'+cur.id,0);home();return}if(idx+d<0)return;idx+=d;draw()}
 
@@ -744,7 +759,7 @@ function find(q){
  for(const x of D){const hay=(x.k+' '+x.n).toLowerCase();let s=0;for(const t of w){if(hay.includes(t))s+=2;else if(hay.split(' ').some(h=>h.length>3&&t.startsWith(h.slice(0,4))))s+=1}if(s>bs){bs=s;best=x}}
  return best;
 }
-document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)return open(c.dataset.id,0);const t=e.target.closest('[data-tab]');if(t)return t.dataset.tab==='qv'?showQ():t.dataset.tab==='mv'?showM():home();const f=e.target.closest('[data-f]');if(f){qsel=f.dataset.f;store.set('qsel',qsel);qview();$('fd').scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)return open(c.dataset.id,0);const t=e.target.closest('[data-tab]');if(t)return t.dataset.tab==='sp'?showS():t.dataset.tab==='qv'?showQ():t.dataset.tab==='mv'?showM():home();const f=e.target.closest('[data-f]');if(f){qsel=f.dataset.f;store.set('qsel',qsel);qview();$('fd').scrollIntoView({block:'nearest'})}});
 $('prev').addEventListener('click',()=>step(-1));
 $('next').addEventListener('click',()=>step(1));
 $('home-btn').addEventListener('click',home);
@@ -754,7 +769,7 @@ let sx=null,sy=0;
 $('wiz').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 $('wiz').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&(!cur||h!==cur.id||!$('wiz').classList.contains('on')))open(h)});
-const h0=location.hash.slice(1);if(byId[h0])open(h0);else if(h0==='display')showQ();else{const mo=mparse(location.hash);if(mo){view('mv');ms=mo;mdraw()}}
+const h0=location.hash.slice(1);if(byId[h0])open(h0);else if(h0==='display')showQ();else if(h0==='spickzettel')showS();else{const mo=mparse(location.hash);if(mo){view('mv');ms=mo;mdraw()}}
 
 }
 </script>
