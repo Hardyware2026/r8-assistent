@@ -261,6 +261,28 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .calc .cr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:4px 0;font-size:15px}.calc .cr span,.calc .cr b{white-space:normal;overflow:visible;text-overflow:clip;text-align:right}.calc .cr span{text-align:left}.calc .cr span{color:var(--mute)}
 .calc .cr.big b{color:var(--hl);font-size:20px}
 .calc .cw{color:#ff9b8f;margin:6px 0 0;font-size:15px}
+.tabs.t6{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}.tabs.t6 button{font-size:11.5px;letter-spacing:-.3px;padding:0}
+.tbbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.tbbar button,.tbf .tbb{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;color:var(--ink)}
+.tbbar .tbnew,.tbf .tbsave{background:var(--red);border-color:var(--red);color:#fff}
+#tbq{width:100%;font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#0e0f10;color:#fff;margin:0 0 10px}#tbq:focus{outline:none;border-color:var(--red)}
+.tbe{display:flex;gap:12px;width:100%;margin:0 0 8px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font:inherit;align-items:flex-start}
+.tbe img,.tbe .tbni{flex:none;width:72px;height:72px;border-radius:10px;object-fit:cover;background:#000;display:grid;place-items:center;font-size:28px}
+.tbe div{flex:1}.tbe b{display:block;font-size:16px;line-height:1.3}.tbe small{display:block;color:var(--mute);font-size:13px;line-height:1.35}.tbe .tbv{display:block;font-size:14px;line-height:1.35;margin-top:3px}
+.tbst{color:var(--hl);letter-spacing:1px}
+.tbinfo{color:var(--mute);font-size:14px;margin:4px 2px 12px}.tbinfo.warn{color:#ffb86b}
+.tbf h2{font:800 18px Archivo,sans-serif;color:var(--ink);margin:20px 0 8px}
+.tbf label{display:block;margin:0 0 10px;font-size:14px;color:var(--mute)}
+.tbf input[type=text],.tbf input[type=datetime-local],.tbf textarea,.tbf select{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#0e0f10;color:#fff;color-scheme:dark}
+.tbf textarea{min-height:90px;resize:vertical}.tbf input:focus,.tbf textarea:focus,.tbf select:focus{outline:none;border-color:var(--red)}
+.tbg{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.tbchk{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 10px}.tbchk label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:16px;margin:0}.tbchk input{width:26px;height:26px;accent-color:var(--red)}
+.tbstars{display:flex;gap:4px;margin:4px 0 4px}.tbstars button{width:52px;height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:28px;line-height:1;color:var(--mute)}.tbstars button.on{color:var(--hl);border-color:var(--hl)}
+.tbsl{color:var(--mute);font-size:14px;min-height:1.4em;margin:0 0 8px}
+.tbtags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tbtags button{min-height:42px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}.tbtags button.on{background:#5aa9ff;color:#000;border-color:#5aa9ff}
+.tbimg{margin:4px 0 10px}.tbimg img{display:block;max-width:100%;max-height:320px;border-radius:12px;margin:0 0 8px}
+.tbmsg{color:#9fe0a0;font-size:14px;margin:4px 0 10px}.tbmsg.err{color:#ff9b8f}
+.tbact{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}.tbact .tbdel{background:transparent;color:#ff9b8f;border-color:#ff9b8f55}.tbact .tbdel.sure{background:#b3261e;color:#fff;border-color:#b3261e}
+.tbex{margin:22px 0 0;padding:14px;border-radius:14px;border:1px solid var(--line);background:#181a1d}.tbex h2{margin:0 0 6px;color:var(--ink);font:800 18px Archivo,sans-serif}.tbex p{color:var(--mute);font-size:14px;margin:0 0 10px}.tbex .tbbar{margin:0}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -270,10 +292,10 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 <body>
 <button type="button" class="fab" id="srchbtn" aria-label="Suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
 <section class="v" id="srch">
- <div class="top"><button class="back" id="srchback" type="button" aria-label="Zurück">‹</button><div class="tt"><b>Suche</b><span>in Vorhaben, Menüs, Display, Spickzettel und Packliste</span></div></div>
+ <div class="top"><button class="back" id="srchback" type="button" aria-label="Zurück">‹</button><div class="tt"><b>Suche</b><span>in Vorhaben, Menüs, Display, Spickzettel, Packliste und Tagebuch</span></div></div>
  <input id="srchq" type="search" autocomplete="off" enterkeyhint="search" placeholder="z. B. HDR PQ, ISO, Weißabgleich">
  <div id="srchr" aria-live="polite"></div>
- <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button></div>
+ <div class="tabs t6"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button><button type="button" data-tab="tb">Tage&shy;buch</button></div>
 </section>
 <section class="v on" id="home">
  <h1>Kamera-Assistent</h1>
@@ -282,7 +304,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <div id="hint" aria-live="polite"></div>
  <div id="groups"></div>
  <p class="foot">Nach der offiziellen deutschen <a href="https://gdlp01.c-wss.com/gds/2/0300012002/04/EOS_70D_Instruction_Manual_DE.pdf" target="_blank" rel="noopener">Bedienungsanleitung der EOS 70D</a> (PDF von Canon). Jeder Schritt verweist auf die Seite dort. Die Displays sind vereinfacht nachgezeichnet.</p>
- <div class="tabs"><button type="button" class="a" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button></div>
+ <div class="tabs t6"><button type="button" class="a" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button><button type="button" data-tab="tb">Tage&shy;buch</button></div>
 </section>
 
 <section class="v" id="qv">
@@ -290,7 +312,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <p class="sub">Der Schnelleinstellungsbildschirm in den Modi P, Tv, Av, M und B: INFO-Taste drücken, bis die Aufnahmefunktionen erscheinen, dann Taste Q. Tippe ein Feld an.</p>
  <div class="cam"><div class="scr" id="qscr"></div><div class="cap"><span>Taste Q</span><span>vereinfachte Darstellung</span></div></div>
  <div class="fd" id="fd"></div>
- <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" class="a" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button></div>
+ <div class="tabs t6"><button type="button" data-tab="home">Vorhaben</button><button type="button" class="a" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button><button type="button" data-tab="tb">Tage&shy;buch</button></div>
 </section>
 
 <section class="v" id="mv">
@@ -299,7 +321,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <div id="mtg" class="mtg"></div>
  <div id="mscr"></div>
  <div id="md"></div>
- <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" class="a" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button></div>
+ <div class="tabs t6"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" class="a" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button><button type="button" data-tab="tb">Tage&shy;buch</button></div>
 </section>
 
 <section class="v" id="sp">
@@ -308,7 +330,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <div class="spj"><button type="button" data-sj="0">Vorbereitung &amp; Allgemeines</button><button type="button" data-sj="1">Autofokus</button><button type="button" data-sj="2">Blende + Schärfentiefe</button><button type="button" data-sj="3">Belichtung</button><button type="button" data-sj="4">Bildaufbau + Verbesserung</button></div>
  <div class="spc" id="sp0"><h2>Vorbereitung &amp; Allgemeines</h2><ul><li>Die Kamera so oft wie möglich dabei haben</li><li>Akkus laden</li><li>Kamera und Objektive wenn notwendig reinigen</li><li>Auf festen Stand achten, linke Hand stützt das Objektiv!</li><li>Immer im Serienbildmodus arbeiten</li><li>Display abschalten um Strom zu sparen!</li><li>Unterwegs keine Bilder löschen!</li><li>EXIF Daten betrachten und bewerten</li></ul></div><div class="spc" id="sp1"><h2>Autofokus</h2><ul><li>Passendes Autofokusfeld wählen</li><li>Mit aktivem <em>AF-Feld</em> immer auf <em>kontrastreiche Stellen</em> zielen</li><li><em>Ruhende</em> Motive: Fokuspriorität: <em>ONE SHOT</em></li><li><em>Bewegte</em> Motive: Auslösepriorität: <em>AI SERVO</em></li><li>Oft ist die <em>Belichtungsmessung</em> an das <em>AF-Feld gekoppelt</em> (z. B. Canon)</li></ul></div><div class="spc" id="sp2"><h2>Blende + Schärfentiefe</h2><ul><li>Av-Modus: Blende wird eingestellt, Kamera bestimmt Verschlusszeit</li><li><em>Kleine Blendenzahl</em>: geöffnete Blende (viel Licht kommt an) = <em>kleine Schärfentiefe</em></li><li><em>Große Blendenzahl</em>: geschlossene Blende (wenig Licht kommt an) = <em>große Schärfentiefe</em></li><li>Schärfentiefe ist abhängig vom Abstand zum Motiv:<ul><li><em>Geringer Abstand</em> zum Motiv » <em>Schärfentiefe kurz</em></li><li><em>Großer Abstand</em> zum Motiv » <em>Schärfentiefe größer</em></li></ul></li><li><em>Weitwinkel</em> = <em>große</em> Schärfentiefe</li><li><em>Teleaufnahmen</em> = <em>geringe</em> Schärfentiefe</li><li>Mit offener Blende beginnen, nur bei Bedarf abblenden</li><li>Schärfentiefe-Prüftaste (Abblendtaste) vorne am Objektivbajonett für die Vorschau der Schärfentiefe nutzen</li><li>Schärfentiefe dehnt sich beim Abblenden in beide Richtungen aus</li></ul></div><div class="spc" id="sp3"><h2>Belichtung</h2><ul><li>Belichtungskorrektur mit dem Schnellwahlrad (Daumenrad). Dreht sich nichts, den Schalter LOCK unter dem Rad lösen</li><li>Belichtungswert <em>speichern</em> mit der Taste <em>✱</em> (AE-Speicherung)</li><li>Automatischer Weißabgleich (AWB) ist meistens gut<ul><li>Rot- / Blaustich mit manuellem Weißabgleich korrigieren</li></ul></li><li>ISO nachregeln, wenn die Belichtungszeit länger als 1/Brennweite ist</li><li>Besser Bildrauschen als Verwackeln</li></ul></div><div class="spc" id="sp4"><h2>Bildaufbau + Verbesserung</h2><ul><li>Was ist das Motiv?</li><li>Was ist nicht das Motiv?</li><li>Mehrere Varianten testen</li><li>Arbeite langsam an das perfekte Bild ran</li><li>Warte den richtigen Augenblick ab</li><li>Übe Selbstkritik</li><li>Achte auf Farben, Linien, Strukturen, Muster</li><li>Spiegelungen bringen häufig interessante Effekte</li><li>Bildbearbeitung macht gute Bilder besser</li><li>Lerne die Regeln und brich sie!</li><li>Finde heraus, was dir gefällt</li><li>Entwickle deinen eigenen Bildstil!</li></ul></div>
  <p class="foot">Hardys Spickzettel, Inhalt entnommen vom pixelcatcher.de-Spickzettel. Angepasst für die 70D: Belichtungskorrektur mit dem Schnellwahlrad und LOCK-Schalter.</p>
- <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" class="a" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button></div>
+ <div class="tabs t6"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" class="a" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button><button type="button" data-tab="tb">Tage&shy;buch</button></div>
 </section>
 
 <section class="v" id="pk">
@@ -320,7 +342,27 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <div class="pkc" id="pkt"></div>
  <div id="pkl"></div>
  <p class="foot">Vorschläge für die EOS 70D. Nimm nur mit, was du wirklich hast und brauchst. Weniger Gepäck heißt oft bessere Bilder.</p>
- <div class="tabs"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" class="a" data-tab="pk">Pack&shy;liste</button></div>
+ <div class="tabs t6"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" class="a" data-tab="pk">Pack&shy;liste</button><button type="button" data-tab="tb">Tage&shy;buch</button></div>
+</section>
+
+<section class="v" id="tb">
+ <div id="tbl">
+ <h1>Tagebuch</h1>
+ <p class="sub">Halte fest, mit welchen Einstellungen du fotografiert hast und wie das Ergebnis war. So lernst du aus jedem Bild. Alles bleibt auf deinem Handy gespeichert.</p>
+ <div class="tbbar"><button type="button" class="tbnew" data-tbn="1">+ Neuer Eintrag</button></div>
+ <input id="tbq" type="search" autocomplete="off" placeholder="Einträge durchsuchen, z. B. Nacht, F2.8">
+ <div id="tbinfo" class="tbinfo"></div>
+ <div id="tblist"></div>
+ <div class="tbex"><h2>Sichern und Exportieren</h2><p>Die Einträge liegen nur auf diesem Handy. Speichere ab und zu eine Sicherung, z. B. in Google Drive oder per E-Mail an dich. Die Tabelle kannst du mit Excel oder Google Tabellen öffnen.</p>
+ <div class="tbbar"><button type="button" data-tbx="csv">Als Tabelle (Excel)</button><button type="button" data-tbx="json">Sicherung speichern</button><button type="button" data-tbx="imp">Sicherung laden</button></div>
+ <input type="file" id="tbimp" accept=".json,application/json" hidden>
+ <div id="tbxmsg" class="tbmsg" aria-live="polite"></div></div>
+ </div>
+ <div id="tbf" class="tbf" hidden>
+ <div class="top"><button class="back" type="button" data-tbback="1" aria-label="Zurück zur Liste">‹</button><div class="tt"><b id="tbft">Neuer Eintrag</b><span>Tagebuch</span></div></div>
+ <div id="tbform"></div>
+ </div>
+ <div class="tabs t6"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button><button type="button" class="a" data-tab="tb">Tage&shy;buch</button></div>
 </section>
 
 <section class="v" id="wiz">
@@ -836,7 +878,7 @@ function summary(){
  else{$('scr').innerHTML=live(x,'',false,false,true);$('scr').setAttribute('aria-label','Movie-Aufnahmebereitschaft');$('sl').textContent='Movie-Aufnahmebereitschaft';
   body=`<div class="num">Geschafft</div><p class="st">Die Kamera ist bereit für die Aufnahme.</p><p class="sd">Im Movie-Modus zeigt die Taste Q eigene Felder. Prüfe dort Movie-Aufnahmegröße und AF-Methode.</p>`;}
  body+=`${x.tips?`<div class="tips"><b>Tipps</b><ul>${x.tips.map(t=>`<li>${K(t)}</li>`).join('')}</ul></div>`:''}${x.alt?`<div class="tips"><button type="button" class="it" data-id="${x.alt[0]}" style="width:100%"><span>${esc(x.alt[1])}</span></button></div>`:''}${vid?'':`<div class="tips"><button type="button" class="it" data-tab="qv" style="width:100%"><span>Alle Felder und Optionen erklärt</span></button></div>`}`;
- $('body').innerHTML=body+calcBox(x,-1);calcBind();$('prev').disabled=false;$('next').textContent='Fertig';
+ $('body').innerHTML=body+tbBtn(x)+calcBox(x,-1);calcBind();$('prev').disabled=false;$('next').textContent='Fertig';
  store.set('pos-'+x.id,idx);scrollTo(0,0);
 }
 const refA=r=>r?`<a href="${LNK(r[0])}" target="_blank" rel="noopener">${esc(r[1])}, S. ${r[0]}</a>`:'';
@@ -852,7 +894,7 @@ function draw(){
  store.set('pos-'+x.id,idx);store.set('last',x.id);
  scrollTo(0,0);
 }
-function view(v){for(const s of ['home','wiz','qv','mv','sp','pk','srch'])$(s).classList.toggle('on',s===v);$('srchbtn').hidden=v==='wiz'||v==='srch'}
+function view(v){for(const s of ['home','wiz','qv','mv','sp','pk','srch','tb'])$(s).classList.toggle('on',s===v);$('srchbtn').hidden=v==='wiz'||v==='srch'}
 function home(){view('home');history.replaceState(null,'','#start');}
 let qsel=store.get('qsel')||'alo';if(!QF[qsel])qsel='alo';
 function qview(){
@@ -912,7 +954,7 @@ function find(q){
  for(const x of D){const hay=(x.k+' '+x.n).toLowerCase();let s=0;for(const t of w){if(hay.includes(t))s+=2;else if(hay.split(' ').some(h=>h.length>3&&t.startsWith(h.slice(0,4))))s+=1}if(s>bs){bs=s;best=x}}
  return best;
 }
-document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)return open(c.dataset.id,0);const t=e.target.closest('[data-tab]');if(t)return t.dataset.tab==='pk'?showP():t.dataset.tab==='sp'?showS():t.dataset.tab==='qv'?showQ():t.dataset.tab==='mv'?showM():home();const f=e.target.closest('[data-f]');if(f){qsel=f.dataset.f;store.set('qsel',qsel);qview();$('fd').scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)return open(c.dataset.id,0);const t=e.target.closest('[data-tab]');if(t)return t.dataset.tab==='tb'?showT():t.dataset.tab==='pk'?showP():t.dataset.tab==='sp'?showS():t.dataset.tab==='qv'?showQ():t.dataset.tab==='mv'?showM():home();const f=e.target.closest('[data-f]');if(f){qsel=f.dataset.f;store.set('qsel',qsel);qview();$('fd').scrollIntoView({block:'nearest'})}});
 $('prev').addEventListener('click',()=>step(-1));
 $('next').addEventListener('click',()=>step(1));
 $('home-btn').addEventListener('click',home);
@@ -952,6 +994,7 @@ function sIndex(){
  const pkAll=[...PK.b.map(x=>[null,x[0],x[1]]),...PK.t.map(x=>[x[0],'Für '+x[1],x[3]]),...Object.entries(PK.d).map(([k,x])=>['d:'+k,'Für '+x[0],x[1]])];
  for(const x of PK.t)add('Packliste','Packliste '+x[1],'Packliste › Was fotografierst du?',x[3].join(' '),()=>{if(!pkS.t.includes(x[0])){pkS.t.push(x[0]);store.set('pk',pkS)}showP()});
  for(const [id,g,items] of pkAll)for(const it of items)add('Packliste',it.length>70?it.slice(0,68)+'…':it,'Packliste › '+g,it,()=>{if(id&&id.startsWith('d:'))pkS.d=id.slice(2);else if(id&&!pkS.t.includes(id))pkS.t.push(id);store.set('pk',pkS);showP();const c=[...$('pkl').querySelectorAll('input[data-pk]')].find(c=>c.dataset.pk===it);if(c){const li=c.closest('li');li.scrollIntoView({block:'center'});sFlash(li)}});
+ for(const e of TBC)add('Tagebuch',e.ti||e.vhn||'Ohne Titel','Tagebuch › '+tbDate(e.t),[e.ort,tbVals(e),(e.tags||[]).join(' '),e.note,e.next].filter(Boolean).join(' · '),()=>{showT();tbEdit(e,false)});
  return L;
 }
 function sFlash(e){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
@@ -964,7 +1007,7 @@ function sRun(q){
  const cq=nq.replace(/ /g,'');
  const wa=w.map(sAlt);const hit=e=>wa.every(a=>a.some(t=>e.nx.includes(t)))||e.nx.replace(/ /g,'').includes(cq);
  const score=e=>(e.nt===nq?100:0)+(e.nt.includes(nq)?40:0)+w.filter(t=>e.nt.includes(t)).length*10+(e.nt.startsWith(w[0])?5:0);
- const G={'Vorhaben':[],'Menüs':[],'Display erklärt':[],'Spickzettel':[],'Packliste':[]},vs=new Map();
+ const G={'Vorhaben':[],'Menüs':[],'Display erklärt':[],'Spickzettel':[],'Packliste':[],'Tagebuch':[]},vs=new Map();
  for(const e of SI){if(!hit(e))continue;if(e.c==='VS'){if(!vs.has(e.title))vs.set(e.title,e);continue}G[e.c].push(e)}
  const vt=new Set(G['Vorhaben'].map(e=>e.title));for(const [t,e] of vs)if(!vt.has(t))G['Vorhaben'].push(e);
  let html='',n=0;const list=[];
@@ -982,6 +1025,213 @@ $('srchq').addEventListener('keydown',e=>{if(e.key==='Enter')$('srchq').blur()})
 $('srchr').addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(!b)return;e.stopPropagation();const x=$('srchr')._l[+b.dataset.sr];if(x.c!=='Menüs')history.pushState(null,'','#suche');x.go()},true);
 addEventListener('popstate',()=>{if(location.hash==='#suche'){view('srch');if($('srchq').value!==sLast)sRun($('srchq').value)}else if($('srch').classList.contains('on')){const h=location.hash.slice(1);if(byId[h])open(h);else if(h==='display')showQ();else if(h==='spickzettel')showS();else if(h==='packliste')showP();else{const mo=mparse(location.hash);if(mo){view('mv');ms=mo;mdraw()}else home()}}});
 if(location.hash==='#suche'){view('srch');sRun('')}
+// ---- Tagebuch (Aufnahme-Tagebuch) ----
+const TBP=typeof PRE!=='undefined'?PRE:'r8ii-';
+const TBCAM=TBP==='eos70d-'?'EOS 70D':TBP==='eos100d-'?'EOS 100D':'EOS R8 Mark II';
+const TBMODES=TBP==='eos70d-'?['A+ (Automatik)','CA (Kreativ-Automatik)','P','Tv','Av','M','B (Langzeit)','C (Individuell)','SCN (Szene)','Movie']:TBP==='eos100d-'?['A+ (Automatik)','Blitz aus','CA (Kreativ-Automatik)','SCN (Szene)','P','Tv','Av','M','Movie']:['A+ (Automatik)','P','Tv','Av','M','Fv','B (Langzeit)','C1','C2','C3','SCN (Szene)','Movie'];
+const TBF=[
+ ['mode','Aufnahmemodus','z. B. Av',TBMODES],
+ ['tv','Verschlusszeit','z. B. 1/250',['1/4000','1/2000','1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8','1/4','1/2','1 s','2 s','5 s','10 s','30 s','Bulb']],
+ ['av','Blende','z. B. F5.6',['F1.8','F2.8','F4','F5.6','F8','F11','F16','F22']],
+ ['iso','ISO','z. B. 400',['AUTO','100','200','400','800','1600','3200','6400','12800']],
+ ['ev','Belichtungskorrektur','z. B. +1/3',['-2','-1','-2/3','-1/3','±0','+1/3','+2/3','+1','+2']],
+ ['fl','Brennweite','z. B. 50 mm',[]],
+ ['obj','Objektiv','z. B. RF 24-105 mm',[]],
+ ['wb','Weißabgleich','z. B. AWB',['AWB','Tageslicht','Schatten','Wolkig','Kunstlicht','Leuchtstoff','Blitz','Farbtemperatur (K)','Manuell']],
+ ['af','AF-Betrieb','z. B. ONE SHOT',TBP==='r8ii-'?['ONE SHOT','SERVO','MF (manuell)']:['ONE SHOT','AI FOCUS','AI SERVO','MF (manuell)']],
+ ['meter','Messmethode','z. B. Mehrfeld',['Mehrfeld','Selektiv','Spot','Mittenbetont']],
+ ['drive','Betriebsart','z. B. Einzelbild',['Einzelbild','Reihenaufnahme','Selbstauslöser 2 s','Selbstauslöser 10 s','Fernbedienung']],
+ ['qual','Bildqualität','z. B. RAW + L',['L Fein','RAW','RAW + L','Full HD','4K']],
+ ['etc','Sonstiges','z. B. ND-Filter, HDR, Intervall',[]]
+];
+const TBTAGS=['Gut gelungen','Scharf','Unscharf','Verwackelt','Zu hell','Zu dunkel','Rauschen','Farbstich','Schöne Farben','Motiv verpasst'];
+const TBSTL=['','Misslungen','Geht so','In Ordnung','Gut','Super'];
+const tbIco='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#a2a8ad" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
+let TBC=[],tbDB=null,tbCur=null,tbFresh=false;
+function tbOpenDB(){if(tbDB)return Promise.resolve(tbDB);return new Promise((res,rej)=>{let r;try{r=indexedDB.open(TBP+'tagebuch',1)}catch(e){return rej(e)}r.onupgradeneeded=()=>r.result.createObjectStore('e',{keyPath:'id'});r.onsuccess=()=>{tbDB=r.result;res(tbDB)};r.onerror=()=>rej(r.error)})}
+function tbTx(mode,fn){return tbOpenDB().then(db=>new Promise((res,rej)=>{const tx=db.transaction('e',mode),st=tx.objectStore('e');const out=fn(st);tx.oncomplete=()=>res(out&&out.result!==undefined?out.result:out);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)}))}
+function tbLoad(){return tbTx('readonly',st=>st.getAll()).then(a=>{TBC=(a||[]).sort((x,y)=>(y.t||'').localeCompare(x.t||'')||(y.created||0)-(x.created||0));SI=null;return TBC}).catch(()=>{TBC=[];return TBC})}
+function tbPut(e){return tbTx('readwrite',st=>{st.put(e)}).then(tbLoad)}
+function tbDel(id){return tbTx('readwrite',st=>{st.delete(id)}).then(tbLoad)}
+function tbNowLocal(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function tbDate(t){if(!t)return '';const m=t.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);if(!m)return t;const d=new Date(+m[1],m[2]-1,+m[3]);return ['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]+', '+(+m[3])+'.'+(+m[2])+'.'+m[1]+' · '+m[4]+':'+m[5]+' Uhr'}
+function tbStars(n){n=n||0;return n?'★'.repeat(n)+'☆'.repeat(5-n):''}
+function tbVals(e){return [e.mode,e.tv,e.av,e.iso&&!/^iso/i.test(e.iso)?'ISO '+e.iso:e.iso,e.ev&&e.ev!=='±0'&&e.ev!=='0'?e.ev+' EV':'',e.fl].filter(Boolean).join(' · ')}
+function showT(){view('tb');if(location.hash!=='#tagebuch')history.replaceState(null,'','#tagebuch');tbShowList();tbLoad().then(tbList);scrollTo(0,0)}
+function tbShowList(){$('tbl').hidden=false;$('tbf').hidden=true}
+function tbList(){
+ if(!$('tb').classList.contains('on'))return;
+ const q=SN($('tbq').value||''),w=q.split(' ').filter(Boolean);
+ const a=w.length?TBC.filter(e=>{const s=SN([e.ti,e.ort,e.vhn,tbDate(e.t),...TBF.map(f=>e[f[0]]),(e.tags||[]).join(' '),e.note,e.next,e.stativ?'stativ':'',e.blitz?'blitz':''].join(' '));return w.every(t=>s.includes(t))}):TBC;
+ const lb=store.get('tb-backup');const since=TBC.filter(e=>!lb||(e.updated||0)>lb).length;
+ $('tbinfo').className='tbinfo'+(since>=5?' warn':'');
+ $('tbinfo').textContent=!TBC.length?'Noch keine Einträge. Tippe auf „Neuer Eintrag“ oder trag am Ende eines Vorhabens direkt ein.':(w.length?a.length+' von '+TBC.length+' Einträgen gefunden.':TBC.length+(TBC.length===1?' Eintrag':' Einträge')+'.')+(TBC.length?(lb?' Letzte Sicherung: '+new Date(lb).toLocaleDateString('de-DE')+'.':' Noch keine Sicherung gespeichert.')+(since>=5?' '+since+' Einträge sind neu seit der letzten Sicherung, speichere bald eine.':''):'');
+ $('tblist').innerHTML=a.map(e=>`<button type="button" class="tbe" data-tbo="${esc(e.id)}">${e.img?`<img src="${e.img}" alt="">`:`<span class="tbni">${tbIco}</span>`}<div><b>${esc(e.ti||e.vhn||'Ohne Titel')}</b><small>${esc(tbDate(e.t))}${e.ort?' · '+esc(e.ort):''}</small><span class="tbv">${esc(tbVals(e))}</span>${e.stars?`<span class="tbst">${tbStars(e.stars)}</span>`:''}${(e.tags||[]).length?` <small>${esc(e.tags.join(', '))}</small>`:''}</div></button>`).join('');
+}
+function tbNew(pre){const e=Object.assign({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:tbNowLocal(),stars:0,tags:[]},pre||{});tbEdit(e,true)}
+function tbVhVals(x){
+ const v=qvals(x),r={},m={mode:'mode',tv:'tv',av:'av',iso:'iso',comp:'ev',wb:'wb',afop:'af',meter:'meter',drive:'drive',qual:'qual'};
+ for(const k in m){if(v[k]==null)continue;let s;try{s=QF[k]&&QF[k].val?QF[k].val(v):v[k]}catch(err){s=v[k]}if(s==null||s==='')continue;s=String(s).replace(/^(Verschlusszeit|Blende|ISO)\s+/,'');if(k==='comp')s=s.replace(/^0$/,'±0');r[m[k]]=s}
+ if(x.mode&&!/^(—|Akku)$/.test(x.mode))r.mode=x.mode;
+ return r;
+}
+function tbFromVorhaben(id){const x=byId[id];if(!x)return tbNew();tbNew(Object.assign({vh:x.id,vhn:x.n,ti:x.n},tbVhVals(x)))}
+function tbEdit(e,isNew){
+ tbCur=JSON.parse(JSON.stringify(e));tbFresh=!!isNew;
+ view('tb');$('tbl').hidden=true;$('tbf').hidden=false;
+ if(location.hash!=='#tagebuch-eintrag'){if(location.hash!=='#tagebuch')history.replaceState(null,'','#tagebuch');history.pushState(null,'','#tagebuch-eintrag')}
+ $('tbft').textContent=isNew?'Neuer Eintrag':'Eintrag bearbeiten';
+ const c=tbCur,fv=k=>esc(c[k]||'');
+ const prev=k=>[...new Set(TBC.map(x=>x[k]).filter(Boolean))].slice(0,20);
+ const dl=(k,arr)=>{const all=[...new Set([...arr,...prev(k)])];return all.length?`<datalist id="tbd-${k}">${all.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`:''};
+ const inp=f=>`<label>${f[1]}<input type="text" data-tk="${f[0]}" value="${fv(f[0])}" placeholder="${esc(f[2])}" autocomplete="off"${f[3].length||prev(f[0]).length?` list="tbd-${f[0]}"`:''}>${dl(f[0],f[3])}</label>`;
+ const F=Object.fromEntries(TBF.map(f=>[f[0],f]));
+ const vopts=['<option value="">– kein Vorhaben –</option>',...D.filter(x=>!x.noq||x.g!=='Technik').map(x=>`<option value="${x.id}"${c.vh===x.id?' selected':''}>${esc(x.n)}</option>`)].join('');
+ $('tbform').innerHTML=`
+ <h2>Was und wann</h2>
+ <label>Motiv / Titel<input type="text" data-tk="ti" value="${fv('ti')}" placeholder="z. B. Sonnenuntergang am See" autocomplete="off"></label>
+ <label>Datum und Uhrzeit<input type="datetime-local" data-tk="t" value="${fv('t')}"></label>
+ <label>Ort<input type="text" data-tk="ort" value="${fv('ort')}" placeholder="z. B. Bodensee, Lindau" autocomplete="off" list="tbd-ort">${dl('ort',[])}</label>
+ <h2>Foto (freiwillig)</h2>
+ <div class="tbimg" id="tbimgw">${c.img?`<img src="${c.img}" alt="Vorschaubild">`:''}</div>
+ <div class="tbbar"><button type="button" class="tbb" data-tbph="1">${c.img?'Anderes Foto wählen':'Foto vom Handy wählen'}</button>${c.img?'<button type="button" class="tbb" data-tbphx="1">Foto entfernen</button>':''}</div>
+ <input type="file" id="tbph" accept="image/*" hidden>
+ <div id="tbphmsg" class="tbmsg" aria-live="polite"></div>
+ <h2>Einstellungen</h2>
+ <label>Vorhaben aus dem Assistenten<select data-tk="vh">${vopts}</select></label>
+ <div class="tbbar"><button type="button" class="tbb" data-tbvh="1">Werte vom Vorhaben übernehmen</button></div>
+ <div class="tbg">${['mode','tv','av','iso','ev','fl'].map(k=>inp(F[k])).join('')}</div>
+ ${inp(F.obj)}
+ <div class="tbg">${['wb','af','meter','drive'].map(k=>inp(F[k])).join('')}</div>
+ ${inp(F.qual)}
+ <div class="tbchk"><label><input type="checkbox" data-tk="stativ"${c.stativ?' checked':''}>Stativ</label><label><input type="checkbox" data-tk="blitz"${c.blitz?' checked':''}>Blitz</label></div>
+ ${inp(F.etc)}
+ <h2>Wie war das Ergebnis?</h2>
+ <div class="tbstars" id="tbstars">${[1,2,3,4,5].map(i=>`<button type="button" data-tbs="${i}" aria-label="${i} von 5 Sternen" class="${i<=(c.stars||0)?'on':''}">★</button>`).join('')}</div>
+ <div class="tbsl" id="tbsl">${TBSTL[c.stars||0]}</div>
+ <div class="tbtags" id="tbtags">${TBTAGS.map(t=>`<button type="button" data-tbt="${esc(t)}" class="${(c.tags||[]).includes(t)?'on':''}">${esc(t)}</button>`).join('')}</div>
+ <label>Was ist gut oder schlecht geworden?<textarea data-tk="note" placeholder="z. B. Himmel schön, Vordergrund zu dunkel">${fv('note')}</textarea></label>
+ <label>Was mache ich nächstes Mal anders?<textarea data-tk="next" placeholder="z. B. Belichtungskorrektur +1, Stativ mitnehmen">${fv('next')}</textarea></label>
+ <div class="tbact"><button type="button" class="tbb tbsave" data-tbsave="1">Speichern</button><button type="button" class="tbb" data-tbback="1">Abbrechen</button>${isNew?'':'<button type="button" class="tbb" data-tbcopy="1">Als Vorlage für neuen Eintrag</button><button type="button" class="tbb tbdel" data-tbdel="1">Löschen</button>'}</div>
+ <div id="tbfmsg" class="tbmsg" aria-live="polite"></div>`;
+ scrollTo(0,0);
+}
+function tbRead(){const c=tbCur;$('tbform').querySelectorAll('[data-tk]').forEach(i=>{const k=i.dataset.tk;if(i.type==='checkbox')c[k]=i.checked;else c[k]=i.value.trim()});const x=byId[c.vh];c.vhn=x?x.n:'';return c}
+function tbSet(k,v,force){const i=$('tbform').querySelector(`[data-tk="${k}"]`);if(!i||v==null||v==='')return false;if(!force&&i.value.trim())return false;i.value=v;return true}
+// EXIF aus JPEG lesen
+function tbExif(buf){
+ const d=new DataView(buf);if(d.byteLength<4||d.getUint16(0)!==0xFFD8)return null;
+ let o=2;while(o+4<d.byteLength){const mk=d.getUint16(o);if((mk&0xFF00)!==0xFF00)break;const len=d.getUint16(o+2);
+  if(mk===0xFFE1&&d.getUint32(o+4)===0x45786966){return tbTiff(d,o+10)}o+=2+len}
+ return null;
+}
+function tbTiff(d,t){
+ const le=d.getUint16(t)===0x4949,u16=p=>d.getUint16(p,le),u32=p=>d.getUint32(p,le),s32=p=>d.getInt32(p,le);
+ const SZ={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+ const ifd=off=>{const r={};if(t+off+2>d.byteLength)return r;const n=u16(t+off);for(let i=0;i<n;i++){const e=t+off+2+i*12;if(e+12>d.byteLength)break;const tag=u16(e),ty=u16(e+2),cnt=u32(e+4),sz=(SZ[ty]||1)*cnt,vp=sz>4?t+u32(e+8):e+8;if(vp+sz>d.byteLength)continue;let v;
+  if(ty===2){v='';for(let j=0;j<cnt;j++){const ch=d.getUint8(vp+j);if(!ch)break;v+=String.fromCharCode(ch)}v=v.trim()}
+  else if(ty===3)v=u16(vp);else if(ty===4)v=u32(vp);else if(ty===9)v=s32(vp);
+  else if(ty===5){const b=u32(vp+4);v=b?u32(vp)/b:0}else if(ty===10){const b=s32(vp+4);v=b?s32(vp)/b:0}
+  r[tag]=v}return r};
+ const i0=ifd(u32(t+4));const ex=i0[0x8769]?ifd(i0[0x8769]):{};return Object.assign({},i0,ex);
+}
+function tbFrac(v){const n=Math.round(v*3),s=n<0?'-':'+',a=Math.abs(n),g=Math.floor(a/3),r=a%3;if(!n)return '±0';return s+(g?g:'')+(g&&r?' ':'')+(r?r+'/3':'')}
+function tbExifVals(x){
+ const r={};if(!x)return r;
+ const et=x[0x829A];if(et)r.tv=et<1?'1/'+Math.round(1/et):(Math.round(et*10)/10+'').replace('.',',')+' s';
+ const fn=x[0x829D];if(fn)r.av='F'+(Math.round(fn*10)/10);
+ const iso=x[0x8827]||x[0x8832];if(iso)r.iso=String(iso);
+ const eb=x[0x9204];if(eb!=null)r.ev=tbFrac(eb);
+ const fl=x[0x920A];if(fl)r.fl=Math.round(fl)+' mm';
+ const ep={1:'M',2:'P',3:'Av',4:'Tv',5:'Kreativ-Programm',6:'Action-Programm',7:'Porträt',8:'Landschaft'}[x[0x8822]];if(ep)r.mode=ep;
+ const mm={1:'Durchschnitt',2:'Mittenbetont',3:'Spot',5:'Mehrfeld',6:'Selektiv'}[x[0x9207]];if(mm)r.meter=mm;
+ if(x[0x9209]!=null)r.blitz=!!(x[0x9209]&1);
+ if(x[0xA403]!=null)r.wb=x[0xA403]===0?'AWB':'Manuell';
+ if(x[0xA434])r.obj=x[0xA434];
+ const dt=x[0x9003]||x[0x0132];const m=dt&&String(dt).match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/);if(m)r.t=m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5];
+ if(x[0x0110])r.cam=x[0x0110];
+ return r;
+}
+function tbThumb(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=720,s=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+async function tbPhoto(file){
+ const msg=$('tbphmsg');msg.className='tbmsg';msg.textContent='Foto wird gelesen …';
+ tbRead();let ex=null,got=[];
+ try{ex=tbExifVals(tbExif(await file.slice(0,262144).arrayBuffer()))}catch(err){ex={}}
+ try{tbCur.img=await tbThumb(file)}catch(err){msg.className='tbmsg err';msg.textContent='Das Vorschaubild ging bei diesem Dateityp leider nicht.'}
+ const L={t:'Datum',mode:'Modus',tv:'Verschlusszeit',av:'Blende',iso:'ISO',ev:'Korrektur',fl:'Brennweite',obj:'Objektiv',meter:'Messmethode',wb:'Weißabgleich'};
+ const keep=tbRead();tbEdit(keep,tbFresh);
+ const FORCE={mode:1,tv:1,av:1,iso:1,ev:1,fl:1,obj:1,meter:1};for(const k in L)if(ex[k]&&tbSet(k,ex[k],FORCE[k]||(k==='t'&&tbFresh)))got.push(L[k]);
+ if(ex.blitz!=null){const b=$('tbform').querySelector('[data-tk="blitz"]');if(b&&!b.checked&&ex.blitz){b.checked=true;got.push('Blitz')}}
+ const m=$('tbphmsg');
+ if(got.length){m.className='tbmsg';m.textContent='Aus dem Foto übernommen: '+got.join(', ')+'.'+(ex.cam?' (Kamera: '+ex.cam+')':'')+' Das sind die echten Werte aus der Kamera.'}
+ else if(tbCur.img){m.className='tbmsg';m.textContent='Foto hinzugefügt. Im Foto standen keine Kameradaten (oder die Felder waren schon ausgefüllt).'}
+ const w=$('tbimgw');if(w)w.scrollIntoView({block:'center'});
+}
+function tbCsvCell(v){v=v==null?'':String(v);return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function tbDownload(name,data,type){
+ const blob=new Blob([data],{type});const file=new File([blob],name,{type});
+ if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){return navigator.share({files:[file],title:name}).then(()=>true,err=>err&&err.name==='AbortError'?false:tbDl(name,blob))}
+ return Promise.resolve(tbDl(name,blob));
+}
+function tbDl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return true}
+async function tbExport(kind){
+ await tbLoad();const m=$('tbxmsg');m.className='tbmsg';
+ if(!TBC.length){m.className='tbmsg err';m.textContent='Es gibt noch keine Einträge zum Exportieren.';return}
+ const day=tbNowLocal().slice(0,10),cam=TBCAM.replace(/^EOS /,'').replace(/ /g,'');
+ if(kind==='csv'){
+  const H=[['Datum',e=>e.t?e.t.replace('T',' '):''],['Motiv',e=>e.ti],['Ort',e=>e.ort],['Vorhaben',e=>e.vhn],...TBF.map(f=>[f[1],e=>{const v=e[f[0]];if(!v)return v;if(f[0]==='tv'&&/^[\d\/,.]+$/.test(v))return v+' s';if(f[0]==='ev'&&/\d/.test(v)&&!/EV/.test(v))return v+' EV';return v}]),['Stativ',e=>e.stativ?'ja':''],['Blitz',e=>e.blitz?'ja':''],['Sterne',e=>e.stars||''],['Bewertung',e=>(e.tags||[]).join(', ')],['Ergebnis',e=>e.note],['Nächstes Mal',e=>e.next],['Foto',e=>e.img?'ja':'']];
+  const rows=[H.map(h=>h[0]),...TBC.map(e=>H.map(h=>h[1](e)))];
+  const ok=await tbDownload('Tagebuch-'+cam+'-'+day+'.csv','﻿'+rows.map(r=>r.map(tbCsvCell).join(';')).join('\r\n'),'text/csv');
+  if(ok)m.textContent='Tabelle mit '+TBC.length+(TBC.length===1?' Eintrag':' Einträgen')+' erstellt. Fotos sind nur in der Sicherung enthalten.';
+ }else{
+  const ok=await tbDownload('Tagebuch-'+cam+'-Sicherung-'+day+'.json',JSON.stringify({app:'kamera-assistent-tagebuch',v:1,kamera:TBCAM,erstellt:new Date().toISOString(),eintraege:TBC},null,1),'application/json');
+  if(ok){store.set('tb-backup',Date.now());m.textContent='Sicherung mit '+TBC.length+(TBC.length===1?' Eintrag':' Einträgen')+' (mit Fotos) erstellt. Bewahre die Datei gut auf, z. B. in Google Drive.';tbList()}
+ }
+}
+async function tbImport(file){
+ const m=$('tbxmsg');m.className='tbmsg';
+ try{const j=JSON.parse(await file.text());const a=Array.isArray(j)?j:j.eintraege;if(!Array.isArray(a))throw 0;
+  await tbLoad();const have=Object.fromEntries(TBC.map(e=>[e.id,e]));let n=0,u=0;
+  await tbTx('readwrite',st=>{for(const e of a){if(!e||typeof e!=='object'||!e.id)continue;const h=have[e.id];if(h&&(h.updated||0)>=(e.updated||0))continue;st.put(e);h?u++:n++}});
+  await tbLoad();tbList();m.textContent=(n||u)?'Sicherung geladen: '+n+' neue'+(u?', '+u+' aktualisierte':'')+' Einträge.'+(j.kamera&&j.kamera!==TBCAM?' Hinweis: Die Sicherung stammt von der '+j.kamera+'-App.':''):'Alle Einträge aus der Sicherung sind schon vorhanden.';
+ }catch(err){m.className='tbmsg err';m.textContent='Diese Datei ist keine Tagebuch-Sicherung.'}
+}
+function tbBtn(x){return x.noq&&x.g==='Technik'?'':`<div class="tips"><button type="button" class="it" data-tbv="${x.id}" style="width:100%"><span>📓 Aufnahme ins Tagebuch eintragen</span></button></div>`}
+let tbDelT=0;
+document.addEventListener('click',e=>{
+ const g=s=>e.target.closest(s);let b;
+ if(b=g('[data-tbv]'))return tbFromVorhaben(b.dataset.tbv);
+ if(g('[data-tbn]'))return tbNew();
+ if(b=g('[data-tbo]')){const x=TBC.find(z=>z.id===b.dataset.tbo);if(x)tbEdit(x,false);return}
+ if(g('[data-tbback]'))return location.hash==='#tagebuch-eintrag'?history.back():showT();
+ if(b=g('[data-tbs]')){const n=+b.dataset.tbs;tbCur.stars=tbCur.stars===n?0:n;$('tbstars').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.tbs<=tbCur.stars));$('tbsl').textContent=TBSTL[tbCur.stars];return}
+ if(b=g('[data-tbt]')){const t=b.dataset.tbt,a=tbCur.tags=tbCur.tags||[];const i=a.indexOf(t);i<0?a.push(t):a.splice(i,1);b.classList.toggle('on',i<0);return}
+ if(g('[data-tbph]'))return $('tbph').click();
+ if(g('[data-tbphx]')){const k=tbRead();delete k.img;tbEdit(k,tbFresh);return}
+ if(g('[data-tbvh]')){const c=tbRead(),x=byId[c.vh];const m=$('tbphmsg');if(!x){m.className='tbmsg err';m.textContent='Wähle zuerst oben ein Vorhaben aus.';return}
+  const keep={...c};tbFromVorhabenInto(x,keep);return}
+ if(g('[data-tbsave]')){const c=tbRead();const now=Date.now();if(!c.created)c.created=now;c.updated=now;
+  tbPut(c).then(()=>{tbFresh=false;if(location.hash==='#tagebuch-eintrag')history.back();else showT()}).catch(()=>{const m=$('tbfmsg');m.className='tbmsg err';m.textContent='Speichern hat nicht geklappt. Ist der Speicher des Handys voll?'});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});return}
+ if(g('[data-tbcopy]')){const c=tbRead();const k={};for(const f of TBF)k[f[0]]=c[f[0]];k.vh=c.vh;k.vhn=c.vhn;k.ort=c.ort;k.stativ=c.stativ;k.blitz=c.blitz;tbNew(k);$('tbfmsg').textContent='Neuer Eintrag mit den gleichen Einstellungen. Motiv, Foto und Ergebnis sind leer.';return}
+ if(b=g('[data-tbdel]')){if(!b.classList.contains('sure')||Date.now()-tbDelT>5000){b.classList.add('sure');b.textContent='Wirklich löschen? Nochmal tippen';tbDelT=Date.now();return}
+  tbDel(tbCur.id).then(()=>{if(location.hash==='#tagebuch-eintrag')history.back();else showT()});return}
+ if(b=g('[data-tbx]')){if(b.dataset.tbx==='imp')return $('tbimp').click();return tbExport(b.dataset.tbx)}
+});
+function tbFromVorhabenInto(x,keep){
+ const r=tbVhVals(x);let n=0;for(const k in r)if(tbSet(k,r[k],true))n++;
+ const msg=$('tbphmsg');msg.className='tbmsg';msg.textContent=n?'Werte von „'+x.n+'“ übernommen. Passe sie an, wenn du an der Kamera etwas anders hattest.':'';
+ if(!keep.ti)tbSet('ti',x.n);
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='tbph'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';tbPhoto(f)}
+ else if(e.target.id==='tbimp'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';tbImport(f)}
+});
+$('tbq').addEventListener('input',tbList);
+addEventListener('popstate',()=>{if(location.hash==='#tagebuch'){showT()}else if(location.hash==='#tagebuch-eintrag'){if(tbCur){view('tb');$('tbl').hidden=true;$('tbf').hidden=false}else showT()}});
+tbLoad();
+if(location.hash==='#tagebuch')showT();else if(location.hash==='#tagebuch-eintrag')showT();
+
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
