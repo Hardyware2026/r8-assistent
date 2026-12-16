@@ -225,6 +225,35 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 #pkl .spc ul{list-style:none;padding-left:0;gap:2px}#pkl li label{display:flex;gap:12px;align-items:flex-start;padding:7px 4px;border-radius:8px}
 #pkl li input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:#3fbf5f}#pkl li.ok span{color:var(--mute);text-decoration:line-through}
 .pkv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pkv button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid #5aa9ff66;background:#16263a;color:#9cc9ff;font-size:14px;font-weight:600}
+
+.os{position:absolute;inset:0;background:#10233a;color:#fff;font-family:Inter,sans-serif;padding:4% 4% 3%;display:flex;flex-direction:column;gap:6px;text-align:left}
+.ost{font-size:15px;font-weight:600;border-bottom:1.5px solid #dfe3e8;padding-bottom:3px;display:flex;justify-content:space-between;align-items:flex-end}
+.ost small{font-size:11px;font-weight:500;color:#cfd6de}
+.osn{background:#6c7177;border-radius:4px;text-align:center;font-weight:600;font-size:13px;padding:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.osb{display:flex;gap:3px}
+.osb span{flex:1 1 0;min-width:0;height:34px;border:1.5px solid #8f99a4;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;line-height:1;text-align:center;overflow:hidden}
+.osb span.a{border:2.5px solid #f5b400}
+.osb.dim span.a{border-color:#cfd6de}
+.osb svg{width:80%;height:72%}
+.osk{font-size:10px;color:#cfd6de;margin-bottom:-3px}
+.osf{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px}
+.osf i{font-style:normal;background:#e9ecef;color:#10233a;border-radius:3px;padding:1px 5px;font-weight:700;margin-right:3px}
+.osr{margin-left:auto;border:1.5px solid #8f99a4;border-radius:4px;padding:0 10px;font-size:14px}
+.osl{display:flex;flex-direction:column;gap:2px}
+.osl div{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 6px;border:2px solid transparent;border-bottom:1px solid #2c4260;border-radius:3px}
+.osl div.a{border:2px solid #f5b400}
+.osl em{font-style:normal;color:#cfd6de;white-space:nowrap}
+.osc{position:relative;height:42px;margin:6px 6% 0}
+.osc .ln{position:absolute;left:0;right:0;top:14px;border-top:1.5px solid #dfe3e8}
+.osc i{position:absolute;top:8px;width:1.5px;height:12px;background:#dfe3e8}
+.osc i.s{height:7px;top:11px}
+.osc b{position:absolute;top:24px;font-size:11px;font-weight:600;transform:translateX(-50%)}
+.osc u{position:absolute;top:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #f5b400;transform:translateX(-50%)}
+.osd{margin:auto;width:86%;border:1.5px solid #8f99a4;border-radius:6px;padding:10px;text-align:center;font-size:13px;background:#162d4a}
+.osd p{margin:0 0 10px}
+.osd div{display:flex;gap:8px;justify-content:center}
+.osd span{min-width:80px;border:1.5px solid #8f99a4;border-radius:4px;padding:4px 8px}
+.osd span.a{border:2.5px solid #f5b400}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -690,7 +719,52 @@ function qpick(t,scn){
  if(scn){if(/Szenensymbol/.test(t))return 'mode';if(/Hintergrund|Farbton/.test(t))return 'ex';if(/Blitz/.test(t))return 'flash';if(/Umgebung/.test(t))return 'umg';if(/Betriebsart/.test(t))return 'drive';return 'mode'}
  const m=[[/Betriebsart|Selbstausl/,'drive'],[/AF-Betrieb/,'afop'],[/Blitzbelichtung/,'flash'],[/Weißabgleich/,'wb'],[/Bildstil/,'style'],[/Messmethode/,'meter'],[/Bildqualität/,'qual'],[/Belichtungskorr|AEB/,'comp'],[/Auto Lighting/,'alo']];
  for(const [r,k] of m)if(r.test(t))return k;return 'iso'}
+
+// Echte Einstellbildschirme in den Vorhaben-Schritten (Untermenüs, Tasten-Bildschirme)
+const sic=k=>SV[k]||esc(k);
+const ofoot=f=>`<div class="osf"><span><i>SET</i>OK</span>${f?`<span>${f}</span>`:''}<span class="osr">⮌</span></div>`;
+function obar(opts,i,dim){return `<div class="osb${dim?' dim':''}">${opts.map((o,j)=>`<span class="${j===i?'a':''}">${sic(o[1]||o[0])}</span>`).join('')}</div>`}
+function oscr(title,opts,sel,foot,sub){let i=opts.findIndex(o=>o[0]===sel);if(i<0)i=0;
+ return `<div class="os"><div class="ost">${esc(title)}${sub?`<small>${esc(sub)}</small>`:''}</div><div class="osn">${esc(opts[i][0])}</div>${obar(opts,i)}${ofoot(foot)}</div>`}
+function oqual(title,raw,jpg,rs,js,row,sub){const ri=Math.max(0,raw.findIndex(o=>o[0]===rs)),ji=Math.max(0,jpg.findIndex(o=>o[0]===js));
+ const n=[raw[ri][0],jpg[ji][0]].filter(v=>v!=='—').join(' + ')||'—';
+ return `<div class="os"><div class="ost">${esc(title)}${sub?`<small>${esc(sub)}</small>`:''}</div><div class="osn">${esc(n)}</div><div class="osk">RAW (Hauptwahlrad)</div>${obar(raw,ri,row!==0)}<div class="osk">JPEG</div>${obar(jpg,ji,row!==1)}${ofoot('')}</div>`}
+function olist(title,rows,sel,foot){return `<div class="os"><div class="ost">${esc(title)}</div><div class="osl">${rows.map((r,j)=>`<div class="${j===sel?'a':''}"><span>${esc(r[0])}</span><em>${esc(r[1]||'')}</em></div>`).join('')}</div>${ofoot(foot)}</div>`}
+function oscale(title,n,foot){let t='';for(let s=-9;s<=9;s++){const p=(s+9)/18*100;t+=`<i class="${s%3?'s':''}" style="left:${p}%"></i>`;if(!(s%3))t+=`<b style="left:${p}%">${s>0?'+'+s/3:s/3}</b>`}
+ const m=(n?[-n,0,n]:[0]).map(v=>`<u style="left:${(v*3+9)/18*100}%"></u>`).join('');
+ return `<div class="os"><div class="ost">${esc(title)}</div><div class="osn">${n?'Belichtungsreihe ±'+String(n).replace('.',',')+' Stufe':'Keine Korrektur'}</div><div class="osc"><div class="ln"></div>${t}${m}</div><div class="osk">◀ ▶ Belichtungskorrektur · Hauptwahlrad: AEB spreizen</div>${ofoot(foot)}</div>`}
+function odlg(title,msg,btns,sel){return `<div class="os"><div class="ost">${esc(title)}</div><div class="osd"><p>${esc(msg)}</p><div>${btns.map((b,j)=>`<span class="${j===sel?'a':''}">${esc(b)}</span>`).join('')}</div></div>${ofoot('')}</div>`}
+const qopts=k=>(QF[k]&&QF[k].o||[]).map(o=>[o[0],o[2]||o[0]]);
+function oquote(t,opts){const q=[...t.matchAll(/„([^“]+)“/g)].map(m=>m[1]);for(const v of q){const o=opts.find(o=>o[0]===v||o[1]===v||o[0].includes(v));if(o)return o[0]}return null}
+function subv(s,x){const i=x.s.indexOf(s);let r=SVS[x.id+':'+(i+1)];
+ if(!r)for(const [re,f] of SVR)if(re.test(s.t)){r=f(s,x);break}
+ if(!r)return null;
+ if(r.k==='p'){const p=x.s[i-1];return p?screen(p,x):null}
+ const c=r.c||(r.t||'')+' (Einstellbildschirm)';
+ if(r.k==='q'){const o=r.o||qopts(r.f);return [oscr(r.t||QF[r.f].n,o,r.v||oquote(s.t,o)||o[0][0],r.foot,r.sub),c]}
+ if(r.k==='r')return [oqual(r.t,r.raw,r.jpg,r.rs,r.js,r.row,r.sub),c];
+ if(r.k==='l')return [olist(r.t,r.r,r.v,r.foot),c];
+ if(r.k==='s')return [oscale(r.t,r.n,r.foot),c];
+ if(r.k==='d')return [odlg(r.t,r.m,r.b,r.v),c];
+ return null}
+
+const QO=[['JPEG L Fein','q_fl'],['JPEG L Normal','q_nl'],['M Fein','q_fm'],['S1 Fein','q_fs'],['S2','q_s2'],['S3','S3'],['RAW + L','RAW+L'],['RAW','q_raw']];
+const ISOO=['AUTO','100','200','400','800','1600','3200','6400','12800','H'].map(v=>[v,v]);
+const isoSel=(t,x)=>{const m=t.match(/ISO (\d+)|z\. B\. (\d+)/);if(m)return m[1]||m[2];if(/AUTO/.test(t))return 'AUTO';const v=String(qvals(x).iso||'AUTO');return ISOO.some(o=>o[0]===v)?v:'AUTO'};
+const SVS={
+ 'ca:4':{k:'p'},'farben:3':{k:'p'},'mini:4':{k:'p'},'filter:5':{k:'p'},
+ 'raw:2':{k:'q',t:'Bildqualität',o:QO,v:'RAW',c:'Bildqualität: RAW wählen'},
+ 'belreihe:4':{k:'s',t:'Beli.korr./AEB',n:1,c:'Belichtungsreihe spreizen'},
+ 'snap:4':{k:'l',t:'Vid.Schnappschuss',r:[['Vid.Schnappschuss','Aktivieren'],['Albumeinstellungen','Neues Album erstellen']],v:1,foot:'Länge z. B. 4 Sek.',c:'Video-Schnappschuss: Album'},
+ 'karte:3':{k:'d',t:'Karte formatieren',m:'Karte formatieren? Alle Daten gehen verloren!',b:['Abbrechen','OK'],v:1,c:'Karte formatieren: Abfrage'},
+ 'reset:4':{k:'l',t:'Einstellungen löschen',r:[['Alle Kamera-Einst.löschen',''],['Alle C.Fn löschen','']],v:0,c:'Einstellungen löschen'},
+ 'reset:5':{k:'l',t:'Einstellungen löschen',r:[['Alle Kamera-Einst.löschen',''],['Alle C.Fn löschen','']],v:1,c:'Einstellungen löschen'},
+};
+const SVR=[
+ [/\[ISO-Taste\]/,(s,x)=>({k:'q',t:'ISO-Empfindlichkeit',o:ISOO,v:isoSel(s.t,x),c:'ISO-Taste: Einstellbildschirm'})],
+];
 function screen(s,x){
+ const _sv=subv(s,x);if(_sv)return _sv;
  const t=s.t;let m;const mv=x.g==='Video';
  if(m=t.match(/Hauptschalter auf \[(\w+)\]/))return [sw(['OFF','ON','Movie'],m[1],'Hauptschalter am Modus-Wahlrad'),'Hauptschalter'];
  if(m=t.match(/Modus-Wahlrad auf \[([^\]]+)\]/)){const l=m[1];return [`<div class="dial"><div class="knob"><b>${esc(l)}</b></div><div class="dl">Wahlrad auf ${esc(l)} drehen</div></div>`,'Modus-Wahlrad']}

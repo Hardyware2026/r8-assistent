@@ -188,6 +188,35 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 #pkl .spc ul{list-style:none;padding-left:0;gap:2px}#pkl li label{display:flex;gap:12px;align-items:flex-start;padding:7px 4px;border-radius:8px}
 #pkl li input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:#3fbf5f}#pkl li.ok span{color:var(--mute);text-decoration:line-through}
 .pkv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pkv button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid #5aa9ff66;background:#16263a;color:#9cc9ff;font-size:14px;font-weight:600}
+
+.os{position:absolute;inset:0;background:#10233a;color:#fff;font-family:Inter,sans-serif;padding:4% 4% 3%;display:flex;flex-direction:column;gap:6px;text-align:left}
+.ost{font-size:15px;font-weight:600;border-bottom:1.5px solid #dfe3e8;padding-bottom:3px;display:flex;justify-content:space-between;align-items:flex-end}
+.ost small{font-size:11px;font-weight:500;color:#cfd6de}
+.osn{background:#6c7177;border-radius:4px;text-align:center;font-weight:600;font-size:13px;padding:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.osb{display:flex;gap:3px}
+.osb span{flex:1 1 0;min-width:0;height:34px;border:1.5px solid #8f99a4;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;line-height:1;text-align:center;overflow:hidden}
+.osb span.a{border:2.5px solid #f5b400}
+.osb.dim span.a{border-color:#cfd6de}
+.osb svg{width:80%;height:72%}
+.osk{font-size:10px;color:#cfd6de;margin-bottom:-3px}
+.osf{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px}
+.osf i{font-style:normal;background:#e9ecef;color:#10233a;border-radius:3px;padding:1px 5px;font-weight:700;margin-right:3px}
+.osr{margin-left:auto;border:1.5px solid #8f99a4;border-radius:4px;padding:0 10px;font-size:14px}
+.osl{display:flex;flex-direction:column;gap:2px}
+.osl div{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 6px;border:2px solid transparent;border-bottom:1px solid #2c4260;border-radius:3px}
+.osl div.a{border:2px solid #f5b400}
+.osl em{font-style:normal;color:#cfd6de;white-space:nowrap}
+.osc{position:relative;height:42px;margin:6px 6% 0}
+.osc .ln{position:absolute;left:0;right:0;top:14px;border-top:1.5px solid #dfe3e8}
+.osc i{position:absolute;top:8px;width:1.5px;height:12px;background:#dfe3e8}
+.osc i.s{height:7px;top:11px}
+.osc b{position:absolute;top:24px;font-size:11px;font-weight:600;transform:translateX(-50%)}
+.osc u{position:absolute;top:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #f5b400;transform:translateX(-50%)}
+.osd{margin:auto;width:86%;border:1.5px solid #8f99a4;border-radius:6px;padding:10px;text-align:center;font-size:13px;background:#162d4a}
+.osd p{margin:0 0 10px}
+.osd div{display:flex;gap:8px;justify-content:center}
+.osd span{min-width:80px;border:1.5px solid #8f99a4;border-radius:4px;padding:4px 8px}
+.osd span.a{border:2.5px solid #f5b400}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -609,7 +638,54 @@ let cur=null,idx=0;
 $('groups').innerHTML=['Fotos','Video','Technik'].map(g=>`<h2>${g}</h2><div class="list">${D.filter(x=>x.g===g).map(x=>`<button type="button" class="it" data-id="${x.id}"><b>${esc(x.mode)}</b><span>${esc(x.n)}</span><i>${x.s.length} Schritte</i></button>`).join('')}</div>`).join('');
 
 // Display je nach Schritt-Text
+
+// Echte Einstellbildschirme in den Vorhaben-Schritten (Untermenüs, Tasten-Bildschirme)
+const sic=k=>SV[k]||esc(k);
+const ofoot=f=>`<div class="osf"><span><i>SET</i>OK</span>${f?`<span>${f}</span>`:''}<span class="osr">⮌</span></div>`;
+function obar(opts,i,dim){return `<div class="osb${dim?' dim':''}">${opts.map((o,j)=>`<span class="${j===i?'a':''}">${sic(o[1]||o[0])}</span>`).join('')}</div>`}
+function oscr(title,opts,sel,foot,sub){let i=opts.findIndex(o=>o[0]===sel);if(i<0)i=0;
+ return `<div class="os"><div class="ost">${esc(title)}${sub?`<small>${esc(sub)}</small>`:''}</div><div class="osn">${esc(opts[i][0])}</div>${obar(opts,i)}${ofoot(foot)}</div>`}
+function oqual(title,raw,jpg,rs,js,row,sub){const ri=Math.max(0,raw.findIndex(o=>o[0]===rs)),ji=Math.max(0,jpg.findIndex(o=>o[0]===js));
+ const n=[raw[ri][0],jpg[ji][0]].filter(v=>v!=='—').join(' + ')||'—';
+ return `<div class="os"><div class="ost">${esc(title)}${sub?`<small>${esc(sub)}</small>`:''}</div><div class="osn">${esc(n)}</div><div class="osk">RAW (Hauptwahlrad)</div>${obar(raw,ri,row!==0)}<div class="osk">JPEG</div>${obar(jpg,ji,row!==1)}${ofoot('')}</div>`}
+function olist(title,rows,sel,foot){return `<div class="os"><div class="ost">${esc(title)}</div><div class="osl">${rows.map((r,j)=>`<div class="${j===sel?'a':''}"><span>${esc(r[0])}</span><em>${esc(r[1]||'')}</em></div>`).join('')}</div>${ofoot(foot)}</div>`}
+function oscale(title,n,foot){let t='';for(let s=-9;s<=9;s++){const p=(s+9)/18*100;t+=`<i class="${s%3?'s':''}" style="left:${p}%"></i>`;if(!(s%3))t+=`<b style="left:${p}%">${s>0?'+'+s/3:s/3}</b>`}
+ const m=(n?[-n,0,n]:[0]).map(v=>`<u style="left:${(v*3+9)/18*100}%"></u>`).join('');
+ return `<div class="os"><div class="ost">${esc(title)}</div><div class="osn">${n?'Belichtungsreihe ±'+String(n).replace('.',',')+' Stufe':'Keine Korrektur'}</div><div class="osc"><div class="ln"></div>${t}${m}</div><div class="osk">◀ ▶ Belichtungskorrektur · Hauptwahlrad: AEB spreizen</div>${ofoot(foot)}</div>`}
+function odlg(title,msg,btns,sel){return `<div class="os"><div class="ost">${esc(title)}</div><div class="osd"><p>${esc(msg)}</p><div>${btns.map((b,j)=>`<span class="${j===sel?'a':''}">${esc(b)}</span>`).join('')}</div></div>${ofoot('')}</div>`}
+const qopts=k=>(QF[k]&&QF[k].o||[]).map(o=>[o[0],o[2]||o[0]]);
+function oquote(t,opts){const q=[...t.matchAll(/„([^“]+)“/g)].map(m=>m[1]);for(const v of q){const o=opts.find(o=>o[0]===v||o[1]===v||o[0].includes(v));if(o)return o[0]}return null}
+function subv(s,x){const i=x.s.indexOf(s);let r=SVS[x.id+':'+(i+1)];
+ if(!r)for(const [re,f] of SVR)if(re.test(s.t)){r=f(s,x);break}
+ if(!r)return null;
+ if(r.k==='p'){const p=x.s[i-1];return p?screen(p,x):null}
+ const c=r.c||(r.t||'')+' (Einstellbildschirm)';
+ if(r.k==='q'){const o=r.o||qopts(r.f);return [oscr(r.t||QF[r.f].n,o,r.v||oquote(s.t,o)||o[0][0],r.foot,r.sub),c]}
+ if(r.k==='r')return [oqual(r.t,r.raw,r.jpg,r.rs,r.js,r.row,r.sub),c];
+ if(r.k==='l')return [olist(r.t,r.r,r.v,r.foot),c];
+ if(r.k==='s')return [oscale(r.t,r.n,r.foot),c];
+ if(r.k==='d')return [odlg(r.t,r.m,r.b,r.v),c];
+ return null}
+
+const RAWO=[['—','—'],['RAW','q_raw'],['Kompakt RAW','q_craw']],JPGO=[['—','—'],['L Fein','q_fl'],['L Normal','q_nl'],['M','q_fm'],['S1','q_fs'],['S2','q_s2']];
+const SVS={
+ 'farben:2':{k:'q',f:'wb',v:'Tageslicht',c:'Weißabgleich: Lichtquelle wählen'},
+ 'farben:3':{k:'q',f:'wb',v:'AWBW',foot:'INFO: Priorität',c:'Weißabgleich: Auto, Priorität Weiß'},
+ 'farben:4':{k:'q',f:'wb',v:'Farbtemperatur',foot:'5200 K',c:'Weißabgleich: Farbtemperatur'},
+ 'raw:2':{k:'r',t:'Bildqualität',raw:RAWO,jpg:JPGO,rs:'RAW',js:'—',row:0,c:'Bildqualität: RAW wählen'},
+ 'raw:3':{k:'r',t:'Bildqualität',raw:RAWO,jpg:JPGO,rs:'RAW',js:'L Fein',row:1,c:'Bildqualität: JPEG dazu'},
+ 'raw:4':{k:'r',t:'Bildqualität',raw:RAWO,jpg:JPGO,rs:'RAW',js:'L Fein',row:1,c:'Bildqualität: bestätigen'},
+ 'intervall:5':{k:'l',t:'Intervall-Timer',r:[['Intervall-Timer','Aktivieren'],['Intervall','00:00:10'],['Anz. Aufn.','010'],['Startverzögerung','00:00:00']],v:1,c:'Intervall-Timer: Werte einstellen'},
+ 'zeitraffer:4':{k:'l',t:'Zeitraffer-Movie',r:[['Zeitraffer','Aktivieren'],['Intervall','00:00:03'],['Anz. Aufn.','0300'],['Movie-Aufn.größe','4K'],['Autom. Belicht.','Fest 1. Bild']],v:1,c:'Zeitraffer-Movie: Intervall'},
+ 'zeitraffer:5':{k:'l',t:'Zeitraffer-Movie',r:[['Zeitraffer','Aktivieren'],['Intervall','00:00:03'],['Anz. Aufn.','0300'],['Movie-Aufn.größe','4K'],['Autom. Belicht.','Fest 1. Bild']],v:2,c:'Zeitraffer-Movie: Anzahl'},
+ 'zeitraffer:6':{k:'l',t:'Zeitraffer-Movie',r:[['Zeitraffer','Aktivieren'],['Intervall','00:00:03'],['Anz. Aufn.','0300'],['Movie-Aufn.größe','4K'],['Autom. Belicht.','Fest 1. Bild']],v:3,c:'Zeitraffer-Movie: Größe'},
+ 'zeitraffer:7':{k:'l',t:'Zeitraffer-Movie',r:[['Zeitraffer','Aktivieren'],['Intervall','00:00:03'],['Anz. Aufn.','0300'],['Movie-Aufn.größe','4K'],['Autom. Belicht.','Fest 1. Bild']],v:4,c:'Zeitraffer-Movie: Belichtung'},
+ 'gruppe:5':{k:'q',f:'drive',v:'Selbstauslöser 10 Sek.',c:'Betriebsart: Selbstauslöser'},
+ 'belreihe:5':{k:'q',f:'drive',v:'Reihenaufnahme schnell',c:'Betriebsart: Reihenaufnahme'},
+};
+const SVR=[];
 function screen(s,x){
+ const _sv=subv(s,x);if(_sv)return _sv;
  const t=s.t;let m;
  const mv=x.g==='Video';
  if(/Hauptschalter/.test(t)){const mov=/Movie/.test(t);return [`<div class="sw"><div><span class="${mov?'':'h'}">Foto</span><span class="${mov?'h':''}">Movie</span></div><div class="dl">Hauptschalter oben auf der Kamera</div></div>`,'Hauptschalter']}
