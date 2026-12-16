@@ -288,6 +288,8 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .tbact{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}.tbact .tbdel{background:transparent;color:#ff9b8f;border-color:#ff9b8f55}.tbact .tbdel.sure{background:#b3261e;color:#fff;border-color:#b3261e}
 .tbex{margin:22px 0 0;padding:14px;border-radius:14px;border:1px solid var(--line);background:#181a1d}.tbex h2{margin:0 0 6px;color:var(--ink);font:800 18px Archivo,sans-serif}.tbex p{color:var(--mute);font-size:14px;margin:0 0 10px}.tbex .tbbar{margin:0}
 .tbe .tbopen{color:#ffb86b}
+.grp{margin:10px 0}.grp>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font:800 17px Archivo,sans-serif;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}.grp>summary::-webkit-details-marker{display:none}.grp>summary small{color:var(--mute);font:600 13px Inter,sans-serif}.grp>summary::after{content:'›';margin-left:auto;font-size:24px;line-height:1;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.grp[open]>summary::after{transform:rotate(-90deg)}.grp>.list{margin-top:8px}
+.lsb{margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.lsb h3{margin:14px 0 2px;font:700 15px Inter,sans-serif;color:var(--mute)}.lsday{display:flex;align-items:center;gap:8px}.lsday b{flex:1;text-align:center;font:700 16px Inter,sans-serif}.lsday button{min-width:44px;min-height:40px;font-size:20px}.lsort{display:flex;align-items:center;gap:8px;margin:10px 0 0;flex-wrap:wrap}.lsort span{flex:1;min-width:140px}.lsed{display:flex;gap:6px;margin:10px 0 0;flex-wrap:wrap}.lsed input{flex:1;min-width:140px;font:16px Inter,sans-serif;min-height:42px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:#0e0f10;color:#fff}.lsr{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #26292d}.lsr:last-child{border-bottom:0}.lsr i{width:18px;height:18px;border-radius:50%}.lsr b{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}.lsr b small{display:block;color:var(--mute);font-weight:400;font-size:13px}.lsnow{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#26292d;font-size:15px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -307,6 +309,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <p class="sub">Canon EOS 100D. Such dir aus, was du fotografieren willst. Die App zeigt dir Schritt für Schritt, was du an der Kamera drückst.</p>
  <form id="f"><input id="q" type="search" autocomplete="off" placeholder="Suche, z. B. Porträt, ISO"><button class="go" type="submit">Los</button></form>
  <div id="hint" aria-live="polite"></div>
+ <div id="licht"></div>
  <div id="groups"></div>
  <p class="foot">Nach der offiziellen deutschen <a href="https://gdlp01.c-wss.com/gds/4/0300011124/04/EOS_100D_Instruction_Manual_DE.pdf" target="_blank" rel="noopener">Bedienungsanleitung der EOS 100D</a> (PDF von Canon). Jeder Schritt verweist auf die Seite in der Anleitung. Die Bildschirme sind vereinfacht nachgezeichnet. Funktioniert auch offline.</p>
  <div class="tabs t6"><button type="button" class="a" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button><button type="button" data-tab="tb">Tage&shy;buch</button></div>
@@ -761,7 +764,7 @@ function cmenu(o){const set=MSET[o.mov?'m':'f'],k=set[o.ti],g=MD[k][0],col=MG[g]
 function tabIdx(name,mov){const set=MSET[mov?'m':'f'];return set.findIndex(k=>tname(k)===name)}
 
 let cur=null,idx=0;
-$('groups').innerHTML=[E,F,'Video','Technik'].map(g=>`<h2>${g}</h2><div class="list">${D.filter(x=>x.g===g).map(x=>`<button type="button" class="it" data-id="${x.id}"><b>${esc(x.mode)}</b><span>${esc(x.n)}</span><i>${x.s.length} Schritte</i></button>`).join('')}</div>`).join('');
+$('groups').innerHTML=[E,F,'Video','Technik'].map(g=>`<details class="grp" data-g="${esc(g)}"${(store.get('grp-open')||{})[g]?' open':''}><summary><span>${g}</span><small>${D.filter(x=>x.g===g).length}</small></summary><div class="list">${D.filter(x=>x.g===g).map(x=>`<button type="button" class="it" data-id="${x.id}"><b>${esc(x.mode)}</b><span>${esc(x.n)}</span><i>${x.s.length} Schritte</i></button>`).join('')}</div></details>`).join('');
 
 const STATIV='<div class="tri"><svg viewBox="0 0 100 110" fill="none" stroke="#cfd3d6" stroke-width="5" stroke-linecap="round"><rect x="25" y="4" width="50" height="30" rx="5" fill="#2c2f32"/><circle cx="50" cy="19" r="10" fill="#111"/><path d="M50 38v18M50 56 20 104M50 56l30 48M50 56v48"/></svg><div class="dl">Kamera auf Stativ</div></div>'
 ;
@@ -1322,6 +1325,67 @@ addEventListener('popstate',()=>{if(location.hash==='#tagebuch'){showT()}else if
 tbLoad();
 if(location.hash==='#tagebuch')showT();else if(location.hash==='#tagebuch-eintrag')showT();
 
+// Lichtsituation: Sonnenzeiten am gewählten Ort (wie in Hardys Sonnen-App: goldene Stunde bis +10°, blaue Stunde −3° bis −10°)
+const LS_ORTE=typeof ORTE!=='undefined'?ORTE:[['Berlin',52.52,13.40],['Hamburg',53.55,9.99],['München',48.14,11.58],['Köln',50.94,6.96],['Frankfurt am Main',50.11,8.68],['Stuttgart',48.78,9.18],['Düsseldorf',51.23,6.78],['Leipzig',51.34,12.37],['Dortmund',51.51,7.47],['Essen',51.46,7.01],['Bremen',53.08,8.80],['Dresden',51.05,13.74],['Hannover',52.37,9.73],['Nürnberg',49.45,11.08],['Duisburg',51.43,6.76],['Bochum',51.48,7.22],['Wuppertal',51.26,7.15],['Bielefeld',52.02,8.53],['Bonn',50.74,7.10],['Münster',51.96,7.63],['Mannheim',49.49,8.47],['Karlsruhe',49.01,8.40],['Augsburg',48.37,10.90],['Wiesbaden',50.08,8.24],['Mainz',50.00,8.27],['Kiel',54.32,10.14],['Lübeck',53.87,10.69],['Rostock',54.09,12.10],['Schwerin',53.63,11.41],['Magdeburg',52.13,11.63],['Potsdam',52.39,13.06],['Erfurt',50.98,11.03],['Kassel',51.31,9.48],['Aachen',50.78,6.08],['Saarbrücken',49.24,7.00],['Freiburg im Breisgau',47.99,7.85],['Regensburg',49.01,12.10],['Würzburg',49.79,9.95],['Konstanz',47.66,9.18],['Garmisch-Partenkirchen',47.49,11.10],['Zugspitze',47.42,10.98],['Westerland (Sylt)',54.91,8.31],['Kap Arkona (Rügen)',54.68,13.43],['Cuxhaven',53.87,8.70],['Brocken (Harz)',51.80,10.62],['Wien',48.21,16.37],['Salzburg',47.81,13.04],['Innsbruck',47.27,11.39],['Zürich',47.38,8.54],['Bern',46.95,7.45]];
+function lsCalc(d,lat,lon){const r=Math.PI/180,J=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5+2440587.5,n=Math.round(J-2451545+0.0008),Js=n-lon/360,M=(357.5291+0.98560028*Js)%360,C=1.9148*Math.sin(M*r)+0.02*Math.sin(2*M*r)+0.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,Jt=2451545+Js+0.0053*Math.sin(M*r)-0.0069*Math.sin(2*l*r),sd=Math.sin(l*r)*Math.sin(23.4397*r),dec=Math.asin(sd),cd=Math.cos(dec),
+ day=j=>new Date(Math.round((j-2440587.5)*864e5/6e4)*6e4),
+ at=(h,rise)=>{const cw=(Math.sin(h*r)-Math.sin(lat*r)*sd)/(Math.cos(lat*r)*cd);if(cw<-1||cw>1)return null;const w=Math.acos(cw)/r;return day(rise?Jt-w/360:Jt+w/360)},
+ az=(h,rise)=>{const c=(sd-Math.sin(h*r)*Math.sin(lat*r))/(Math.cos(h*r)*Math.cos(lat*r));if(c<-1||c>1)return null;const a=Math.acos(c)/r;return rise?a:360-a};
+ return {at,az,noon:day(Jt),el:90-Math.abs(lat-dec/r),naz:lat>=dec/r?180:0}}
+let lsOff=0,lsEdit=false,lsMsg='';
+function lsPlace(){return store.get('licht-ort')}
+function lsHM(t){return t?String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):'–'}
+function lsDur(a,b){if(!a||!b)return '';const m=Math.round((b-a)/6e4);return ` (${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')})`}
+function lsDeg(x){return x==null?'':x.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+'°'}
+function lsRow(col,lab,val,sub){return `<div class="lsr"><i style="background:${col}"></i><span>${lab}</span><b>${val}${sub?`<small>${sub}</small>`:''}</b></div>`}
+function lsDraw(){
+ const el=$('licht');if(!el)return;const p=lsPlace(),op=store.get('licht-open')!==false;
+ const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+lsOff);
+ const dl=(lsOff===0?'Heute, ':lsOff===1?'Morgen, ':lsOff===-1?'Gestern, ':'')+d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric',year:lsOff>300||lsOff<-300?'numeric':undefined});
+ let b=`<div class="lsday"><button type="button" class="cnow" data-lsd="-1" aria-label="Tag vorher">‹</button><b>${dl}</b><button type="button" class="cnow" data-lsd="1" aria-label="Tag danach">›</button></div>${lsOff?`<div style="text-align:center;margin-top:6px"><button type="button" class="cnow" data-lsd="0">Zurück zu heute</button></div>`:''}`;
+ b+=`<div class="lsort"><span>📍 ${p?esc(p.n):'Noch kein Ort gewählt'}</span>${p&&!lsEdit?'<button type="button" class="cnow" data-lsedit="1">Ort ändern</button>':''}</div>`;
+ if(lsEdit||!p)b+=`<div class="lsed"><input type="text" id="lsq" placeholder="Ort, z. B. Köln" enterkeyhint="search" autocomplete="off"><button type="button" class="cnow" data-lsfind="1">Suchen</button><button type="button" class="cnow" data-lsgeo="1">📡 Mein Standort</button>${p?'<button type="button" class="cnow" data-lsedit="0">Abbrechen</button>':''}</div><div id="lsres">${lsMsg}</div>`;
+ let sum=p?esc(p.n):'Ort wählen';
+ if(p){const S=lsCalc(d,p.lat,p.lon),
+   bm0=S.at(-10,1),bm1=S.at(-3,1),sr=S.at(-0.833,1),gm1=S.at(10,1),ge0=S.at(10,0),ss=S.at(-0.833,0),be0=S.at(-3,0),be1=S.at(-10,0),
+   a18=S.at(-18,1),a12=S.at(-12,1),a6=S.at(-6,1),e6=S.at(-6,0),e12=S.at(-12,0),e18=S.at(-18,0);
+  if(sr&&ss)sum+=` · ↑ ${lsHM(sr)} ↓ ${lsHM(ss)}`;
+  if(lsOff===0){const now=new Date(),ph=[[bm0,bm1,'Blaue Stunde'],[sr,gm1||ss,'Goldene Stunde'],[ge0&&gm1&&ge0<gm1?gm1:ge0,ss,'Goldene Stunde'],[be0,be1,'Blaue Stunde']].filter(x=>x[0]&&x[1]&&x[0]<x[1]),cur=ph.find(x=>now>=x[0]&&now<x[1]);
+   const ev=[[bm0,'Blaue Stunde beginnt'],[sr,'Sonnenaufgang, goldene Stunde'],[gm1,'Goldene Stunde endet'],[ge0,'Goldene Stunde beginnt'],[ss,'Sonnenuntergang'],[be0,'Blaue Stunde beginnt'],[be1,'Blaue Stunde endet']].filter(x=>x[0]&&x[0]>now).sort((a,b)=>a[0]-b[0])[0];
+   const st=cur?`Jetzt: <b>${cur[2]}</b>, noch ${Math.max(1,Math.round((cur[1]-now)/6e4))} Min.`:sr&&ss&&now>sr&&now<ss?'Jetzt: Tag':'Jetzt: dunkel';
+   b+=`<p class="lsnow">${st}${ev?`<br>Als Nächstes: ${ev[1]} um ${lsHM(ev[0])}`:''}</p>`}
+  if(!sr&&!ss)b+=`<p class="cw">An diesem Tag geht die Sonne hier nicht auf oder unter.</p>`;
+  b+=`<h3>Morgen</h3>`+lsRow('#1f5f8b','Blaue Stunde',bm0&&bm1?`${lsHM(bm0)} – ${lsHM(bm1)}`:'–',lsDur(bm0,bm1).trim())
+   +lsRow('#f28c28','Sonnenaufgang',lsHM(sr),sr?'Richtung '+lsDeg(S.az(-0.833,1)):'')
+   +lsRow('#f5c518','Goldene Stunde',sr&&gm1?`${lsHM(sr)} – ${lsHM(gm1)}`:'–',lsDur(sr,gm1).trim())
+   +lsRow('#fde3a0','Wahrer Mittag',lsHM(S.noon),`Richtung ${lsDeg(S.naz)}, Höhe ${lsDeg(S.el)}`);
+  b+=`<h3>Abend</h3>`+lsRow('#f5c518','Goldene Stunde',ge0&&ss?`${lsHM(ge0)} – ${lsHM(ss)}`:'–',lsDur(ge0,ss).trim())
+   +lsRow('#d33a2c','Sonnenuntergang',lsHM(ss),ss?'Richtung '+lsDeg(S.az(-0.833,0)):'')
+   +lsRow('#1f5f8b','Blaue Stunde',be0&&be1?`${lsHM(be0)} – ${lsHM(be1)}`:'–',lsDur(be0,be1).trim());
+  b+=`<h3>Dämmerung</h3>`+lsRow('#3b2f8f','Morgendämmerung (astronomisch)',lsHM(a18))+lsRow('#4d47b0','Morgendämmerung (nautisch)',lsHM(a12))+lsRow('#6b6fd1','Morgendämmerung (bürgerlich)',lsHM(a6))
+   +lsRow('#6b6fd1','Abenddämmerung (bürgerlich)',lsHM(e6))+lsRow('#4d47b0','Abenddämmerung (nautisch)',lsHM(e12))+lsRow('#3b2f8f','Abenddämmerung (astronomisch)',lsHM(e18));
+  b+=`<p class="ref" style="margin:10px 0 0">Goldene Stunde: Sonne bis 10° über dem Horizont. Blaue Stunde: Sonne 3° bis 10° darunter. Richtung: 90° = Osten, 180° = Süden, 270° = Westen. Auf wenige Minuten genau, für freien Horizont. Uhrzeiten wie auf deinem Handy.</p>`}
+ el.innerHTML=`<details class="grp" id="lsx"${op?' open':''}><summary><span>☀️ Lichtsituation</span><small>${sum}</small></summary><div class="lsb">${b}</div></details>`;
+ if((lsEdit||!p)&&lsEdit)setTimeout(()=>{const q=$('lsq');if(q)q.focus()},0)}
+function lsSet(n,la,lo){store.set('licht-ort',{n,lat:+(+la).toFixed(3),lon:+(+lo).toFixed(3)});lsEdit=false;lsMsg='';lsDraw()}
+async function lsFind(){const q=($('lsq')||{}).value;if(!q||!q.trim())return;const t=q.trim(),out=$('lsres');out.innerHTML='<p class="sd" style="margin:6px 0">Suche …</p>';
+ const low=t.toLowerCase(),loc=LS_ORTE.filter(o=>o[0].toLowerCase().includes(low)).map(o=>[o[0],o[1],o[2],'']);let hits=[],off=false;
+ try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&language=de&format=json&name='+encodeURIComponent(t));const j=await r.json();hits=(j.results||[]).sort((p,q)=>(q.country_code==='DE')-(p.country_code==='DE')).slice(0,8).map(x=>[x.name,x.latitude,x.longitude,[x.admin1,x.country].filter(Boolean).join(', ')])}catch(e){off=true}
+ if(!hits.length)hits=loc;
+ if(hits.length===1)return lsSet(hits[0][0],hits[0][1],hits[0][2]);
+ out.innerHTML=hits.length?`<div class="cpl" style="display:flex;flex-direction:column;gap:6px;margin:8px 0">${hits.map(h=>`<button type="button" class="cnow" style="text-align:left;padding:10px 12px" data-lspick="${h[1]},${h[2]}" data-n="${esc(h[0])}">${esc(h[0])}${h[3]?` <small>${esc(h[3])}</small>`:''}</button>`).join('')}</div>`:`<p class="cw">${off?'Ohne Internet kenne ich nur größere Städte. Nimm sonst „Mein Standort“.':'Ort nicht gefunden. Schreib ihn anders oder nimm „Mein Standort“.'}</p>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lsd],[data-lsedit],[data-lsfind],[data-lsgeo],[data-lspick]');if(!t||!t.closest('#licht'))return;
+ if(t.dataset.lsd!=null){lsOff=+t.dataset.lsd===0?0:lsOff+(+t.dataset.lsd);return lsDraw()}
+ if(t.dataset.lsedit!=null){lsEdit=t.dataset.lsedit==='1';lsMsg='';return lsDraw()}
+ if(t.dataset.lsfind)return lsFind();
+ if(t.dataset.lspick){const[a,b]=t.dataset.lspick.split(',');return lsSet(t.dataset.n,a,b)}
+ if(t.dataset.lsgeo){if(!navigator.geolocation){$('lsres').innerHTML='<p class="cw">Dein Handy gibt keinen Standort her.</p>';return}t.textContent='…';
+  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;lsSet(`Mein Standort (${la.toFixed(2)}, ${lo.toFixed(2)})`,la,lo)},()=>{t.textContent='📡 Mein Standort';$('lsres').innerHTML='<p class="cw">Standort nicht verfügbar. Erlaube der App den Standort oder such den Ort per Name.</p>'},{timeout:15000,maximumAge:600000})}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lsq'){e.preventDefault();lsFind()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('grp'))return;if(d.id==='lsx')store.set('licht-open',d.open);else if(d.dataset.g){const o=store.get('grp-open')||{};o[d.dataset.g]=d.open;store.set('grp-open',o)}},true);
+setInterval(()=>{if($('home').classList.contains('on')&&!lsEdit&&lsOff===0)lsDraw()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!lsEdit)lsDraw()});
+lsDraw();
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
