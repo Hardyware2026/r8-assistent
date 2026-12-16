@@ -228,7 +228,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .calc .cr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:4px 0;font-size:15px}.calc .cr span,.calc .cr b{white-space:normal;overflow:visible;text-overflow:clip;text-align:right}.calc .cr span{text-align:left}.calc .cr span{color:var(--mute)}
 .calc .cr.big b{color:var(--hl);font-size:20px}
 .calc .cw{color:#ff9b8f;margin:6px 0 0;font-size:15px}
-.calc input[type=checkbox]{width:26px;height:26px;accent-color:var(--red)}.calc input[type=date]{width:auto;color-scheme:dark}.calc [hidden]{display:none!important}
+.calc input[type=checkbox]{width:26px;height:26px;accent-color:var(--red)}.calc input[type=date]{width:auto;color-scheme:dark}.calc [hidden]{display:none!important}.calc .cpl{display:flex;flex-direction:column;gap:6px;margin:6px 0}.calc .cpl .cnow{text-align:left;padding:10px 12px}.calc .cpl small{color:var(--mute);font-weight:400}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -767,7 +767,7 @@ function calcBox(x,i){
  const v=Object.assign({},c.def,store.get('calc-'+x.id)||{}),now=new Date(),st=v.st||`${CP(now.getHours())}:${CP(now.getMinutes())}`;
  const g=k=>v[k]!=null?v[k]:0;let f='';
  if(c.k==='iv'||c.k==='zr'){f+=`<label class="crow"><span>Sonnenaufgang oder -untergang planen</span><input type="checkbox" class="csun" data-c="sun"${v.sun?' checked':''}></label>`;
-  if(v.sun)f+=cSel('ev','Was?',v.ev||'Sonnenuntergang',['Sonnenaufgang','Sonnenuntergang'])+`<div class="crow"><span>Datum</span><span class="chms"><input type="date" data-c="dt" value="${cToday()}"></span></div><div class="crow"><span>Ort (Breite, Länge)</span><span class="chms"><input type="number" step="0.01" data-c="lat" value="${v.lat!=null?v.lat:51.16}" style="width:78px"><input type="number" step="0.01" data-c="lon" value="${v.lon!=null?v.lon:10.45}" style="width:78px"><button type="button" class="cnow" data-cgeo="1">Hier</button></span></div>`+cNum('bm','Beginn: Minuten vorher',v.bm!=null?v.bm:30,0,600)+cNum('am','Ende: Minuten nachher',v.am!=null?v.am:30,0,600);
+  if(v.sun)f+=cSel('ev','Was?',v.ev||'Sonnenuntergang',['Sonnenaufgang','Sonnenuntergang'])+`<div class="crow"><span>Datum</span><span class="chms"><input type="date" data-c="dt" value="${cToday()}"></span></div><div class="crow"><span>Ort</span><span class="chms"><input type="text" data-c="pl" value="${esc(v.pl||'')}" placeholder="z. B. Köln" style="width:130px;text-align:left" enterkeyhint="search"><button type="button" class="cnow" data-cfind="1">Suchen</button></span></div><div id="cpl"></div><div class="crow"><span>Koordinaten (Breite, Länge)</span><span class="chms"><input type="number" step="0.01" data-c="lat" value="${v.lat!=null?v.lat:51.16}" style="width:78px"><input type="number" step="0.01" data-c="lon" value="${v.lon!=null?v.lon:10.45}" style="width:78px"><button type="button" class="cnow" data-cgeo="1">Hier</button></span></div>`+cNum('bm','Beginn: Minuten vorher',v.bm!=null?v.bm:30,0,600)+cNum('am','Ende: Minuten nachher',v.am!=null?v.am:30,0,600);
   f+=cHms('i','Intervall',[g('ih'),g('im'),g('is')]);
   if(!v.sun){f+=cNum('n','Anzahl Aufnahmen',g('n'),c.nmin,c.nmax,`${c.nmin} bis ${c.nmax}`);if(c.k==='iv')f+=cHms('d','Startverzögerung',[g('dh'),g('dm'),g('ds')])}
   else f+=cNum('ex','Längste Belichtungszeit',v.ex!=null?v.ex:1,0,3600,'Sek. (in der Dämmerung)')}
@@ -776,7 +776,7 @@ function calcBox(x,i){
 }
 function calcRun(){
  const box=$('calc');if(!box||!cur)return;const c=CALC[cur.id];if(!c)return;
- const v={};box.querySelectorAll('[data-c]').forEach(e=>v[e.dataset.c]=e.type==='checkbox'?e.checked:e.type==='time'||e.type==='date'||e.tagName==='SELECT'&&isNaN(+e.value)?e.value:(+e.value||0));
+ const v={};box.querySelectorAll('[data-c]').forEach(e=>v[e.dataset.c]=e.type==='checkbox'?e.checked:e.type==='time'||e.type==='date'||e.type==='text'||e.tagName==='SELECT'&&isNaN(+e.value)?e.value:(+e.value||0));
  const keep=Object.assign({},v);delete keep.st;delete keep.dt;store.set('calc-'+cur.id,keep);
  const hm=(v.st||'00:00').split(':'),now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+hm[0]||0,+hm[1]||0,0);
  const S=p=>(v[p+'h']||0)*3600+(v[p+'m']||0)*60+(v[p+'s']||0),at=s=>new Date(start.getTime()+s*1000);
@@ -786,7 +786,7 @@ function calcRun(){
   if(v.sun){const d=v.dt?new Date(v.dt+'T12:00'):new Date(),up=v.ev==='Sonnenaufgang',t0=sunT(d,v.lat,v.lon,up),t=t0&&new Date(Math.round(t0/6e4)*6e4);
    if(!t)W.push('An diesem Tag geht die Sonne an diesem Ort nicht auf oder unter.');
    else{const st=new Date(t.getTime()-v.bm*6e4),en=new Date(t.getTime()+v.am*6e4),dur=(en-st)/1000,n=iv>0?Math.floor(dur/iv)+1:0;
-    L.push([up?'Sonnenaufgang':'Sonnenuntergang',cClock(t,now)]);
+    L.push([(up?'Sonnenaufgang':'Sonnenuntergang')+(v.pl?' in '+esc(v.pl):''),cClock(t,now)]);
     L.push([c.k==='iv'?'Auslösen um':'Auslöser drücken um',cClock(st,now),1]);
     L.push(['Aufnahme fertig',cClock(en,now),1]);
     L.push(['An der Kamera „Anz. Aufn.“',String(n),1]);
@@ -819,9 +819,20 @@ function calcRun(){
  $('cres').innerHTML=(L.map(([a,b,big])=>`<div class="cr${big?' big':''}"><span>${a}</span><b>${b}</b></div>`).join('')+W.map(w=>`<p class="cw">${esc(w)}</p>`).join('')+Nn.map(w=>`<p class="sd" style="margin:8px 0 0">${esc(w)}</p>`).join('')+`<p class="ref" style="margin:8px 0 0">${esc(c.n||(c.k==='iv'||c.k==='zr'?'Ca.-Werte: Die Kamera braucht für jedes Bild auch noch etwas Zeit zum Belichten und Speichern.':'Ca.-Werte. Gilt, wenn du die Aufnahme genau zur Startzeit beginnst.'))}</p>`).replace(/ca\. unter/g,'unter');
 }
 function calcBind(){if($('calc'))calcRun()}
+const ORTE=[['Berlin',52.52,13.40],['Hamburg',53.55,9.99],['München',48.14,11.58],['Köln',50.94,6.96],['Frankfurt am Main',50.11,8.68],['Stuttgart',48.78,9.18],['Düsseldorf',51.23,6.78],['Leipzig',51.34,12.37],['Dortmund',51.51,7.47],['Essen',51.46,7.01],['Bremen',53.08,8.80],['Dresden',51.05,13.74],['Hannover',52.37,9.73],['Nürnberg',49.45,11.08],['Duisburg',51.43,6.76],['Bochum',51.48,7.22],['Wuppertal',51.26,7.15],['Bielefeld',52.02,8.53],['Bonn',50.74,7.10],['Münster',51.96,7.63],['Mannheim',49.49,8.47],['Karlsruhe',49.01,8.40],['Augsburg',48.37,10.90],['Wiesbaden',50.08,8.24],['Mainz',50.00,8.27],['Kiel',54.32,10.14],['Lübeck',53.87,10.69],['Rostock',54.09,12.10],['Schwerin',53.63,11.41],['Magdeburg',52.13,11.63],['Potsdam',52.39,13.06],['Erfurt',50.98,11.03],['Kassel',51.31,9.48],['Aachen',50.78,6.08],['Saarbrücken',49.24,7.00],['Freiburg im Breisgau',47.99,7.85],['Regensburg',49.01,12.10],['Würzburg',49.79,9.95],['Konstanz',47.66,9.18],['Garmisch-Partenkirchen',47.49,11.10],['Zugspitze',47.42,10.98],['Westerland (Sylt)',54.91,8.31],['Kap Arkona (Rügen)',54.68,13.43],['Cuxhaven',53.87,8.70],['Brocken (Harz)',51.80,10.62],['Wien',48.21,16.37],['Salzburg',47.81,13.04],['Innsbruck',47.27,11.39],['Zürich',47.38,8.54],['Bern',46.95,7.45]];
+function cPick(n,la,lo){const q=k=>$('calc').querySelector(`[data-c="${k}"]`);q('pl').value=n;q('lat').value=(+la).toFixed(2);q('lon').value=(+lo).toFixed(2);$('cpl').innerHTML='';calcRun()}
+async function cFind(){const box=$('calc'),q=box.querySelector('[data-c="pl"]').value.trim(),out=$('cpl');if(!q)return;out.innerHTML='<p class="sd" style="margin:6px 0">Suche …</p>';
+ const low=q.toLowerCase(),loc=ORTE.filter(o=>o[0].toLowerCase().includes(low)).map(o=>[o[0],o[1],o[2],'']);let hits=[],off=false;
+ try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&language=de&format=json&name='+encodeURIComponent(q));const j=await r.json();hits=(j.results||[]).sort((p,q)=>(q.country_code==='DE')-(p.country_code==='DE')).slice(0,8).map(x=>[x.name,x.latitude,x.longitude,[x.admin1,x.country].filter(Boolean).join(', ')])}catch(e){off=true}
+ if(!hits.length)hits=loc;
+ if(hits.length===1)return cPick(hits[0][0],hits[0][1],hits[0][2]);
+ out.innerHTML=hits.length?`<div class="cpl">${hits.map(h=>`<button type="button" class="cnow" data-cpick="${h[1]},${h[2]}" data-n="${esc(h[0])}">${esc(h[0])}${h[3]?` <small>${esc(h[3])}</small>`:''}</button>`).join('')}</div>`:`<p class="cw">${off?'Ohne Internet kenne ich nur größere Städte. Trag sonst die Koordinaten ein oder nimm „Hier“.':'Ort nicht gefunden. Schreib ihn anders oder nimm „Hier“.'}</p>`}
+$('body').addEventListener('click',e=>{if(e.target.closest('[data-cfind]'))cFind();const p=e.target.closest('[data-cpick]');if(p){const[a,b]=p.dataset.cpick.split(',');cPick(p.dataset.n,a,b)}});
+$('body').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('#calc [data-c="pl"]')){e.preventDefault();cFind()}});
+
 $('body').addEventListener('input',e=>{if(e.target.closest('#calc'))calcRun()});
 $('body').addEventListener('change',e=>{if(!e.target.closest('#calc'))return;calcRun();if(e.target.classList.contains('csun')){$('calc').outerHTML=calcBox(cur,-1);calcRun()}});
-$('body').addEventListener('click',e=>{if(!e.target.closest('[data-cgeo]'))return;const b=e.target.closest('[data-cgeo]');if(!navigator.geolocation){b.textContent='geht nicht';return}b.textContent='…';navigator.geolocation.getCurrentPosition(p=>{const q=k=>$('calc').querySelector(`[data-c="${k}"]`);q('lat').value=p.coords.latitude.toFixed(2);q('lon').value=p.coords.longitude.toFixed(2);b.textContent='Hier';calcRun()},()=>{b.textContent='Hier';alert('Standort nicht verfügbar. Bitte Breite und Länge eintragen, z. B. Köln 50.94 und 6.96.')},{timeout:15000,maximumAge:3600000})});
+$('body').addEventListener('click',e=>{if(!e.target.closest('[data-cgeo]'))return;const b=e.target.closest('[data-cgeo]');if(!navigator.geolocation){b.textContent='geht nicht';return}b.textContent='…';navigator.geolocation.getCurrentPosition(p=>{const q=k=>$('calc').querySelector(`[data-c="${k}"]`);q('lat').value=p.coords.latitude.toFixed(2);q('lon').value=p.coords.longitude.toFixed(2);q('pl').value='mein Standort';b.textContent='Hier';calcRun()},()=>{b.textContent='Hier';alert('Standort nicht verfügbar. Bitte Breite und Länge eintragen, z. B. Köln 50.94 und 6.96.')},{timeout:15000,maximumAge:3600000})});
 $('body').addEventListener('click',e=>{if(e.target.closest('[data-cnow]')){const n=new Date(),t=$('calc').querySelector('[data-c="st"]');t.value=`${CP(n.getHours())}:${CP(n.getMinutes())}`;calcRun()}});
 const CALC={
  intervall:{k:'iv',at:[4],imin:1,nmin:1,nmax:9999,def:{ih:0,im:0,is:10,n:10,dh:0,dm:0,ds:0},warn:7200,wt:'Für lange Serien empfiehlt die Anleitung das Netzteil (Zubehör für die Steckdose).',h:'Trag die Werte so ein wie im Menü Intervall-Timer. Die Serie beginnt, wenn du den Auslöser ganz durchdrückst (nach der Startverzögerung).'},
