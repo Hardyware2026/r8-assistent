@@ -228,6 +228,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .calc .cr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:4px 0;font-size:15px}.calc .cr span,.calc .cr b{white-space:normal;overflow:visible;text-overflow:clip;text-align:right}.calc .cr span{text-align:left}.calc .cr span{color:var(--mute)}
 .calc .cr.big b{color:var(--hl);font-size:20px}
 .calc .cw{color:#ff9b8f;margin:6px 0 0;font-size:15px}
+.calc input[type=checkbox]{width:26px;height:26px;accent-color:var(--red)}.calc input[type=date]{width:auto;color-scheme:dark}.calc [hidden]{display:none!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -748,24 +749,46 @@ function cNum(p,lab,v,min,max,hint){return `<div class="crow"><span>${lab}</span
 function cSel(p,lab,v,o,suf){return `<div class="crow"><span>${lab}</span><span class="chms"><select data-c="${p}">${o.map(a=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${a}${suf||''}</option>`).join('')}</select></span></div>`}
 function cDur(s){if(s>0&&s<1)return 'unter 1 Sek.';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=s%60;return h?`${h} Std.${m||z?` ${m} Min.`:''}${z?` ${z} Sek.`:''}`:m?`${m} Min.${z?` ${z} Sek.`:''}`:`${z} Sek.`}
 function cClock(d,base){const days=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(base.getFullYear(),base.getMonth(),base.getDate()))/864e5);return `${CP(d.getHours())}:${CP(d.getMinutes())}${d.getSeconds()?':'+CP(d.getSeconds()):''} Uhr${days===1?' (morgen)':days>1?` (${d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})})`:''}`}
+function sunT(d,lat,lon,rise){const r=Math.PI/180,J=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5+2440587.5,n=Math.round(J-2451545+0.0008),Js=n-lon/360,M=(357.5291+0.98560028*Js)%360,C=1.9148*Math.sin(M*r)+0.02*Math.sin(2*M*r)+0.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,Jt=2451545+Js+0.0053*Math.sin(M*r)-0.0069*Math.sin(2*l*r),sd=Math.sin(l*r)*Math.sin(23.4397*r),cd=Math.cos(Math.asin(sd)),cw=(Math.sin(-0.833*r)-Math.sin(lat*r)*sd)/(Math.cos(lat*r)*cd);if(cw<-1||cw>1)return null;const w=Math.acos(cw)/r;return new Date(((rise?Jt-w/360:Jt+w/360)-2440587.5)*864e5)}
+function cToday(){const n=new Date();return `${n.getFullYear()}-${CP(n.getMonth()+1)}-${CP(n.getDate())}`}
 function calcBox(x,i){
  const c=CALC[x.id];if(!c)return '';
  if(i>=0&&!(c.at||[]).concat(['last']).some(a=>a==='last'?i===x.s.length-1:a===i))return '';
  const v=Object.assign({},c.def,store.get('calc-'+x.id)||{}),now=new Date(),st=v.st||`${CP(now.getHours())}:${CP(now.getMinutes())}`;
  const g=k=>v[k]!=null?v[k]:0;let f='';
- if(c.k==='iv'||c.k==='zr'){f+=cHms('i','Intervall',[g('ih'),g('im'),g('is')])+cNum('n','Anzahl Aufnahmen',g('n'),c.nmin,c.nmax,`${c.nmin} bis ${c.nmax}`);if(c.k==='iv')f+=cHms('d','Startverzögerung',[g('dh'),g('dm'),g('ds')])}
+ if(c.k==='iv'||c.k==='zr'){f+=`<label class="crow"><span>Sonnenaufgang oder -untergang planen</span><input type="checkbox" class="csun" data-c="sun"${v.sun?' checked':''}></label>`;
+  if(v.sun)f+=cSel('ev','Was?',v.ev||'Sonnenuntergang',['Sonnenaufgang','Sonnenuntergang'])+`<div class="crow"><span>Datum</span><span class="chms"><input type="date" data-c="dt" value="${cToday()}"></span></div><div class="crow"><span>Ort (Breite, Länge)</span><span class="chms"><input type="number" step="0.01" data-c="lat" value="${v.lat!=null?v.lat:51.16}" style="width:78px"><input type="number" step="0.01" data-c="lon" value="${v.lon!=null?v.lon:10.45}" style="width:78px"><button type="button" class="cnow" data-cgeo="1">Hier</button></span></div>`+cNum('bm','Beginn: Minuten vorher',v.bm!=null?v.bm:30,0,600)+cNum('am','Ende: Minuten nachher',v.am!=null?v.am:30,0,600);
+  f+=cHms('i','Intervall',[g('ih'),g('im'),g('is')]);
+  if(!v.sun){f+=cNum('n','Anzahl Aufnahmen',g('n'),c.nmin,c.nmax,`${c.nmin} bis ${c.nmax}`);if(c.k==='iv')f+=cHms('d','Startverzögerung',[g('dh'),g('dm'),g('ds')])}
+  else f+=cNum('ex','Längste Belichtungszeit',v.ex!=null?v.ex:1,0,3600,'Sek. (in der Dämmerung)')}
  else{f+=cHms('l','Aufnahmedauer',[g('lh'),g('lm'),g('ls')]);if(c.k==='sq')f+=cSel('rf','Aufnahme-Bildrate',g('rf'),c.rec,' B/s')+cSel('pf','Wiedergabe-Bildrate',g('pf'),c.play,' B/s');if(c.k==='mini')f+=cSel('sp','Tempo',g('sp'),[5,10,20],'x')}
- return `<div class="tips calc" id="calc"><b>⏱ Wann ist die Aufnahme fertig?</b><p class="sd" style="margin:4px 0 8px">${esc(c.h)}</p><div class="crow"><span>Start um</span><span class="chms"><input type="time" data-c="st" value="${st}"><button type="button" class="cnow" data-cnow="1">Jetzt</button></span></div>${f}<div class="cres" id="cres"></div></div>`;
+ return `<div class="tips calc" id="calc"><b>⏱ Wann ist die Aufnahme fertig?</b><p class="sd" style="margin:4px 0 8px">${esc(c.h)}</p><div class="crow"${v.sun&&(c.k==='iv'||c.k==='zr')?' hidden':''}><span>Start um</span><span class="chms"><input type="time" data-c="st" value="${st}"><button type="button" class="cnow" data-cnow="1">Jetzt</button></span></div>${f}<div class="cres" id="cres"></div></div>`;
 }
 function calcRun(){
  const box=$('calc');if(!box||!cur)return;const c=CALC[cur.id];if(!c)return;
- const v={};box.querySelectorAll('[data-c]').forEach(e=>v[e.dataset.c]=e.type==='time'?e.value:(+e.value||0));
- const keep=Object.assign({},v);delete keep.st;store.set('calc-'+cur.id,keep);
+ const v={};box.querySelectorAll('[data-c]').forEach(e=>v[e.dataset.c]=e.type==='checkbox'?e.checked:e.type==='time'||e.type==='date'||e.tagName==='SELECT'&&isNaN(+e.value)?e.value:(+e.value||0));
+ const keep=Object.assign({},v);delete keep.st;delete keep.dt;store.set('calc-'+cur.id,keep);
  const hm=(v.st||'00:00').split(':'),now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+hm[0]||0,+hm[1]||0,0);
  const S=p=>(v[p+'h']||0)*3600+(v[p+'m']||0)*60+(v[p+'s']||0),at=s=>new Date(start.getTime()+s*1000);
- const L=[],W=[];
+ const L=[],W=[],Nn=[];
  if(c.k==='iv'||c.k==='zr'){
-  const iv=S('i'),n=Math.round(v.n),dl=c.k==='iv'?S('d'):0;
+  const iv=S('i');
+  if(v.sun){const d=v.dt?new Date(v.dt+'T12:00'):new Date(),up=v.ev==='Sonnenaufgang',t0=sunT(d,v.lat,v.lon,up),t=t0&&new Date(Math.round(t0/6e4)*6e4);
+   if(!t)W.push('An diesem Tag geht die Sonne an diesem Ort nicht auf oder unter.');
+   else{const st=new Date(t.getTime()-v.bm*6e4),en=new Date(t.getTime()+v.am*6e4),dur=(en-st)/1000,n=iv>0?Math.floor(dur/iv)+1:0;
+    L.push([up?'Sonnenaufgang':'Sonnenuntergang',cClock(t,now)]);
+    L.push([c.k==='iv'?'Auslösen um':'Auslöser drücken um',cClock(st,now),1]);
+    L.push(['Aufnahme fertig',cClock(en,now),1]);
+    L.push(['An der Kamera „Anz. Aufn.“',String(n),1]);
+    L.push([c.k==='zr'?'Länge des fertigen Films':'Als Zeitraffer am Computer',`ca. ${cDur(n/(c.fps||25))} bei ${c.fps||25} B/s`]);
+    if(iv<c.imin)W.push(`Das Intervall muss mindestens ${cDur(c.imin)} sein.`);
+    if(n>c.nmax)W.push(`Das wären mehr als ${c.nmax} Bilder. Nimm ein Intervall von mindestens ${Math.ceil(dur/(c.nmax-1))} Sek.`);
+    if(v.ex&&iv&&v.ex>=iv)W.push(`Die Belichtung (${v.ex} Sek.) ist so lang wie das Intervall oder länger. Dann fallen laut Anleitung Bilder aus. Nimm ein Intervall von mindestens ${Math.ceil(v.ex*2+1)} Sek.`);
+    if(dur>c.warn)W.push(c.wt);}
+   Nn.push(c.k==='zr'?'Weil sich das Licht stark ändert: „Autom. Belicht.“ auf „Jedes Bild“ stellen. Laut Anleitung kann es dabei mit Intervall unter 3 Sek. Aussetzer geben, also lieber 3 Sek. oder mehr.':'Weil sich das Licht stark ändert: Modus Av mit ISO AUTO verwenden und „Belichtungsglättung“ im Intervall-Timer einschalten.');
+   Nn.push('Sonnenzeit auf wenige Minuten genau, für freien Horizont. Berge oder Häuser verschieben den sichtbaren Moment.');
+  }else{
+  const n=Math.round(v.n),dl=c.k==='iv'?S('d'):0;
   if(iv<c.imin)W.push(`Das Intervall muss mindestens ${cDur(c.imin)} sein.`);
   if(n<c.nmin||n>c.nmax)W.push(`Die Kamera erlaubt ${c.nmin} bis ${c.nmax} Aufnahmen.`);
   const first=dl,last=dl+Math.max(n-1,0)*iv;
@@ -774,7 +797,7 @@ function calcRun(){
   L.push(['Dauer der Serie',cDur(last-first)]);
   if(c.k==='zr')L.push(['Länge des fertigen Films',`ca. ${cDur(n/c.fps)} (bei ${c.fps} B/s)`]);
   else L.push(['Als Zeitraffer am Computer',`ca. ${cDur(n/25)} bei 25 B/s`]);
-  if(last>c.warn)W.push(c.wt);
+  if(last>c.warn)W.push(c.wt);}
  }else{
   let len=S('l');const max=c.k==='sq'?c.max(v.rf,v.pf)*60:c.max;
   if(len>max){L.push(['Kamera stoppt von selbst',cClock(at(max),start),1]);W.push(`Eine Aufnahme darf laut Anleitung nicht länger als ${cDur(max)} sein: Für die restlichen ${cDur(len-max)} musst du neu starten, dann bist du ca. um ${cClock(at(len),start)} fertig.`)}
@@ -783,11 +806,12 @@ function calcRun(){
   if(c.k==='mini')L.push(['Länge des fertigen Films',`ca. ${cDur(Math.min(len,max)/(v.sp||1))}`]);
   if(c.bat&&len>c.bat[0])W.push(c.bat[1]);
  }
- $('cres').innerHTML=(L.map(([a,b,big])=>`<div class="cr${big?' big':''}"><span>${a}</span><b>${b}</b></div>`).join('')+W.map(w=>`<p class="cw">${esc(w)}</p>`).join('')+`<p class="ref" style="margin:8px 0 0">${esc(c.n||(c.k==='iv'||c.k==='zr'?'Ca.-Werte: Die Kamera braucht für jedes Bild auch noch etwas Zeit zum Belichten und Speichern.':'Ca.-Werte. Gilt, wenn du die Aufnahme genau zur Startzeit beginnst.'))}</p>`).replace(/ca\. unter/g,'unter');
+ $('cres').innerHTML=(L.map(([a,b,big])=>`<div class="cr${big?' big':''}"><span>${a}</span><b>${b}</b></div>`).join('')+W.map(w=>`<p class="cw">${esc(w)}</p>`).join('')+Nn.map(w=>`<p class="sd" style="margin:8px 0 0">${esc(w)}</p>`).join('')+`<p class="ref" style="margin:8px 0 0">${esc(c.n||(c.k==='iv'||c.k==='zr'?'Ca.-Werte: Die Kamera braucht für jedes Bild auch noch etwas Zeit zum Belichten und Speichern.':'Ca.-Werte. Gilt, wenn du die Aufnahme genau zur Startzeit beginnst.'))}</p>`).replace(/ca\. unter/g,'unter');
 }
 function calcBind(){if($('calc'))calcRun()}
 $('body').addEventListener('input',e=>{if(e.target.closest('#calc'))calcRun()});
-$('body').addEventListener('change',e=>{if(e.target.closest('#calc'))calcRun()});
+$('body').addEventListener('change',e=>{if(!e.target.closest('#calc'))return;calcRun();if(e.target.classList.contains('csun')){$('calc').outerHTML=calcBox(cur,-1);calcRun()}});
+$('body').addEventListener('click',e=>{if(!e.target.closest('[data-cgeo]'))return;const b=e.target.closest('[data-cgeo]');if(!navigator.geolocation){b.textContent='geht nicht';return}b.textContent='…';navigator.geolocation.getCurrentPosition(p=>{const q=k=>$('calc').querySelector(`[data-c="${k}"]`);q('lat').value=p.coords.latitude.toFixed(2);q('lon').value=p.coords.longitude.toFixed(2);b.textContent='Hier';calcRun()},()=>{b.textContent='Hier';alert('Standort nicht verfügbar. Bitte Breite und Länge eintragen, z. B. Köln 50.94 und 6.96.')},{timeout:15000,maximumAge:3600000})});
 $('body').addEventListener('click',e=>{if(e.target.closest('[data-cnow]')){const n=new Date(),t=$('calc').querySelector('[data-c="st"]');t.value=`${CP(n.getHours())}:${CP(n.getMinutes())}`;calcRun()}});
 const CALC={
  intervall:{k:'iv',at:[4],imin:1,nmin:1,nmax:9999,def:{ih:0,im:0,is:10,n:10,dh:0,dm:0,ds:0},warn:7200,wt:'Für lange Serien empfiehlt die Anleitung das Netzteil (Zubehör für die Steckdose).',h:'Trag die Werte so ein wie im Menü Intervall-Timer. Die Serie beginnt, wenn du den Auslöser ganz durchdrückst (nach der Startverzögerung).'},
