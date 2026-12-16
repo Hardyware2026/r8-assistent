@@ -804,7 +804,10 @@ function cNum(p,lab,v,min,max,hint){return `<div class="crow"><span>${lab}</span
 function cSel(p,lab,v,o,suf){return `<div class="crow"><span>${lab}</span><span class="chms"><select data-c="${p}">${o.map(a=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${a}${suf||''}</option>`).join('')}</select></span></div>`}
 function cDur(s){if(s>0&&s<1)return 'unter 1 Sek.';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=s%60;return h?`${h} Std.${m||z?` ${m} Min.`:''}${z?` ${z} Sek.`:''}`:m?`${m} Min.${z?` ${z} Sek.`:''}`:`${z} Sek.`}
 function cClock(d,base){const days=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(base.getFullYear(),base.getMonth(),base.getDate()))/864e5);return `${CP(d.getHours())}:${CP(d.getMinutes())}${d.getSeconds()?':'+CP(d.getSeconds()):''} Uhr${days===1?' (morgen)':days>1?` (${d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})})`:''}`}
-function sunT(d,lat,lon,rise){const r=Math.PI/180,J=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5+2440587.5,n=Math.round(J-2451545+0.0008),Js=n-lon/360,M=(357.5291+0.98560028*Js)%360,C=1.9148*Math.sin(M*r)+0.02*Math.sin(2*M*r)+0.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,Jt=2451545+Js+0.0053*Math.sin(M*r)-0.0069*Math.sin(2*l*r),sd=Math.sin(l*r)*Math.sin(23.4397*r),cd=Math.cos(Math.asin(sd)),cw=(Math.sin(-0.833*r)-Math.sin(lat*r)*sd)/(Math.cos(lat*r)*cd);if(cw<-1||cw>1)return null;const w=Math.acos(cw)/r;return new Date(((rise?Jt-w/360:Jt+w/360)-2440587.5)*864e5)}
+function sunT(d,lat,lon,rise,h=-0.833){const r=Math.PI/180,J=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5+2440587.5,n=Math.round(J-2451545+0.0008),Js=n-lon/360,M=(357.5291+0.98560028*Js)%360,C=1.9148*Math.sin(M*r)+0.02*Math.sin(2*M*r)+0.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,Jt=2451545+Js+0.0053*Math.sin(M*r)-0.0069*Math.sin(2*l*r),sd=Math.sin(l*r)*Math.sin(23.4397*r),cd=Math.cos(Math.asin(sd)),cw=(Math.sin(h*r)-Math.sin(lat*r)*sd)/(Math.cos(lat*r)*cd);if(cw<-1||cw>1)return null;const w=Math.acos(cw)/r;return new Date(((rise?Jt-w/360:Jt+w/360)-2440587.5)*864e5)}
+const SUNL={1:[['bs','Beginn blaue Stunde'],['be','Ende blaue Stunde'],['sr','Sonnenaufgang'],['ge','Ende goldene Stunde']],0:[['gs','Beginn goldene Stunde'],['su','Sonnenuntergang'],['bs','Beginn blaue Stunde'],['be','Ende blaue Stunde']]},SUNH={bs:[-10,-3],be:[-3,-10],sr:[-0.833,-0.833],ge:[10,10],gs:[10,10],su:[-0.833,-0.833]},SUNDEF={1:['bs','sr',15,30],0:['su','be',30,15]};
+function sunPts(d,lat,lon,up){const o={};for(const [k] of SUNL[up?1:0]){const t=sunT(d,lat,lon,up,SUNH[k][up?0:1]);o[k]=t&&new Date(Math.round(t/6e4)*6e4)}return o}
+function cHM(t){return t?`${CP(t.getHours())}:${CP(t.getMinutes())}`:'–'}
 function cToday(){const n=new Date();return `${n.getFullYear()}-${CP(n.getMonth()+1)}-${CP(n.getDate())}`}
 function calcBox(x,i){
  const c=CALC[x.id];if(!c)return '';
@@ -812,7 +815,8 @@ function calcBox(x,i){
  const v=Object.assign({},c.def,store.get('calc-'+x.id)||{}),now=new Date(),st=v.st||`${CP(now.getHours())}:${CP(now.getMinutes())}`;
  const g=k=>v[k]!=null?v[k]:0;let f='';
  if(c.k==='iv'||c.k==='zr'){f+=`<label class="crow"><span>Sonnenaufgang oder -untergang planen</span><input type="checkbox" class="csun" data-c="sun"${v.sun?' checked':''}></label>`;
-  if(v.sun)f+=cSel('ev','Was?',v.ev||'Sonnenuntergang',['Sonnenaufgang','Sonnenuntergang'])+`<div class="crow"><span>Datum</span><span class="chms"><input type="date" data-c="dt" value="${cToday()}"></span></div><div class="crow"><span>Ort</span><span class="chms"><input type="text" data-c="pl" value="${esc(v.pl||'')}" placeholder="z. B. Köln" style="width:130px;text-align:left" enterkeyhint="search"><button type="button" class="cnow" data-cfind="1">Suchen</button></span></div><div id="cpl"></div><div class="crow"><span>Koordinaten (Breite, Länge)</span><span class="chms"><input type="number" step="0.01" data-c="lat" value="${v.lat!=null?v.lat:51.16}" style="width:78px"><input type="number" step="0.01" data-c="lon" value="${v.lon!=null?v.lon:10.45}" style="width:78px"><button type="button" class="cnow" data-cgeo="1">Hier</button></span></div>`+cNum('bm','Beginn: Minuten vorher',v.bm!=null?v.bm:30,0,600)+cNum('am','Ende: Minuten nachher',v.am!=null?v.am:30,0,600);
+  if(v.sun)f+=`<div class="crow"><span>Was?</span><span class="chms"><select class="csun" data-c="ev">${['Sonnenaufgang','Sonnenuntergang'].map(a=>`<option${a===(v.ev||'Sonnenuntergang')?' selected':''}>${a}</option>`).join('')}</select></span></div>`+`<div class="crow"><span>Datum</span><span class="chms"><input type="date" data-c="dt" value="${cToday()}"></span></div><div class="crow"><span>Ort</span><span class="chms"><input type="text" data-c="pl" value="${esc(v.pl||'')}" placeholder="z. B. Köln" style="width:130px;text-align:left" enterkeyhint="search"><button type="button" class="cnow" data-cfind="1">Suchen</button></span></div><div id="cpl"></div><div class="crow"><span>Koordinaten (Breite, Länge)</span><span class="chms"><input type="number" step="0.01" data-c="lat" value="${v.lat!=null?v.lat:51.16}" style="width:78px"><input type="number" step="0.01" data-c="lon" value="${v.lon!=null?v.lon:10.45}" style="width:78px"><button type="button" class="cnow" data-cgeo="1">Hier</button></span></div>`+(()=>{const u=v.ev==='Sonnenaufgang'?1:0,L=SUNL[u],D=SUNDEF[u],ok=v.b0&&L.some(a=>a[0]===v.b0)&&L.some(a=>a[0]===v.b1),b0=ok?v.b0:D[0],b1=ok?v.b1:D[1],bm=ok&&v.bm!=null?v.bm:D[2],am=ok&&v.am!=null?v.am:D[3],sel=(p,x)=>`<select data-c="${p}">${L.map(a=>`<option value="${a[0]}"${a[0]===x?' selected':''}>${a[1]}</option>`).join('')}</select>`;
+   return `<div class="crow"><span>Beginn</span><span class="chms">${sel('b0',b0)}</span></div>`+cNum('bm','Puffer vorher',bm,0,600,'Min.')+`<div class="crow"><span>Ende</span><span class="chms">${sel('b1',b1)}</span></div>`+cNum('am','Puffer nachher',am,0,600,'Min.')})();
   f+=cHms('i','Intervall',[g('ih'),g('im'),g('is')]);
   if(!v.sun){f+=cNum('n','Anzahl Aufnahmen',g('n'),c.nmin,c.nmax,`${c.nmin} bis ${c.nmax}`);if(c.k==='iv')f+=cHms('d','Startverzögerung',[g('dh'),g('dm'),g('ds')])}
   else f+=cNum('ex','Längste Belichtungszeit',v.ex!=null?v.ex:1,0,3600,'Sek. (in der Dämmerung)')}
@@ -828,10 +832,14 @@ function calcRun(){
  const L=[],W=[],Nn=[];
  if(c.k==='iv'||c.k==='zr'){
   const iv=S('i');
-  if(v.sun){const d=v.dt?new Date(v.dt+'T12:00'):new Date(),up=v.ev==='Sonnenaufgang',t0=sunT(d,v.lat,v.lon,up),t=t0&&new Date(Math.round(t0/6e4)*6e4);
+  if(v.sun){const d=v.dt?new Date(v.dt+'T12:00'):new Date(),up=v.ev==='Sonnenaufgang',P=sunPts(d,v.lat,v.lon,up),t=P[up?'sr':'su'],a0=P[v.b0],a1=P[v.b1];
+   if(v.pl)L.push(['Ort',esc(v.pl)]);
+   if(up)L.push(['Blaue Stunde',`${cHM(P.bs)} – ${cHM(P.be)}`],['Sonnenaufgang',cHM(P.sr)+' Uhr'],['Goldene Stunde',`${cHM(P.sr)} – ${cHM(P.ge)}`]);
+   else L.push(['Goldene Stunde',`${cHM(P.gs)} – ${cHM(P.su)}`],['Sonnenuntergang',cHM(P.su)+' Uhr'],['Blaue Stunde',`${cHM(P.bs)} – ${cHM(P.be)}`]);
    if(!t)W.push('An diesem Tag geht die Sonne an diesem Ort nicht auf oder unter.');
-   else{const st=new Date(t.getTime()-v.bm*6e4),en=new Date(t.getTime()+v.am*6e4),dur=(en-st)/1000,n=iv>0?Math.floor(dur/iv)+1:0;
-    L.push([(up?'Sonnenaufgang':'Sonnenuntergang')+(v.pl?' in '+esc(v.pl):''),cClock(t,now)]);
+   else if(!a0||!a1)W.push('Diesen Zeitpunkt gibt es an diesem Tag hier nicht. Wähl bei Beginn oder Ende etwas anderes.');
+   else{const st=new Date(a0.getTime()-v.bm*6e4),en=new Date(a1.getTime()+v.am*6e4),dur=(en-st)/1000,n=iv>0&&dur>0?Math.floor(dur/iv)+1:0;
+    if(dur<=0)W.push('Das Ende liegt vor dem Beginn. Prüf Beginn, Ende und Puffer.');
     L.push([c.k==='iv'?'Auslösen um':'Auslöser drücken um',cClock(st,now),1]);
     L.push(['Aufnahme fertig',cClock(en,now),1]);
     L.push(['An der Kamera „Anz. Aufn.“',String(n),1]);
@@ -841,7 +849,7 @@ function calcRun(){
     if(v.ex&&iv&&v.ex>=iv)W.push(`Die Belichtung (${v.ex} Sek.) ist so lang wie das Intervall oder länger. Dann fallen laut Anleitung Bilder aus. Nimm ein Intervall von mindestens ${Math.ceil(v.ex*2+1)} Sek.`);
     if(dur>c.warn)W.push(c.wt);}
    Nn.push(c.k==='zr'?'Weil sich das Licht stark ändert: „Autom. Belicht.“ auf „Jedes Bild“ stellen. Laut Anleitung kann es dabei mit Intervall unter 3 Sek. Aussetzer geben, also lieber 3 Sek. oder mehr.':'Weil sich das Licht stark ändert: Modus Av mit ISO AUTO verwenden und „Belichtungsglättung“ im Intervall-Timer einschalten.');
-   Nn.push('Sonnenzeit auf wenige Minuten genau, für freien Horizont. Berge oder Häuser verschieben den sichtbaren Moment.');
+   Nn.push('Goldene Stunde: Sonne bis 10° über dem Horizont. Blaue Stunde: Sonne 3° bis 10° unter dem Horizont. Zeiten auf wenige Minuten genau, für freien Horizont. Berge oder Häuser verschieben den sichtbaren Moment.');
   }else{
   const n=Math.round(v.n),dl=c.k==='iv'?S('d'):0;
   if(iv<c.imin)W.push(`Das Intervall muss mindestens ${cDur(c.imin)} sein.`);
@@ -876,12 +884,12 @@ $('body').addEventListener('click',e=>{if(e.target.closest('[data-cfind]'))cFind
 $('body').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('#calc [data-c="pl"]')){e.preventDefault();cFind()}});
 
 $('body').addEventListener('input',e=>{if(e.target.closest('#calc'))calcRun()});
-$('body').addEventListener('change',e=>{if(!e.target.closest('#calc'))return;calcRun();if(e.target.classList.contains('csun')){$('calc').outerHTML=calcBox(cur,-1);calcRun()}});
+$('body').addEventListener('change',e=>{if(!e.target.closest('#calc'))return;calcRun();if(e.target.classList.contains('csun')){if(e.target.dataset.c==='ev'){const o=store.get('calc-'+cur.id)||{};delete o.b0;delete o.b1;delete o.bm;delete o.am;store.set('calc-'+cur.id,o)}$('calc').outerHTML=calcBox(cur,-1);calcRun()}});
 $('body').addEventListener('click',e=>{if(!e.target.closest('[data-cgeo]'))return;const b=e.target.closest('[data-cgeo]');if(!navigator.geolocation){b.textContent='geht nicht';return}b.textContent='…';navigator.geolocation.getCurrentPosition(p=>{const q=k=>$('calc').querySelector(`[data-c="${k}"]`);q('lat').value=p.coords.latitude.toFixed(2);q('lon').value=p.coords.longitude.toFixed(2);q('pl').value='mein Standort';b.textContent='Hier';calcRun()},()=>{b.textContent='Hier';alert('Standort nicht verfügbar. Bitte Breite und Länge eintragen, z. B. Köln 50.94 und 6.96.')},{timeout:15000,maximumAge:3600000})});
 $('body').addEventListener('click',e=>{if(e.target.closest('[data-cnow]')){const n=new Date(),t=$('calc').querySelector('[data-c="st"]');t.value=`${CP(n.getHours())}:${CP(n.getMinutes())}`;calcRun()}});
 const CALC={
  intervall:{k:'iv',at:[4],imin:1,nmin:1,nmax:9999,def:{ih:0,im:0,is:10,n:10,dh:0,dm:0,ds:0},warn:7200,wt:'Für lange Serien empfiehlt die Anleitung das Netzteil (Zubehör für die Steckdose).',h:'Trag die Werte so ein wie im Menü Intervall-Timer. Die Serie beginnt, wenn du den Auslöser ganz durchdrückst (nach der Startverzögerung).'},
- zrsonne:{k:'zr',at:[4,5],imin:1,nmin:1,nmax:3600,fps:25,def:{ih:0,im:0,is:4,n:900,sun:true,ev:'Sonnenaufgang',bm:30,am:30,ex:1},warn:7200,wt:'Für lange Aufnahmen empfiehlt die Anleitung das Netzteil (Zubehör für die Steckdose).',h:'Plan vom Sonnenzeitpunkt aus: Die App sagt dir, wann du auslösen musst und welche Anzahl du einstellst.'},
+ zrsonne:{k:'zr',at:[4,5],imin:1,nmin:1,nmax:3600,fps:25,def:{ih:0,im:0,is:4,n:900,sun:true,ev:'Sonnenaufgang',ex:1},warn:7200,wt:'Für lange Aufnahmen empfiehlt die Anleitung das Netzteil (Zubehör für die Steckdose).',h:'Plan vom Sonnenzeitpunkt aus: Die App sagt dir, wann du auslösen musst und welche Anzahl du einstellst.'},
  zeitraffer:{k:'zr',at:[3,4],imin:1,nmin:1,nmax:3600,fps:25,def:{ih:0,im:0,is:3,n:300},warn:7200,wt:'Für lange Aufnahmen empfiehlt die Anleitung das Netzteil (Zubehör für die Steckdose).',h:'Trag Intervall und Anzahl so ein wie im Menü Zeitraffer-Movie. Die Kamera zeigt dort zum Vergleich die erforderliche Zeit und die Wiedergabedauer.'},
  video4k:{k:'mov',max:21600,def:{lh:0,lm:30,ls:0},bat:[2400,'Ein voller Akku reicht laut Anleitung für ca. 40 Min. 4K-Film (bei 23 °C). Für längere Aufnahmen Netzteil oder Ersatzakku einplanen.'],h:'Wie lange willst du filmen? Eine Aufnahme kann laut Anleitung bis zu 6 Std. dauern (unter 100 B/s).'},
  videom:{k:'mov',max:21600,def:{lh:0,lm:30,ls:0},bat:[2400,'Ein voller Akku reicht laut Anleitung für ca. 40 Min. 4K-Film oder ca. 2 Std. Full HD (bei 23 °C). Für längere Aufnahmen Netzteil oder Ersatzakku einplanen.'],h:'Wie lange willst du filmen? Eine Aufnahme kann laut Anleitung bis zu 6 Std. dauern (unter 100 B/s).'},
