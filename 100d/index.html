@@ -254,6 +254,17 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .osd div{display:flex;gap:8px;justify-content:center}
 .osd span{min-width:80px;border:1.5px solid #8f99a4;border-radius:4px;padding:4px 8px}
 .osd span.a{border:2.5px solid #f5b400}
+.calc .crow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)}
+.calc .crow>span:first-child{color:var(--mute);font-size:15px}
+.calc .chms{display:flex;align-items:center;gap:4px}
+.calc .chms i{font-style:normal;color:var(--mute);font-size:13px;margin-right:4px}
+.calc input,.calc select{background:var(--scr);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:600 17px Inter,system-ui,sans-serif;padding:6px 6px;width:52px;text-align:center}
+.calc input[type=time]{width:auto;color-scheme:dark}.calc select{width:auto}
+.calc .cnow{background:var(--line);color:var(--ink);border:0;border-radius:8px;padding:8px 10px;font:600 14px Inter,system-ui,sans-serif}
+.calc .cres{margin-top:8px}
+.calc .cr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:4px 0;font-size:15px}.calc .cr span,.calc .cr b{white-space:normal;overflow:visible;text-overflow:clip;text-align:right}.calc .cr span{text-align:left}.calc .cr span{color:var(--mute)}
+.calc .cr.big b{color:var(--hl);font-size:20px}
+.calc .cw{color:#ff9b8f;margin:6px 0 0;font-size:15px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -800,6 +811,59 @@ function open(id,i){
  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
  draw();
 }
+// ---------- ENDZEIT-RECHNER ----------
+const CP=n=>String(n).padStart(2,'0');
+function cHms(p,lab,v,noH){return `<div class="crow"><span>${lab}</span><span class="chms">${noH?'':`<input type="number" inputmode="numeric" min="0" max="99" data-c="${p}h" value="${v[0]}"><i>Std</i>`}<input type="number" inputmode="numeric" min="0" max="59" data-c="${p}m" value="${v[1]}"><i>Min</i><input type="number" inputmode="numeric" min="0" max="59" data-c="${p}s" value="${v[2]}"><i>Sek</i></span></div>`}
+function cNum(p,lab,v,min,max,hint){return `<div class="crow"><span>${lab}</span><span class="chms"><input type="number" inputmode="numeric" min="${min}" max="${max}" data-c="${p}" value="${v}" style="width:84px">${hint?`<i>${hint}</i>`:''}</span></div>`}
+function cSel(p,lab,v,o,suf){return `<div class="crow"><span>${lab}</span><span class="chms"><select data-c="${p}">${o.map(a=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${a}${suf||''}</option>`).join('')}</select></span></div>`}
+function cDur(s){if(s>0&&s<1)return 'unter 1 Sek.';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=s%60;return h?`${h} Std.${m||z?` ${m} Min.`:''}${z?` ${z} Sek.`:''}`:m?`${m} Min.${z?` ${z} Sek.`:''}`:`${z} Sek.`}
+function cClock(d,base){const days=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(base.getFullYear(),base.getMonth(),base.getDate()))/864e5);return `${CP(d.getHours())}:${CP(d.getMinutes())}${d.getSeconds()?':'+CP(d.getSeconds()):''} Uhr${days===1?' (morgen)':days>1?` (${d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})})`:''}`}
+function calcBox(x,i){
+ const c=CALC[x.id];if(!c)return '';
+ if(i>=0&&!(c.at||[]).concat(['last']).some(a=>a==='last'?i===x.s.length-1:a===i))return '';
+ const v=Object.assign({},c.def,store.get('calc-'+x.id)||{}),now=new Date(),st=v.st||`${CP(now.getHours())}:${CP(now.getMinutes())}`;
+ const g=k=>v[k]!=null?v[k]:0;let f='';
+ if(c.k==='iv'||c.k==='zr'){f+=cHms('i','Intervall',[g('ih'),g('im'),g('is')])+cNum('n','Anzahl Aufnahmen',g('n'),c.nmin,c.nmax,`${c.nmin} bis ${c.nmax}`);if(c.k==='iv')f+=cHms('d','Startverzögerung',[g('dh'),g('dm'),g('ds')])}
+ else{f+=cHms('l','Aufnahmedauer',[g('lh'),g('lm'),g('ls')]);if(c.k==='sq')f+=cSel('rf','Aufnahme-Bildrate',g('rf'),c.rec,' B/s')+cSel('pf','Wiedergabe-Bildrate',g('pf'),c.play,' B/s');if(c.k==='mini')f+=cSel('sp','Tempo',g('sp'),[5,10,20],'x')}
+ return `<div class="tips calc" id="calc"><b>⏱ Wann ist die Aufnahme fertig?</b><p class="sd" style="margin:4px 0 8px">${esc(c.h)}</p><div class="crow"><span>Start um</span><span class="chms"><input type="time" data-c="st" value="${st}"><button type="button" class="cnow" data-cnow="1">Jetzt</button></span></div>${f}<div class="cres" id="cres"></div></div>`;
+}
+function calcRun(){
+ const box=$('calc');if(!box||!cur)return;const c=CALC[cur.id];if(!c)return;
+ const v={};box.querySelectorAll('[data-c]').forEach(e=>v[e.dataset.c]=e.type==='time'?e.value:(+e.value||0));
+ const keep=Object.assign({},v);delete keep.st;store.set('calc-'+cur.id,keep);
+ const hm=(v.st||'00:00').split(':'),now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+hm[0]||0,+hm[1]||0,0);
+ const S=p=>(v[p+'h']||0)*3600+(v[p+'m']||0)*60+(v[p+'s']||0),at=s=>new Date(start.getTime()+s*1000);
+ const L=[],W=[];
+ if(c.k==='iv'||c.k==='zr'){
+  const iv=S('i'),n=Math.round(v.n),dl=c.k==='iv'?S('d'):0;
+  if(iv<c.imin)W.push(`Das Intervall muss mindestens ${cDur(c.imin)} sein.`);
+  if(n<c.nmin||n>c.nmax)W.push(`Die Kamera erlaubt ${c.nmin} bis ${c.nmax} Aufnahmen.`);
+  const first=dl,last=dl+Math.max(n-1,0)*iv;
+  if(dl)L.push(['Erstes Bild',cClock(at(first),start)]);
+  L.push(['Letztes Bild, Aufnahme fertig',cClock(at(last),start),1]);
+  L.push(['Dauer der Serie',cDur(last-first)]);
+  if(c.k==='zr')L.push(['Länge des fertigen Films',`ca. ${cDur(n/c.fps)} (bei ${c.fps} B/s)`]);
+  else L.push(['Als Zeitraffer am Computer',`ca. ${cDur(n/25)} bei 25 B/s`]);
+  if(last>c.warn)W.push(c.wt);
+ }else{
+  let len=S('l');const max=c.k==='sq'?c.max(v.rf,v.pf)*60:c.max;
+  if(len>max){L.push(['Kamera stoppt von selbst',cClock(at(max),start),1]);W.push(`Eine Aufnahme darf laut Anleitung nicht länger als ${cDur(max)} sein: Für die restlichen ${cDur(len-max)} musst du neu starten, dann bist du ca. um ${cClock(at(len),start)} fertig.`)}
+  else L.push(['Aufnahme fertig',cClock(at(len),start),1]);
+  if(c.k==='sq')L.push(['Länge des fertigen Films',`ca. ${cDur(Math.min(len,max)*v.rf/v.pf)} (${v.rf>v.pf?'Zeitlupe':v.rf<v.pf?'Zeitraffer':'normal'} ${(v.rf/v.pf).toLocaleString('de-DE',{maximumFractionDigits:2})}x)`]);
+  if(c.k==='mini')L.push(['Länge des fertigen Films',`ca. ${cDur(Math.min(len,max)/(v.sp||1))}`]);
+  if(c.bat&&len>c.bat[0])W.push(c.bat[1]);
+ }
+ $('cres').innerHTML=(L.map(([a,b,big])=>`<div class="cr${big?' big':''}"><span>${a}</span><b>${b}</b></div>`).join('')+W.map(w=>`<p class="cw">${esc(w)}</p>`).join('')+`<p class="ref" style="margin:8px 0 0">${esc(c.n||(c.k==='iv'||c.k==='zr'?'Ca.-Werte: Die Kamera braucht für jedes Bild auch noch etwas Zeit zum Belichten und Speichern.':'Ca.-Werte. Gilt, wenn du die Aufnahme genau zur Startzeit beginnst.'))}</p>`).replace(/ca\. unter/g,'unter');
+}
+function calcBind(){if($('calc'))calcRun()}
+$('body').addEventListener('input',e=>{if(e.target.closest('#calc'))calcRun()});
+$('body').addEventListener('change',e=>{if(e.target.closest('#calc'))calcRun()});
+$('body').addEventListener('click',e=>{if(e.target.closest('[data-cnow]')){const n=new Date(),t=$('calc').querySelector('[data-c="st"]');t.value=`${CP(n.getHours())}:${CP(n.getMinutes())}`;calcRun()}});
+const CALC={
+ videofhd:{k:'mov',max:1799,def:{lh:0,lm:10,ls:0},h:'Wie lange willst du filmen? Eine Aufnahme dauert laut Anleitung höchstens 29 Min. 59 Sek.'},
+ videom:{k:'mov',max:1799,def:{lh:0,lm:10,ls:0},h:'Wie lange willst du filmen? Eine Aufnahme dauert laut Anleitung höchstens 29 Min. 59 Sek.'},
+ mini:{k:'mini',at:[3],max:Infinity,def:{lh:0,lm:5,ls:0,sp:10},h:'Wie lange filmst du? Der fertige Film läuft je nach Tempo 5-, 10- oder 20-mal schneller ab.'}
+};
 function summary(){
  const x=cur,vid=x.g==='Video';
  $('wt').textContent=x.n;$('wc').textContent='Ergebnis';
@@ -812,7 +876,7 @@ function summary(){
  else{const c=qchg(v);$('scr').innerHTML=qscreen(v,{chg:c});$('scr').setAttribute('aria-label','Aufnahmeeinstellungen');$('sl').textContent='Aufnahmeeinstellungen';
   body=`<div class="num">Geschafft</div><p class="st">So sollte dein Display jetzt ungefähr aussehen.</p><p class="sd">Nach dem Einschalten zeigt die Kamera die Aufnahmeeinstellungen. Gelb markiert ist, was sich gegenüber der Grundeinstellung geändert hat. Werte wie 1/125 oder ISO 100 sind Beispiele.</p><div class="chips2">${[...c].map(k=>`<span>${esc(QF[k].n)}: ${esc(QF[k].val(v))}</span>`).join('')}</div>`;}
  body+=`${x.tips?`<div class="tips"><b>Tipps</b><ul>${x.tips.map(t=>`<li>${K(t)}</li>`).join('')}</ul></div>`:''}${x.alt?`<div class="tips"><button type="button" class="it" data-id="${x.alt[0]}" style="width:100%"><span>${esc(x.alt[1])}</span></button></div>`:''}${vid||isScene(x)?'':`<div class="tips"><button type="button" class="it" data-tab="qv" style="width:100%"><span>Alle Felder und Optionen erklärt</span></button></div>`}`;
- $('body').innerHTML=body;$('prev').disabled=false;$('next').textContent='Fertig';
+ $('body').innerHTML=body+calcBox(x,-1);calcBind();$('prev').disabled=false;$('next').textContent='Fertig';
  store.set('pos-'+x.id,idx);scrollTo(0,0);
 }
 const refA=r=>r?`<a href="${LNK(r[0])}" target="_blank" rel="noopener">${esc(r[1])}, S. ${r[0]}</a>`:'';
@@ -823,7 +887,7 @@ function draw(){
  $('dots').innerHTML=x.s.concat([0]).map((_,i)=>`<i class="${i<=idx?'d':''}"></i>`).join('');
  const [html,lab]=screen(s,x);$('scr').innerHTML=html;$('scr').setAttribute('aria-label',lab);$('sl').textContent=lab;
  const last=idx===n-1;
- $('body').innerHTML=`<div class="num">Schritt ${idx+1}</div><p class="st">${K(s.t)}</p>${s.d?`<p class="sd">${K(s.d)}</p>`:''}${r?`<div class="ref">Anleitung: ${refA(r)}</div>`:''}`;
+ $('body').innerHTML=`<div class="num">Schritt ${idx+1}</div><p class="st">${K(s.t)}</p>${s.d?`<p class="sd">${K(s.d)}</p>`:''}${r?`<div class="ref">Anleitung: ${refA(r)}</div>`:''}`+calcBox(x,idx);calcBind();
  $('prev').disabled=idx===0;$('next').textContent=last?'Ergebnis zeigen':'Weiter';
  store.set('pos-'+x.id,idx);store.set('last',x.id);
  scrollTo(0,0);
