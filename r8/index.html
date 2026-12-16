@@ -251,6 +251,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .tbmsg{color:#9fe0a0;font-size:14px;margin:4px 0 10px}.tbmsg.err{color:#ff9b8f}
 .tbact{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}.tbact .tbdel{background:transparent;color:#ff9b8f;border-color:#ff9b8f55}.tbact .tbdel.sure{background:#b3261e;color:#fff;border-color:#b3261e}
 .tbex{margin:22px 0 0;padding:14px;border-radius:14px;border:1px solid var(--line);background:#181a1d}.tbex h2{margin:0 0 6px;color:var(--ink);font:800 18px Archivo,sans-serif}.tbex p{color:var(--mute);font-size:14px;margin:0 0 10px}.tbex .tbbar{margin:0}
+.tbe .tbopen{color:#ffb86b}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -316,8 +317,10 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 <section class="v" id="tb">
  <div id="tbl">
  <h1>Tagebuch</h1>
- <p class="sub">Halte fest, mit welchen Einstellungen du fotografiert hast und wie das Ergebnis war. So lernst du aus jedem Bild. Alles bleibt auf deinem Handy gespeichert.</p>
- <div class="tbbar"><button type="button" class="tbnew" data-tbn="1">+ Neuer Eintrag</button></div>
+ <p class="sub">Halte fest, mit welchen Einstellungen du fotografiert hast und wie das Ergebnis war. Wähle deine Bilder von der Kamera aus (JPG oder RAW), die Einstellungen liest die App selbst aus. Dann schreibst du zu jedem Bild deine Erfahrung. Alles bleibt auf deinem Gerät gespeichert.</p>
+ <div class="tbbar"><button type="button" class="tbnew" data-tbm="1">📷 Bilder der Kamera übernehmen</button><button type="button" data-tbn="1">+ Eintrag ohne Bild</button></div>
+ <input type="file" id="tbphm" accept="image/*,.cr3,.cr2,.CR3,.CR2" multiple hidden>
+ <div id="tbxmsg2" class="tbmsg" aria-live="polite"></div>
  <input id="tbq" type="search" autocomplete="off" placeholder="Einträge durchsuchen, z. B. Nacht, F2.8">
  <div id="tbinfo" class="tbinfo"></div>
  <div id="tblist"></div>
@@ -1012,7 +1015,7 @@ function sIndex(){
  const pkAll=[...PK.b.map(x=>[null,x[0],x[1]]),...PK.t.map(x=>[x[0],'Für '+x[1],x[3]]),...Object.entries(PK.d).map(([k,x])=>['d:'+k,'Für '+x[0],x[1]])];
  for(const x of PK.t)add('Packliste','Packliste '+x[1],'Packliste › Was fotografierst du?',x[3].join(' '),()=>{if(!pkS.t.includes(x[0])){pkS.t.push(x[0]);store.set('pk',pkS)}showP()});
  for(const [id,g,items] of pkAll)for(const it of items)add('Packliste',it.length>70?it.slice(0,68)+'…':it,'Packliste › '+g,it,()=>{if(id&&id.startsWith('d:'))pkS.d=id.slice(2);else if(id&&!pkS.t.includes(id))pkS.t.push(id);store.set('pk',pkS);showP();const c=[...$('pkl').querySelectorAll('input[data-pk]')].find(c=>c.dataset.pk===it);if(c){const li=c.closest('li');li.scrollIntoView({block:'center'});sFlash(li)}});
- for(const e of TBC)add('Tagebuch',e.ti||e.vhn||'Ohne Titel','Tagebuch › '+tbDate(e.t),[e.ort,tbVals(e),(e.tags||[]).join(' '),e.note,e.next].filter(Boolean).join(' · '),()=>{showT();tbEdit(e,false)});
+ for(const e of TBC)add('Tagebuch',e.ti||e.vhn||e.fn||'Ohne Titel','Tagebuch › '+tbDate(e.t),[e.fn,e.ort,tbVals(e),(e.tags||[]).join(' '),e.note,e.next].filter(Boolean).join(' · '),()=>{showT();tbEdit(e,false)});
  return L;
 }
 function sFlash(e){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
@@ -1080,11 +1083,11 @@ function tbShowList(){$('tbl').hidden=false;$('tbf').hidden=true}
 function tbList(){
  if(!$('tb').classList.contains('on'))return;
  const q=SN($('tbq').value||''),w=q.split(' ').filter(Boolean);
- const a=w.length?TBC.filter(e=>{const s=SN([e.ti,e.ort,e.vhn,tbDate(e.t),...TBF.map(f=>e[f[0]]),(e.tags||[]).join(' '),e.note,e.next,e.stativ?'stativ':'',e.blitz?'blitz':''].join(' '));return w.every(t=>s.includes(t))}):TBC;
+ const a=w.length?TBC.filter(e=>{const s=SN([e.ti,e.fn,e.ort,e.vhn,tbDate(e.t),...TBF.map(f=>e[f[0]]),(e.tags||[]).join(' '),e.note,e.next,e.stativ?'stativ':'',e.blitz?'blitz':''].join(' '));return w.every(t=>s.includes(t))}):TBC;
  const lb=store.get('tb-backup');const since=TBC.filter(e=>!lb||(e.updated||0)>lb).length;
  $('tbinfo').className='tbinfo'+(since>=5?' warn':'');
  $('tbinfo').textContent=!TBC.length?'Noch keine Einträge. Tippe auf „Neuer Eintrag“ oder trag am Ende eines Vorhabens direkt ein.':(w.length?a.length+' von '+TBC.length+' Einträgen gefunden.':TBC.length+(TBC.length===1?' Eintrag':' Einträge')+'.')+(TBC.length?(lb?' Letzte Sicherung: '+new Date(lb).toLocaleDateString('de-DE')+'.':' Noch keine Sicherung gespeichert.')+(since>=5?' '+since+' Einträge sind neu seit der letzten Sicherung, speichere bald eine.':''):'');
- $('tblist').innerHTML=a.map(e=>`<button type="button" class="tbe" data-tbo="${esc(e.id)}">${e.img?`<img src="${e.img}" alt="">`:`<span class="tbni">${tbIco}</span>`}<div><b>${esc(e.ti||e.vhn||'Ohne Titel')}</b><small>${esc(tbDate(e.t))}${e.ort?' · '+esc(e.ort):''}</small><span class="tbv">${esc(tbVals(e))}</span>${e.stars?`<span class="tbst">${tbStars(e.stars)}</span>`:''}${(e.tags||[]).length?` <small>${esc(e.tags.join(', '))}</small>`:''}</div></button>`).join('');
+ $('tblist').innerHTML=a.map(e=>`<button type="button" class="tbe" data-tbo="${esc(e.id)}">${e.img?`<img src="${e.img}" alt="">`:`<span class="tbni">${tbIco}</span>`}<div><b>${esc(e.ti||e.vhn||e.fn||'Ohne Titel')}</b><small>${esc(tbDate(e.t))}${e.ort?' · '+esc(e.ort):''}</small><span class="tbv">${esc(tbVals(e))}</span>${e.stars?`<span class="tbst">${tbStars(e.stars)}</span>`:(!e.note&&!(e.tags||[]).length?'<small class="tbopen">Noch keine Erfahrung eingetragen, antippen</small>':'')}${e.fn&&(e.ti||e.vhn)?`<small>${esc(e.fn)}</small>`:''}${(e.tags||[]).length?` <small>${esc(e.tags.join(', '))}</small>`:''}</div></button>`).join('');
 }
 function tbNew(pre){const e=Object.assign({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:tbNowLocal(),stars:0,tags:[]},pre||{});tbEdit(e,true)}
 function tbVhVals(x){
@@ -1109,11 +1112,12 @@ function tbEdit(e,isNew){
  <h2>Was und wann</h2>
  <label>Motiv / Titel<input type="text" data-tk="ti" value="${fv('ti')}" placeholder="z. B. Sonnenuntergang am See" autocomplete="off"></label>
  <label>Datum und Uhrzeit<input type="datetime-local" data-tk="t" value="${fv('t')}"></label>
+ <label>Dateiname des Bildes<input type="text" data-tk="fn" value="${fv('fn')}" placeholder="z. B. IMG_1234.CR3" autocomplete="off"></label>
  <label>Ort<input type="text" data-tk="ort" value="${fv('ort')}" placeholder="z. B. Bodensee, Lindau" autocomplete="off" list="tbd-ort">${dl('ort',[])}</label>
- <h2>Foto (freiwillig)</h2>
+ <h2>Bild (freiwillig)</h2>
  <div class="tbimg" id="tbimgw">${c.img?`<img src="${c.img}" alt="Vorschaubild">`:''}</div>
- <div class="tbbar"><button type="button" class="tbb" data-tbph="1">${c.img?'Anderes Foto wählen':'Foto vom Handy wählen'}</button>${c.img?'<button type="button" class="tbb" data-tbphx="1">Foto entfernen</button>':''}</div>
- <input type="file" id="tbph" accept="image/*" hidden>
+ <div class="tbbar"><button type="button" class="tbb" data-tbph="1">${c.img?'Anderes Bild wählen':'Bild von der Kamera wählen'}</button>${c.img?'<button type="button" class="tbb" data-tbphx="1">Foto entfernen</button>':''}</div>
+ <input type="file" id="tbph" accept="image/*,.cr3,.cr2,.CR3,.CR2" hidden>
  <div id="tbphmsg" class="tbmsg" aria-live="polite"></div>
  <h2>Einstellungen</h2>
  <label>Vorhaben aus dem Assistenten<select data-tk="vh">${vopts}</select></label>
@@ -1136,12 +1140,38 @@ function tbEdit(e,isNew){
 }
 function tbRead(){const c=tbCur;$('tbform').querySelectorAll('[data-tk]').forEach(i=>{const k=i.dataset.tk;if(i.type==='checkbox')c[k]=i.checked;else c[k]=i.value.trim()});const x=byId[c.vh];c.vhn=x?x.n:'';return c}
 function tbSet(k,v,force){const i=$('tbform').querySelector(`[data-tk="${k}"]`);if(!i||v==null||v==='')return false;if(!force&&i.value.trim())return false;i.value=v;return true}
-// EXIF aus JPEG lesen
+// Kameradaten (EXIF) aus JPEG, CR2 und CR3 lesen
 function tbExif(buf){
  const d=new DataView(buf);if(d.byteLength<4||d.getUint16(0)!==0xFFD8)return null;
  let o=2;while(o+4<d.byteLength){const mk=d.getUint16(o);if((mk&0xFF00)!==0xFF00)break;const len=d.getUint16(o+2);
   if(mk===0xFFE1&&d.getUint32(o+4)===0x45786966){return tbTiff(d,o+10)}o+=2+len}
  return null;
+}
+const tbAB=(f,a,b)=>f.slice(a,b).arrayBuffer();
+const tb4=(d,p)=>String.fromCharCode(d.getUint8(p),d.getUint8(p+1),d.getUint8(p+2),d.getUint8(p+3));
+const tbHex=(d,p)=>{let h='';for(let i=0;i<16;i++)h+=d.getUint8(p+i).toString(16).padStart(2,'0');return h};
+function tbBoxes(d,a,b){const r=[];let p=a;while(p+8<=b){let sz=d.getUint32(p);const ty=tb4(d,p+4);let h=8;if(sz===1){sz=Number(d.getBigUint64(p+8));h=16}else if(sz===0)sz=b-p;if(sz<8)break;r.push({ty,p,sz,h});p+=sz}return r}
+function tbJpegIn(d,a,b){for(let p=a;p<Math.min(b,a+80)-4;p++)if(d.getUint16(p)===0xFFD8&&d.getUint8(p+2)===0xFF){const n=d.getUint32(p-4);return [p,n>0&&p+n<=b?n:b-p]}return null}
+async function tbMeta(file){
+ const r={fn:file.name||''};const sz=file.size;
+ const h=new DataView(await tbAB(file,0,Math.min(sz,262144)));
+ if(h.byteLength<12)return r;
+ let x=null,prev=null;
+ if(h.getUint16(0)===0xFFD8){x=tbExif(h.buffer);prev={blob:file,rot:0}}
+ else if(tb4(h,4)==='ftyp'){ // CR3
+  let p=0,cmt=[],pv=null,th=null;
+  for(let k=0;k<40&&p+16<=sz;k++){const hd=new DataView(await tbAB(file,p,p+24));let bs=hd.getUint32(0);const ty=tb4(hd,4);if(bs===1)bs=Number(hd.getBigUint64(8));if(bs<8)break;
+   if(ty==='mdat')break;
+   if(ty==='moov'&&bs<8388608){const m=new DataView(await tbAB(file,p,p+bs));for(const b of tbBoxes(m,8,bs))if(b.ty==='uuid'&&tbHex(m,b.p+8)==='85c0b687820f11e08111f4ce462b6a48'){for(const c of tbBoxes(m,b.p+24,b.p+b.sz)){if(c.ty==='CMT1'||c.ty==='CMT2')cmt.push(tbTiff(m,c.p+c.h));if(c.ty==='THMB'){const j=tbJpegIn(m,c.p+c.h,c.p+c.sz);if(j)th=m.buffer.slice(j[0],j[0]+j[1])}}}}
+   if(ty==='uuid'&&bs<16777216){const u=new DataView(await tbAB(file,p,p+Math.min(bs,64)));if(tbHex(u,8)==='eaf42b5e1c984b88b9fbb7dc406e4d16'){const m=new DataView(await tbAB(file,p,p+bs));for(let q=24;q<Math.min(bs,200);q++)if(tb4(m,q)==='PRVW'){const j=tbJpegIn(m,q+4,bs);if(j)pv=m.buffer.slice(j[0],j[0]+j[1]);break}}}
+   p+=bs}
+  if(cmt.length)x=Object.assign({},...cmt);
+  const jb=pv||th;if(jb)prev={blob:new Blob([jb],{type:'image/jpeg'}),rot:x&&x[0x0112]||1};
+ }
+ else{const le=h.getUint16(0)===0x4949,be=h.getUint16(0)===0x4D4D;if((le||be)&&h.getUint16(2,le)===42){ // CR2 / TIFF
+  x=tbTiff(h,0);const so=x[0x0111],sc=x[0x0117];if(so&&sc&&so+sc<=sz){const t=new DataView(await tbAB(file,so,so+4));if(t.getUint16(0)===0xFFD8)prev={blob:file.slice(so,so+sc,'image/jpeg'),rot:x[0x0112]||1}}
+ }}
+ Object.assign(r,tbExifVals(x));r.prev=prev;return r;
 }
 function tbTiff(d,t){
  const le=d.getUint16(t)===0x4949,u16=p=>d.getUint16(p,le),u32=p=>d.getUint32(p,le),s32=p=>d.getInt32(p,le);
@@ -1170,20 +1200,38 @@ function tbExifVals(x){
  if(x[0x0110])r.cam=x[0x0110];
  return r;
 }
-function tbThumb(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=720,s=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+function tbThumb(blob,rot){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const M=720,w=im.naturalWidth,hh=im.naturalHeight,sc=Math.min(1,M/Math.max(w,hh)),W=Math.round(w*sc),H=Math.round(hh*sc),q=rot===6||rot===8,c=document.createElement('canvas');c.width=q?H:W;c.height=q?W:H;const g=c.getContext('2d');
+  if(rot===6){g.translate(H,0);g.rotate(Math.PI/2)}else if(rot===8){g.translate(0,W);g.rotate(-Math.PI/2)}else if(rot===3){g.translate(W,H);g.rotate(Math.PI)}
+  g.drawImage(im,0,0,W,H);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+const TBL={t:'Datum',mode:'Modus',tv:'Verschlusszeit',av:'Blende',iso:'ISO',ev:'Korrektur',fl:'Brennweite',obj:'Objektiv',meter:'Messmethode',wb:'Weißabgleich'};
 async function tbPhoto(file){
- const msg=$('tbphmsg');msg.className='tbmsg';msg.textContent='Foto wird gelesen …';
- tbRead();let ex=null,got=[];
- try{ex=tbExifVals(tbExif(await file.slice(0,262144).arrayBuffer()))}catch(err){ex={}}
- try{tbCur.img=await tbThumb(file)}catch(err){msg.className='tbmsg err';msg.textContent='Das Vorschaubild ging bei diesem Dateityp leider nicht.'}
- const L={t:'Datum',mode:'Modus',tv:'Verschlusszeit',av:'Blende',iso:'ISO',ev:'Korrektur',fl:'Brennweite',obj:'Objektiv',meter:'Messmethode',wb:'Weißabgleich'};
- const keep=tbRead();tbEdit(keep,tbFresh);
- const FORCE={mode:1,tv:1,av:1,iso:1,ev:1,fl:1,obj:1,meter:1};for(const k in L)if(ex[k]&&tbSet(k,ex[k],FORCE[k]||(k==='t'&&tbFresh)))got.push(L[k]);
- if(ex.blitz!=null){const b=$('tbform').querySelector('[data-tk="blitz"]');if(b&&!b.checked&&ex.blitz){b.checked=true;got.push('Blitz')}}
- const m=$('tbphmsg');
- if(got.length){m.className='tbmsg';m.textContent='Aus dem Foto übernommen: '+got.join(', ')+'.'+(ex.cam?' (Kamera: '+ex.cam+')':'')+' Das sind die echten Werte aus der Kamera.'}
- else if(tbCur.img){m.className='tbmsg';m.textContent='Foto hinzugefügt. Im Foto standen keine Kameradaten (oder die Felder waren schon ausgefüllt).'}
+ const msg=$('tbphmsg');msg.className='tbmsg';msg.textContent='Bild wird gelesen …';
+ tbRead();let ex={},got=[],noimg=false;
+ try{ex=await tbMeta(file)}catch(err){ex={fn:file.name}}
+ if(ex.prev){try{tbCur.img=await tbThumb(ex.prev.blob,ex.prev.rot)}catch(err){noimg=true}}else noimg=true;
+ const keep=tbRead();if(ex.fn)keep.fn=ex.fn;tbEdit(keep,tbFresh);
+ const FORCE={mode:1,tv:1,av:1,iso:1,ev:1,fl:1,obj:1,meter:1};for(const k in TBL)if(ex[k]&&tbSet(k,ex[k],FORCE[k]||(k==='t'&&tbFresh)))got.push(TBL[k]);
+ if(ex.blitz){const b=$('tbform').querySelector('[data-tk="blitz"]');if(b&&!b.checked){b.checked=true;got.push('Blitz')}}
+ const m=$('tbphmsg');m.className='tbmsg'+(got.length?'':' err');
+ m.textContent=(got.length?'Aus dem Bild übernommen: '+got.join(', ')+'.'+(ex.cam?' (Kamera: '+ex.cam+')':'')+' Das sind die echten Werte aus der Kamera.':'In dieser Datei standen keine Kameradaten.')+(noimg?' Ein Vorschaubild ging bei dieser Datei leider nicht.':'');
  const w=$('tbimgw');if(w)w.scrollIntoView({block:'center'});
+}
+async function tbMulti(files){
+ const m=$('tbxmsg2');m.className='tbmsg';files=[...files];await tbLoad();
+ const have=new Set(TBC.map(e=>(e.fn||'')+'|'+(e.t||'')));let n=0,dup=0,bad=0,i=0;
+ for(const f of files){i++;m.textContent='Bild '+i+' von '+files.length+' wird gelesen …';
+  let ex;try{ex=await tbMeta(f)}catch(err){ex={fn:f.name}}
+  if(!ex.tv&&!ex.av&&!ex.iso&&!ex.t){bad++;}
+  const t=ex.t||tbNowLocal(new Date(f.lastModified||Date.now()));
+  if(have.has((ex.fn||'')+'|'+t)){dup++;continue}
+  const e={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,fn:ex.fn,stars:0,tags:[],created:Date.now(),updated:Date.now()};
+  for(const k of ['mode','tv','av','iso','ev','fl','obj','meter','wb'])if(ex[k])e[k]=ex[k];if(ex.blitz)e.blitz=true;
+  if(ex.prev){try{e.img=await tbThumb(ex.prev.blob,ex.prev.rot)}catch(err){}}
+  try{await tbTx('readwrite',st=>{st.put(e)})}catch(err){m.className='tbmsg err';m.textContent='Speichern hat nach '+n+' Bildern nicht geklappt. Ist der Speicher voll?';break}
+  have.add((e.fn||'')+'|'+t);n++}
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ await tbLoad();tbList();
+ if(m.className==='tbmsg')m.textContent=(n?n+(n===1?' Bild übernommen.':' Bilder übernommen.')+' Tippe ein Bild an und schreib dazu, wie es geworden ist.':'Keine neuen Bilder.')+(dup?' '+dup+' waren schon im Tagebuch.':'')+(bad?' Bei '+bad+' Datei'+(bad===1?'':'en')+' standen keine Kameradaten drin.':'');
 }
 function tbCsvCell(v){v=v==null?'':String(v);return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function tbDownload(name,data,type){
@@ -1197,7 +1245,7 @@ async function tbExport(kind){
  if(!TBC.length){m.className='tbmsg err';m.textContent='Es gibt noch keine Einträge zum Exportieren.';return}
  const day=tbNowLocal().slice(0,10),cam=TBCAM.replace(/^EOS /,'').replace(/ /g,'');
  if(kind==='csv'){
-  const H=[['Datum',e=>e.t?e.t.replace('T',' '):''],['Motiv',e=>e.ti],['Ort',e=>e.ort],['Vorhaben',e=>e.vhn],...TBF.map(f=>[f[1],e=>{const v=e[f[0]];if(!v)return v;if(f[0]==='tv'&&/^[\d\/,.]+$/.test(v))return v+' s';if(f[0]==='ev'&&/\d/.test(v)&&!/EV/.test(v))return v+' EV';return v}]),['Stativ',e=>e.stativ?'ja':''],['Blitz',e=>e.blitz?'ja':''],['Sterne',e=>e.stars||''],['Bewertung',e=>(e.tags||[]).join(', ')],['Ergebnis',e=>e.note],['Nächstes Mal',e=>e.next],['Foto',e=>e.img?'ja':'']];
+  const H=[['Datum',e=>e.t?e.t.replace('T',' '):''],['Motiv',e=>e.ti],['Datei',e=>e.fn],['Ort',e=>e.ort],['Vorhaben',e=>e.vhn],...TBF.map(f=>[f[1],e=>{const v=e[f[0]];if(!v)return v;if(f[0]==='tv'&&/^[\d\/,.]+$/.test(v))return v+' s';if(f[0]==='ev'&&/\d/.test(v)&&!/EV/.test(v))return v+' EV';return v}]),['Stativ',e=>e.stativ?'ja':''],['Blitz',e=>e.blitz?'ja':''],['Sterne',e=>e.stars||''],['Bewertung',e=>(e.tags||[]).join(', ')],['Ergebnis',e=>e.note],['Nächstes Mal',e=>e.next],['Foto',e=>e.img?'ja':'']];
   const rows=[H.map(h=>h[0]),...TBC.map(e=>H.map(h=>h[1](e)))];
   const ok=await tbDownload('Tagebuch-'+cam+'-'+day+'.csv','﻿'+rows.map(r=>r.map(tbCsvCell).join(';')).join('\r\n'),'text/csv');
   if(ok)m.textContent='Tabelle mit '+TBC.length+(TBC.length===1?' Eintrag':' Einträgen')+' erstellt. Fotos sind nur in der Sicherung enthalten.';
@@ -1220,6 +1268,7 @@ document.addEventListener('click',e=>{
  const g=s=>e.target.closest(s);let b;
  if(b=g('[data-tbv]'))return tbFromVorhaben(b.dataset.tbv);
  if(g('[data-tbn]'))return tbNew();
+ if(g('[data-tbm]'))return $('tbphm').click();
  if(b=g('[data-tbo]')){const x=TBC.find(z=>z.id===b.dataset.tbo);if(x)tbEdit(x,false);return}
  if(g('[data-tbback]'))return location.hash==='#tagebuch-eintrag'?history.back():showT();
  if(b=g('[data-tbs]')){const n=+b.dataset.tbs;tbCur.stars=tbCur.stars===n?0:n;$('tbstars').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.tbs<=tbCur.stars));$('tbsl').textContent=TBSTL[tbCur.stars];return}
@@ -1243,6 +1292,7 @@ function tbFromVorhabenInto(x,keep){
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='tbph'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';tbPhoto(f)}
+ else if(e.target.id==='tbphm'&&e.target.files.length){const f=[...e.target.files];e.target.value='';tbMulti(f)}
  else if(e.target.id==='tbimp'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';tbImport(f)}
 });
 $('tbq').addEventListener('input',tbList);
