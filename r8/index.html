@@ -857,14 +857,15 @@ function calcRun(){
   }else{
   const q=k=>box.querySelector(`[data-c="${k}"]`);
   const fx=/^r[hms]$/.test(cLast)?'r':cLast==='n'?'n':keep.fx||'n';keep.fx=fx;store.set('calc-'+cur.id,keep);
-  if(q('rh')&&fx==='r'&&iv>0){const nn=Math.min(c.nmax,Math.max(c.nmin,Math.floor(S('r')/iv)+1));v.n=nn;q('n').value=nn;keep.n=nn;store.set('calc-'+cur.id,keep)}
+  let need=0;if(q('rh')&&fx==='r'&&iv>0){need=Math.floor(S('r')/iv)+1;const nn=Math.min(c.nmax,Math.max(c.nmin,need));v.n=nn;q('n').value=nn;keep.n=nn;store.set('calc-'+cur.id,keep)}
   const n=Math.round(v.n),dl=c.k==='iv'?S('d'):0;
   if(q('rh')&&fx!=='r'){const r=Math.max(n-1,0)*iv;q('rh').value=Math.floor(r/3600);q('rm').value=Math.floor(r%3600/60);q('rs').value=r%60}
   if(iv<c.imin)W.push(`Das Intervall muss mindestens ${cDur(c.imin)} sein.`);
   if(n<c.nmin||n>c.nmax)W.push(`Die Kamera erlaubt ${c.nmin} bis ${c.nmax} Aufnahmen.`);
+  if(need>c.nmax)W.push(`⚠ Zu lang! Für ${cDur(S('r'))} bei ${cDur(iv)} Intervall bräuchtest du ${need} Aufnahmen, die Kamera kann aber höchstens ${c.nmax}. Mit ${c.nmax} Aufnahmen ist nach ${cDur((c.nmax-1)*iv)} Schluss. Für die ganze Dauer brauchst du mindestens dieses Intervall: ${cDur(Math.ceil(S('r')/(c.nmax-1)))}`+(c.k==='zr'?' Oder nimm das Vorhaben „Intervallaufnahmen“, dort gehen bis 9999 Bilder (Film dann am Computer erstellen).':''));
   const first=dl,last=dl+Math.max(n-1,0)*iv;
   if(dl)L.push(['Erstes Bild',cClock(at(first),start)]);
-  L.push(['Letztes Bild, Aufnahme fertig',cClock(at(last),start),1]);
+  L.push([need>c.nmax?`Kamera hört nach ${c.nmax} Bildern auf`:'Letztes Bild, Aufnahme fertig',cClock(at(last),start),1]);
   L.push(['Dauer der Serie',cDur(last-first)]);
   if(c.k==='zr')L.push(['Länge des fertigen Films',`ca. ${cDur(n/c.fps)} (bei ${c.fps} B/s)`]);
   else L.push(['Als Zeitraffer am Computer',`ca. ${cDur(n/25)} bei 25 B/s`]);
