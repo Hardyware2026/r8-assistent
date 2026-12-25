@@ -463,11 +463,30 @@ const D=[
  lead:'Lange Verschlusszeiten lassen Bewegtes weich verlaufen, das Bild wirkt dynamischer.',
  s:[S.fotoOn,S.tripod,{t:'Modus-Wahlrad auf [Tv] drehen.',r:'tv'},{t:'Mit dem [Hauptwahlrad] eine lange Verschlusszeit wählen.',d:'Die Anleitung zeigt 1/30 s als Beispiel für verwischte Bewegung. Anzeige 0"5 = 0,5 Sek.',r:'tv'},{t:'Niedrige ISO wählen: [Multifunktion], ISO, [Schnellwahlrad].',r:'iso'},S.self2,{t:'Blinkt der höchste Blendenwert, ist es zu hell: kürzere Zeit oder niedrigere ISO.',r:'tv'}],
  tips:['Für Mitzieher ohne viel Einstellen gibt es den Szenenmodus SCN › Schwenken.']},
-{id:'makro',g:'Fotos',n:'Nahaufnahme, Blumen, Makro',k:'makro nah nahaufnahme blume insekt detail klein produkt fokus stacking',mode:'Av',v:[['Blende','z. B. f/8'],['Fokus','MF + Peaking'],['ISO','AUTO'],['Extra','Fokus-Bracketing']],
+{id:'makro',g:'Fotos',n:'Nahaufnahme, Blumen, Makro',k:'makro nah nahaufnahme blume insekt detail klein produkt fokus stacking',mode:'Av',v:[['Blende','z. B. f/8'],['Fokus','MF + Peaking'],['ISO','AUTO'],['Extra','Fokus-Stacking']],
  lead:'Für kleine Motive ganz nah heran, sauber manuell fokussieren und bei Bedarf mehrere Fokusebenen kombinieren.',
- s:[S.fotoOn,{t:'Modus-Wahlrad auf [Av] drehen, Blende mit dem [Hauptwahlrad] wählen.',r:'av'},{t:'Fokusmodus auf MF (Schalter am Objektiv oder {Autofokus › Fokussiermodus}).',r:'mf'},{t:'{Menü › Autofokus › Einst. für MF Peaking} auf „Ein“, Empfindlichkeit und Farbe wählen.',d:'Scharfe Kanten werden farbig markiert.',r:'mf'},{t:'Auf die Vergrößerungstaste tippen, Ausschnitt mit dem [Multi-Controller] verschieben, mit dem Fokusring scharfstellen.',r:'mf'},{t:'Für durchgehende Schärfe: {Menü › Aufnahme › Fokus-Bracketing} aktivieren, Anzahl Bilder und Fokus-Abstufung einstellen.',d:'Mit „Tiefenkombination: Aktivieren“ setzt die Kamera die Bilder selbst zusammen.',r:'fb'},S.self2],
+ s:[S.fotoOn,{t:'Modus-Wahlrad auf [Av] drehen, Blende mit dem [Hauptwahlrad] wählen.',r:'av'},{t:'Fokusmodus auf MF (Schalter am Objektiv oder {Autofokus › Fokussiermodus}).',r:'mf'},{t:'{Menü › Autofokus › Einst. für MF Peaking} auf „Ein“, Empfindlichkeit und Farbe wählen.',d:'Scharfe Kanten werden farbig markiert.',r:'mf'},{t:'Auf die Vergrößerungstaste tippen, Ausschnitt mit dem [Multi-Controller] verschieben, mit dem Fokusring scharfstellen.',r:'mf'},S.self2,{t:'Auslöser ganz durchdrücken. Das einzelne Foto ist fertig.',d:'Ist dir zu wenig vom Motiv scharf? Dann nimm Fokus-Stacking: Die Kamera macht viele Bilder mit wandernder Schärfe und setzt sie zu einem durchgehend scharfen Bild zusammen. Das geht nur mit Autofokus, nicht mit MF, und hat deshalb eine eigene Anleitung.',r:'fb',go:['stacking','Fokus-Stacking Schritt für Schritt']}],
  tips:['Den Naheinstellgrenzwert des Objektivs beachten. Gemessen wird ab der Bildebenen-Markierung oben an der Kamera.','Einfacher Hintergrund hebt kleine Motive ab.'],
  alt:['einfachnah','Ohne Technik: SCN › Nahaufnahme.']},
+{id:'stacking',g:'Fotos',n:'Nahaufnahme durchgehend scharf (Fokus-Stacking)',k:'fokus stacking fokusstacking fokus-stacking focus stacking fokusstapel fokus-bracketing tiefenkombination makro nah nahaufnahme blume insekt produkt schärfentiefe durchgehend scharf',mode:'Av',v:[['Blende','f/5.6 bis f/11'],['Fokus','AF, nicht MF'],['Halt','Stativ'],['Motiv','unbewegt']],
+ lead:'Ganz nah am Motiv ist nur ein schmaler Streifen scharf. Beim Fokus-Stacking macht die Kamera viele Bilder und stellt jedes ein Stück weiter hinten scharf. Aus den scharfen Teilen entsteht ein Bild, das von vorne bis hinten scharf ist.',
+ s:[S.fotoOn,
+ {t:'Kamera auf ein Stativ setzen und das Motiv ruhig stellen.',d:'Zwischen den Bildern darf sich nichts bewegen. Draußen reicht schon leichter Wind an einer Blüte, drinnen klappt es am besten. Rund ums Motiv etwas Rand lassen, denn beim Zusammensetzen kann etwas wegfallen.',r:'fb'},
+ {t:'Modus-Wahlrad auf [Av] drehen, mit dem [Hauptwahlrad] eine Blende zwischen f/5.6 und f/11 wählen, zum Beispiel f/8.',d:'Diesen Bereich empfiehlt die Anleitung. Eine größere Blendenzahl macht jedes einzelne Bild tiefer scharf, du brauchst dann weniger Bilder.',r:'fb'},
+ {t:'Autofokus einschalten: Schalter am Objektiv auf AF oder {Menü › Autofokus › Fokussiermodus} auf „AF“.',d:'Wichtig: Steht die Kamera auf MF, ist Fokus-Bracketing nicht verfügbar.',r:'fb'},
+ {t:'AF-Bereich auf „Einzelfeld AF“ stellen: Taste [Q/SET], Feld AF-Bereich, mit dem [Hauptwahlrad] ändern.',d:'So bestimmst du genau, wo die Schärfe anfängt. Für sehr kleine Stellen passt „Spot-AF“.',r:'afber'},
+ {t:'{Menü › Aufnahme › Fokus-Bracketing} öffnen.',d:'Der Eintrag steht auf der Seite „Verschied. Aufn.“. Ist er gesperrt, prüfe zuerst, ob AF eingestellt ist. Nicht jedes Objektiv kann Fokus-Bracketing, Canon führt dazu eine Liste auf der Website.',r:'fb'},
+ {t:'„Fokus-Bracketing“ auf „Aktivieren“ stellen.',d:'Beim Ausschalten der Kamera springt es von selbst auf „Deaktiv.“ zurück. Beim nächsten Mal also wieder einschalten.',r:'fb'},
+ {t:'„Anzahl der Bilder“ einstellen. Zum Ausprobieren 20.',d:'Möglich sind 2 bis 999. Die 20 ist nur ein Startwert, keine Canon-Vorgabe. Ist das Motiv hinten noch unscharf, nimm mehr Bilder. Am Ende des Fokusbereichs hört die Kamera von selbst auf.',r:'fb'},
+ {t:'„Fokus-Abstufung“ einstellen. Mit einem kleinen Wert anfangen, zum Beispiel 3.',d:'Sie legt fest, wie weit die Schärfe von Bild zu Bild springt. Klein: feine Schritte, sicheres Ergebnis, aber mehr Bilder nötig. Groß: weniger Bilder, aber es können unscharfe Streifen bleiben. Die Kamera passt die Schritte selbst an die Blende an. Auch die 3 ist nur ein Startwert, mach am besten eine Probeaufnahme.',r:'fb'},
+ {t:'„Belichtungsglättung“ auf „Aktivieren“ stellen.',d:'Sie gleicht Helligkeitsunterschiede zwischen den Bildern aus.',r:'fb'},
+ {t:'„Tiefenkombination“ auf „Aktivieren“ stellen.',d:'Dann setzt die Kamera das fertige Bild selbst zusammen und behält auch die Einzelbilder. Das fertige Bild ist JPEG oder HEIF in Größe L, nie RAW. Mit „Deaktiv.“ bekommst du nur die Einzelbilder und setzt sie am Computer zusammen, zum Beispiel mit Digital Photo Professional von Canon.',r:'fb'},
+ {t:'„Tiefenkomb.Schnitt“ wählen: „Aktivieren“ schneidet die Ränder passend zu, „Deaktiv.“ lässt den vollen Bildausschnitt.',d:'Beim Scharfstellen ändert sich der Bildausschnitt ein wenig. Für den Anfang ist „Aktivieren“ bequemer.',r:'fb'},
+ {t:'AF-Feld auf die vorderste Stelle legen, die scharf sein soll, und den Auslöser halb durchdrücken.',d:'Die Schärfe wandert von dort nur nach hinten, Richtung unendlich. Was davor liegt, bleibt unscharf. Bei einer Blüte also das vorderste Blatt nehmen, nicht die Mitte.',r:'fb'},
+ {t:'Auslöser ganz durchdrücken und gleich wieder loslassen. Dann nichts mehr berühren.',d:'Die Kamera nimmt alle Bilder selbst auf. Am ruhigsten geht es mit Auslösekabel oder Fernbedienung. Abbrechen: Auslöser noch einmal ganz durchdrücken.',r:'fb'},
+ {t:'Warten, bis die Kamera das Bild zusammengesetzt hat. Dann in der Wiedergabe vergrößern und von vorne bis hinten prüfen.',d:'Währenddessen die Kamera nicht ausschalten und Akku- und Kartenfach geschlossen lassen, sonst entsteht kein fertiges Bild.',r:'fb'}],
+ tips:['Hinten unscharf: mehr Bilder oder eine etwas größere Fokus-Abstufung.','Vorne unscharf: neu auf die vorderste Stelle scharfstellen.','Unscharfe Streifen mittendrin: kleinere Fokus-Abstufung und dafür mehr Bilder.','Doppelte Kanten: Motiv oder Kamera hat sich bewegt. Neu aufnehmen, ohne Wind und mit Fernauslöser.','Zusammensetzen klappt nicht: Gleichmäßige Muster, sehr flache Motive und zu große Fokus-Abstufungen machen Probleme. Die Einzelbilder bleiben erhalten.','Blitz geht mit Fokus-Bracketing nicht. Bei flackerndem Lampenlicht hilft eine längere Verschlusszeit.','Viele Bilder brauchen Platz und Strom: vorher Karte und Akku prüfen.'],
+ alt:['makro','Lieber ein einzelnes Foto von Hand scharfstellen? Zur Nahaufnahme']},
 {id:'einfachnah',g:'Fotos',n:'Nahaufnahme ganz einfach',k:'nahaufnahme einfach blume automatik scn',mode:'SCN',v:[['Szene','Nahaufnahme'],['Zoom','Tele-Ende'],['Abstand','so nah wie möglich'],['Hintergrund','ruhig']],
  lead:'Der Szenenmodus Nahaufnahme stellt alles für kleine Motive wie Blumen ein.',
  s:[S.fotoOn,{t:'Modus-Wahlrad auf [SCN] und „Nahaufnahme“ wählen.',r:'modus'},{t:'So nah wie das Objektiv erlaubt herangehen, beim Zoom die Tele-Einstellung nutzen.',r:'nah'},S.half]},
@@ -603,7 +622,7 @@ const QD={mode:'P',iso:'AUTO',comp:0,aeb:false,flash:'±0',color:'Standard',wb:'
 const QS={
  portraet:{mode:'Av'},einfach:{mode:'SCN',drive:'Reihe L'},sport:{mode:'Tv',afop:'SERVO',drive:'Reihe H+'},tiere:{mode:'Tv',afop:'SERVO',drive:'Reihe H'},vor:{mode:'Tv',afop:'SERVO',drive:'Reihe H+'},
  landschaft:{mode:'Av',iso:'100'},pano:{mode:'SCN'},nachthand:{mode:'SCN'},langzeit:{mode:'B',iso:'400',afop:'MF'},wasser:{mode:'Tv',iso:'100',drive:'2 Sek.'},
- makro:{mode:'Av',afop:'MF',drive:'2 Sek.'},einfachnah:{mode:'SCN'},gruppe:{mode:'P',drive:'10 Sek.'},gegenlicht:{mode:'Av',meter:'sel'},belreihe:{mode:'Av',aeb:true,drive:'Reihe L'},leise:{mode:'Av'},
+ makro:{mode:'Av',afop:'MF',drive:'2 Sek.'},stacking:{mode:'Av',afarea:'Einzelfeld AF'},einfachnah:{mode:'SCN'},gruppe:{mode:'P',drive:'10 Sek.'},gegenlicht:{mode:'Av',meter:'sel'},belreihe:{mode:'Av',aeb:true,drive:'Reihe L'},leise:{mode:'Av'},
  heller:{mode:'Av',comp:1},farben:{mode:'P',wb:'Kunstlicht'},raw:{mode:'P',qual:'RAW + L'},intervall:{mode:'Av'},manuell:{mode:'M'},mf:{mode:'Av',afop:'MF'}
 };
 const MET={mehr:['m_mehr','Mehrfeldmessung'],sel:['m_sel','Selektivmessung'],spot:['m_spot','Spotmessung'],mitte:['m_mitte','Mittenbetonte Messung']};
@@ -755,6 +774,9 @@ const SVS={
  'gruppe:5':{k:'q',f:'drive',v:'Selbstauslöser 10 Sek.',c:'Betriebsart: Selbstauslöser'},
  'belreihe:5':{k:'q',f:'drive',v:'Reihenaufnahme schnell',c:'Betriebsart: Reihenaufnahme'},
 };
+{const r=[['Fokus-Bracketing','Aktivieren'],['Anzahl der Bilder','20'],['Fokus-Abstufung','3'],['Belichtungsglättung','Aktivieren'],['Tiefenkombination','Aktivieren'],['Tiefenkomb.Schnitt','Aktivieren']];
+ r.forEach((_,i)=>{SVS['stacking:'+(i+7)]={k:'l',t:'Fokus-Bracketing',r:i>4?r.slice(1):r,v:i>4?i-1:i,c:'Fokus-Bracketing: '+r[i][0]}});
+ SVS['stacking:5']={k:'q',f:'afarea',v:'Einzelfeld AF',c:'AF-Bereich: Einzelfeld AF'}}
 const SVR=[];
 function screen(s,x){
  const _sv=subv(s,x);if(_sv)return _sv;
@@ -790,7 +812,7 @@ function screen(s,x){
 function live(x,h,rec,af){
  const mode=x.mode==='MF'||x.mode==='—'||x.mode==='Akku'?'Av':x.mode;
  const T=x.id==='langzeit'?'BULB':/sport|tiere|vor/.test(x.id)?'1/1000':x.id==='wasser'?'1/15':x.g==='Video'?'1/50':'1/250';
- const A=/portraet/.test(x.id)?'F2.8':/landschaft/.test(x.id)?'F11':'F5.6';
+ const A=/portraet/.test(x.id)?'F2.8':/landschaft/.test(x.id)?'F11':/makro|stacking/.test(x.id)?'F8.0':'F5.6';
  const c=k=>h.includes(k)?'h':'';
  return `<div class="lv"><div class="sun"></div><div class="hill"></div><div class="tree"></div></div>${af?`<div class="af ${/servo|sport|tiere|vor/.test(x.id)?'b':'g'}"></div>`:''}<div class="tl">${esc(mode)}</div><div class="tr ${rec?'rec':''}">${rec?'● REC':x.g==='Video'?'STBY':esc(qvals(x).afop)}</div><div class="bar"><span class="${c('t')}">${T}</span><span class="${c('b')}">${A}</span><span class="${c('e')}">±0</span><span class="${c('i')}">ISO AUTO</span></div>`;
 }
@@ -936,7 +958,7 @@ function draw(){
  $('dots').innerHTML=x.s.concat([0]).map((_,i)=>`<i class="${i<=idx?'d':''}"></i>`).join('');
  const [html,lab]=screen(s,x);$('scr').innerHTML=html;$('scr').setAttribute('aria-label',lab);$('sl').textContent=lab;
  const last=idx===n-1;
- $('body').innerHTML=`<div class="num">Schritt ${idx+1}</div><p class="st">${K(s.t)}</p>${s.d?`<p class="sd">${K(s.d)}</p>`:''}${r?`<div class="ref">Anleitung: <a href="${B}${r[0]}.html">${r[1]}</a></div>`:''}`+cPlan(x,s,idx)+calcBox(x,idx);calcBind();
+ $('body').innerHTML=`<div class="num">Schritt ${idx+1}</div><p class="st">${K(s.t)}</p>${s.d?`<p class="sd">${K(s.d)}</p>`:''}${r?`<div class="ref">Anleitung: <a href="${B}${r[0]}.html">${r[1]}</a></div>`:''}${s.go?`<div class="tips"><button type="button" class="it" data-id="${s.go[0]}" style="width:100%"><span>${esc(s.go[1])}</span></button></div>`:''}`+cPlan(x,s,idx)+calcBox(x,idx);calcBind();
  $('prev').disabled=idx===0;$('next').textContent=last?'Ergebnis zeigen':'Weiter';
  store.set('pos-'+x.id,idx);store.set('last',x.id);
  scrollTo(0,0);
