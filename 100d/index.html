@@ -292,7 +292,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 #licht,.grp,.lsb{min-width:0;max-width:100%}.grp>summary .gtt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.grp>summary .gtt small{line-height:1.3;overflow-wrap:anywhere}.lsr>span,.lsr>b{min-width:0;overflow-wrap:anywhere}
 .lsb{margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.lsb h3{margin:14px 0 2px;font:700 15px Inter,sans-serif;color:var(--mute)}.lsday{display:flex;align-items:center;gap:8px}.lsday b{flex:1;text-align:center;font:700 16px Inter,sans-serif}.lsday button{min-width:44px;min-height:40px;font-size:20px}.lsort{display:flex;align-items:center;gap:8px;margin:10px 0 0;flex-wrap:wrap}.lsort span{flex:1;min-width:140px}.lsed{display:flex;gap:6px;margin:10px 0 0;flex-wrap:wrap}.lsed input{flex:1;min-width:140px;font:16px Inter,sans-serif;min-height:42px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:#0e0f10;color:#fff}.lsr{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #26292d}.lsr:last-child{border-bottom:0}.lsr i{width:18px;height:18px;border-radius:50%}.lsr b{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}.lsr b small{display:block;color:var(--mute);font-weight:400;font-size:13px}.lsnow{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#26292d;font-size:15px}
 .flb{margin-top:8px;padding:4px 14px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.flb h3{margin:16px 0 4px;font:700 15px Inter,sans-serif;color:var(--mute)}.flr{display:flex;align-items:stretch;gap:8px;border-bottom:1px solid var(--line)}.fla{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:9px 4px;color:var(--ink);text-decoration:none}.fla span{flex:1;min-width:0;overflow-wrap:anywhere}.fla b,.fla small,.fla i{display:block;line-height:1.35}.fla b{font-size:17px}.fla small{color:var(--mute);font-size:14px}.fla i{font-style:normal;color:#9cc9ff;font-size:13px}.fla::after{content:'↗';color:var(--mute);font-size:20px}.flr>button{min-width:48px;padding:0 8px;background:transparent;border:0;color:#ff9b8f;font:600 15px Inter,sans-serif}.flr>button.sure{background:#b3261e;color:#fff;border-radius:10px;margin:6px 0}
-.flh{display:flex;align-items:center;justify-content:space-between;gap:8px}.flh button{min-height:44px;padding:0 8px;background:transparent;border:0;color:#ff9b8f;font:600 14px Inter,sans-serif}.flgone{align-items:center}.flgone span{flex:1;min-width:0;padding:12px 4px;color:var(--mute)}.flb .flback{color:#9cc9ff}
+.flg{border-bottom:1px solid var(--line)}.flg>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 4px;font:700 17px Inter,sans-serif;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}.flg>summary::-webkit-details-marker{display:none}.flg>summary small{color:var(--mute);font-size:13px;font-weight:600}.flg>summary::after{content:'›';margin-left:auto;font-size:24px;line-height:1;color:var(--mute);transform:rotate(90deg)}.flg[open]>summary::after{transform:rotate(-90deg)}.flg[open]{padding-bottom:10px}.flg .flr{padding-left:10px}.flg .flr:last-child{border-bottom:0}.flh{display:flex;align-items:center;justify-content:space-between;gap:8px}.flh button{min-height:44px;padding:0 8px;background:transparent;border:0;color:#ff9b8f;font:600 14px Inter,sans-serif}.flgone{align-items:center}.flgone span{flex:1;min-width:0;padding:12px 4px;color:var(--mute)}.flb .flback{color:#9cc9ff}
 .flnew,.flbt button{min-height:48px;padding:0 16px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:#26292d;color:var(--ink);font:600 16px Inter,sans-serif}.flbt{display:flex;gap:8px}.flbt .flsave{background:var(--red);border-color:var(--red);color:#fff}#flf{display:block;margin:8px 0 0}#flf label{display:block;margin:8px 0;font-size:14px;color:var(--mute)}#flf input{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:#0e0f10;color:#fff}#flf p,.flnote{color:var(--mute);font-size:14px;margin:8px 0}#flf .cw{color:#ff9b8f}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1393,14 +1393,19 @@ setInterval(()=>{if($('home').classList.contains('on')&&!lsEdit&&lsOff===0)lsDra
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!lsEdit)lsDraw()});
 lsDraw();
 // Foto-Apps & Websites
-// Apps: [Name, Wofür, Play-Store-Paket, {ios: App-Store-Nr, web: Seite ohne Play Store, dir: Host, über den Android die App direkt startet}]
+// Apps: [Name, Wofür, Play-Store-Paket, {ios: App-Store-Nr, web: Seite ohne Play Store, dir: Host, über den Android die App direkt startet, evtl: vom Hersteller nicht bestätigt, sonst öffnet Android den Play Store}]
 const FL_CAM={"web": [["Bedienungsanleitung", "Offizielle Anleitung von Canon auf Deutsch", "https://gdlp01.c-wss.com/gds/4/0300011124/04/EOS_100D_Instruction_Manual_DE.pdf"], ["Canon Support", "Firmware, Software und Handbücher", "https://www.canon.de/support/consumer/products/cameras/eos/eos-100d.html"]], "app": []};
 const FL=[
  ['Meine Kamera',FL_CAM.web],
- ['Apps auf dem Handy',[...FL_CAM.app,
+ ['Apps auf dem Handy',[
+  ['VIEWFINDR','Fotospots und Wetter: Nebel, Morgenrot, klare Nächte','biz.stefanengel.weatheronspot',{ios:'1589502778',web:'https://www.viewfindr.net',dir:'www.viewfindr.net',evtl:1}],
+  ['PeakFinder','Zeigt dir, wie die Berge am Horizont heißen','org.peakfinder.area.alps',{ios:'357421934',web:'https://www.peakfinder.com',dir:'www.peakfinder.com',evtl:1}],
+  ['Sun Surveyor','Sonne, Mond und Milchstraße planen','com.ratana.sunsurveyor',{ios:'552754407',web:'https://www.sunsurveyor.com',dir:'www.sunsurveyor.com',evtl:1}],
+  ['Filterfotograf','Rechner für ND-Filter, Schärfentiefe und Belichtung','de.filterfotograf.ndrechner',{ios:'6807484422',web:'https://www.filterfotograf.de',dir:'www.filterfotograf.de',evtl:1}],
+  ...FL_CAM.app,
   ['PhotoPills','Sonne, Mond und Milchstraße planen (kostenpflichtig)','com.photopills.android.photopills',{ios:'596026805',web:'https://www.photopills.com'}],
-  ['Lightroom','Bilder bearbeiten, auch RAW','com.adobe.lrmobile',{web:'https://lightroom.adobe.com'}],
-  ['Snapseed','Bilder schnell und kostenlos bearbeiten','com.niksoftware.snapseed',{ios:'439438619'}],
+  ['Lightroom','Bilder bearbeiten, auch RAW','com.adobe.lrmobile',{dir:'lightroom.adobe.com',web:'https://lightroom.adobe.com'}],
+  ['Snapseed','Bilder schnell und kostenlos bearbeiten','com.niksoftware.snapseed',{ios:'439438619',dir:'snapseed.com'}],
   ['Stellarium','Sterne und Planeten am Himmel finden','com.noctuasoftware.stellarium_free',{web:'https://stellarium-web.org'}],
   ['Google Fotos','Deine Bilder ansehen und teilen','com.google.android.apps.photos',{dir:'photos.google.com'}],
   ['Instagram','Bilder zeigen und Ideen holen','com.instagram.android',{dir:'www.instagram.com'}]]],
@@ -1428,20 +1433,22 @@ function flHost(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){
 function flGo(x){
  if(!x[3])return [x[2],flHost(x[2])==='play.google.com'?'App · im Play Store auf „Öffnen“ tippen':flHost(x[2]),true];
  const o=x[3];
- if(flAnd)return o.dir?[`intent://${o.dir}/#Intent;scheme=https;package=${x[2]};end`,'App · startet direkt',false]:[flPlay(x[2]),'App · im Play Store auf „Öffnen“ tippen',true];
+ if(flAnd)return o.dir?[`intent://${o.dir}/#Intent;scheme=https;package=${x[2]};end`,o.evtl?'App · startet direkt oder öffnet den Play Store':'App · startet direkt',false]:[flPlay(x[2]),'App · im Play Store auf „Öffnen“ tippen',true];
  if(flIos&&o.ios)return ['https://apps.apple.com/de/app/id'+o.ios,'App · im App Store auf „Öffnen“ tippen',true];
  const u=o.dir?'https://'+o.dir:o.web||flPlay(x[2]);return [u,flHost(u),true];
 }
 function flRow(x,i){const g=flGo(x);
  return `<div class="flr"><a class="fla" href="${esc(g[0])}"${g[2]?' target="_blank" rel="noopener"':''}><span><b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:''}<i>${esc(g[1])}</i></span></a>${flEdit&&i<0?`<button type="button" data-flw="${esc(x[0])}" aria-label="${esc(x[0])} löschen">✕</button>`:''}${flEdit&&i>=0?`<button type="button" data-fld="${i}" class="${flDel===i?'sure':''}" aria-label="${esc(x[0])} entfernen">${flDel===i?'Wirklich?':'✕'}</button>`:''}</div>`}
+let flAuf=store.get('links-auf')||{};
+function flSec(k,titel,n,inhalt,knopf){return `<details class="flg" data-k="${esc(k)}"${flAuf[k]?' open':''}><summary>${esc(titel)}${n?`<small>${n}</small>`:''}</summary>${knopf||''}${inhalt}</details>`}
 function flDraw(){
  const el=$('links');if(!el)return;const op=(store.get('grp-open')||{}).links===true;
  el.innerHTML=`<details class="grp" data-g="links"${op?' open':''}><summary>🔗 Foto-Apps &amp; Websites</summary><div class="flb">`+
  `<button type="button" class="flnew" data-fle="1">${flEdit?'✓ Fertig':'✕ Links löschen'}</button>`+(flEdit?'<p class="flnote">Tippe auf ✕, um einen Eintrag zu löschen. Vorgegebene Einträge kannst du ganz unten zurückholen.</p>':'')+
- `<h3>Meine eigenen Links</h3>`+flOwn.map((x,i)=>flRow([x.n,'',x.u],i)).join('')+
+ flSec('eigene','Meine eigenen Links',flOwn.length,flOwn.map((x,i)=>flRow([x.n,'',x.u],i)).join('')+
  (flAdd?`<form id="flf"><label>Name<input id="fln" type="text" autocomplete="off" maxlength="60" placeholder="z. B. Mein Fotoclub"></label><label>Adresse<input id="flu" type="text" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="z. B. www.fotoclub.de"></label><p>Für eine App: im Play Store bei der App auf „Teilen“ tippen, den Link kopieren und hier einfügen.</p><div id="flm" class="cw" aria-live="polite"></div><div class="flbt"><button type="submit" class="flsave">Speichern</button><button type="button" data-flx="1">Abbrechen</button></div></form>`
-  :`<button type="button" class="flnew" data-flx="1">+ Eigenen Link hinzufügen</button>`)+
- FL.map((g,k)=>{const l=flVis(g[1]);return l.length?`<h3 class="flh">${esc(g[0])}${flEdit?`<button type="button" data-flg="${k}">Alle löschen</button>`:''}</h3>`+l.map(x=>flRow(x,-1)).join(''):''}).join('')+
+  :`<button type="button" class="flnew" data-flx="1">+ Eigenen Link hinzufügen</button>`))+
+ FL.map((g,k)=>{const l=flVis(g[1]);return l.length?flSec(g[0],g[0],l.length,l.map(x=>flRow(x,-1)).join(''),flEdit?`<div class="flh"><button type="button" data-flg="${k}">Alle in dieser Rubrik löschen</button></div>`:''):''}).join('')+
  (flWeg.length?(flEdit?`<h3 class="flh">Gelöscht (${flWeg.length})<button type="button" class="flback" data-flb="*">Alle zurückholen</button></h3>`+flAll().filter(x=>flWeg.includes(x[0])).map(x=>`<div class="flr flgone"><span>${esc(x[0])}</span><button type="button" class="flback" data-flb="${esc(x[0])}">Zurückholen</button></div>`).join(''):`<p class="flnote">${flWeg.length} gelöscht. Zurückholen über „Links löschen“.</p>`):'')+
  `<p class="flnote">Die Links brauchen Internet. Zurück zum Assistenten kommst du mit der Zurück-Taste.</p></div></details>`;
 }
@@ -1456,13 +1463,14 @@ $('links').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  else if(b.dataset.flb)flSetWeg(b.dataset.flb==='*'?[]:flWeg.filter(n=>n!==b.dataset.flb));
  else if(b.dataset.flx){flAdd=!flAdd;flDel=-1;flDraw();if(flAdd)$('fln').focus()}
  else if(b.dataset.fld){const i=+b.dataset.fld;if(flDel!==i){flDel=i;flDraw();return}flOwn.splice(i,1);flDel=-1;store.set('links-eigene',flOwn);SI=null;flDraw()}});
+$('links').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&!!flAuf[k]!==e.target.open){flAuf[k]=e.target.open;store.set('links-auf',flAuf)}},true);
 $('links').addEventListener('submit',e=>{e.preventDefault();const u=flUrl($('flu').value);
  if(!u){$('flm').textContent='Diese Adresse passt nicht. Beispiel: www.fotoclub.de';$('flu').focus();return}
  flOwn.push({n:$('fln').value.trim()||flHost(u),u});store.set('links-eigene',flOwn);SI=null;flAdd=false;flDraw()});
-function flShow(n){home();const d=$('links').querySelector('details');d.open=true;const a=[...d.querySelectorAll('.flr')].find(r=>r.querySelector('b').textContent===n);if(a){a.scrollIntoView({block:'center'});sFlash(a)}}
+function flShow(n){home();const d=$('links').querySelector('details');d.open=true;const a=[...d.querySelectorAll('.flr')].find(r=>{const b=r.querySelector('b');return b&&b.textContent===n});if(a){a.closest('.flg').open=true;a.scrollIntoView({block:'center'});sFlash(a)}}
 flDraw();
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker,tell=()=>{if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.type='button';b.textContent='Neue Version ist da. Hier tippen';b.style.cssText='position:fixed;left:16px;right:16px;bottom:88px;z-index:99;min-height:52px;border:0;border-radius:14px;background:#ffd23f;color:#141618;font:700 16px Inter,sans-serif';b.onclick=()=>location.reload();document.body.append(b)},chk=()=>fetch('./index.html').then(r=>{const m=Date.parse(r.headers.get('last-modified')||'');if(m&&m-Date.parse(document.lastModified)>1000)tell()}).catch(()=>{});sw.addEventListener('controllerchange',chk);sw.ready.then(chk);sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});sw.ready.then(()=>caches.keys()).then(k=>{const v=k.map(x=>x.match(/^eos100d-v(\d+)$/)).filter(Boolean).map(m=>+m[1]);if(v.length)document.querySelector('#home .foot').append(' Version '+Math.max(...v)+'.')}).catch(()=>{})}</script>
 </body>
 </html>
