@@ -258,6 +258,12 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .flb{margin-top:8px;padding:4px 14px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.flb h3{margin:16px 0 4px;font:700 15px Inter,sans-serif;color:var(--mute)}.flr{display:flex;align-items:stretch;gap:8px;border-bottom:1px solid var(--line)}.fla{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:9px 4px;color:var(--ink);text-decoration:none}.fla span{flex:1;min-width:0;overflow-wrap:anywhere}.fla b,.fla small,.fla i{display:block;line-height:1.35}.fla b{font-size:17px}.fla small{color:var(--mute);font-size:14px}.fla i{font-style:normal;color:#9cc9ff;font-size:13px}.fla::after{content:'↗';color:var(--mute);font-size:20px}.flr>button{min-width:48px;padding:0 8px;background:transparent;border:0;color:#ff9b8f;font:600 15px Inter,sans-serif}.flr>button.sure{background:#b3261e;color:#fff;border-radius:10px;margin:6px 0}
 .flg{border-bottom:1px solid var(--line)}.flg>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 4px;font:700 17px Inter,sans-serif;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}.flg>summary::-webkit-details-marker{display:none}.flg>summary small{color:var(--mute);font-size:13px;font-weight:600}.flg>summary::after{content:'›';margin-left:auto;font-size:24px;line-height:1;color:var(--mute);transform:rotate(90deg)}.flg[open]>summary::after{transform:rotate(-90deg)}.flg[open]{padding-bottom:10px}.flg .flr{padding-left:10px}.flg .flr:last-child{border-bottom:0}.flh{display:flex;align-items:center;justify-content:space-between;gap:8px}.flh button{min-height:44px;padding:0 8px;background:transparent;border:0;color:#ff9b8f;font:600 14px Inter,sans-serif}.flgone{align-items:center}.flgone span{flex:1;min-width:0;padding:12px 4px;color:var(--mute)}.flb .flback{color:#9cc9ff}
 .flnew,.flbt button{min-height:48px;padding:0 16px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:#26292d;color:var(--ink);font:600 16px Inter,sans-serif}.flbt{display:flex;gap:8px}.flbt .flsave{background:var(--red);border-color:var(--red);color:#fff}#flf{display:block;margin:8px 0 0}#flf label{display:block;margin:8px 0;font-size:14px;color:var(--mute)}#flf input{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:#0e0f10;color:#fff}#flf p,.flnote{color:var(--mute);font-size:14px;margin:8px 0}#flf .cw{color:#ff9b8f}
+.chc{padding:12px 0;border-bottom:1px solid var(--line)}.chc:first-child{padding-top:2px}.chc:last-of-type{border-bottom:0}.chc>b{display:block;font:800 19px/1.25 Archivo,sans-serif;overflow-wrap:anywhere}.chc p{margin:4px 0 0;overflow-wrap:anywhere}.chc .chm{color:var(--mute);font-size:14px;margin-top:6px}.chc .cht{color:var(--hl);font-weight:600;font-size:15px}.chc.late .cht{color:#ffb86b}
+.chbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 2px}.chbar i{display:block;height:100%;background:var(--hl)}
+.chk{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px;margin-top:10px;border-radius:12px;border:2px solid var(--line);background:#26292d;font-weight:600;cursor:pointer}.chk input{flex:none;width:28px;height:28px;margin:0;accent-color:#3fa34d}
+.chb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chb button{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#26292d;color:var(--ink);font:600 15px Inter,sans-serif;text-align:left}.chb .chgo{background:var(--red);border-color:var(--red);color:#fff}.chb .sure{background:#b3261e;border-color:#b3261e;color:#fff}
+.chok{background:#1c3322;border:1px solid #3fa34d66;border-radius:12px;padding:10px 14px;margin:0 0 8px}.chnew{color:var(--mute);font-size:14px;font-weight:600}
+.chf h2:first-child{margin-top:4px}.chf input[type=date]{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;min-height:48px;padding:10px 8px;border-radius:12px;border:2px solid var(--line);background:#0e0f10;color:#fff;color-scheme:dark}.chf .pkc{margin:0 0 12px}.chf .cherr{color:#ff9b8f;margin:8px 0 0;min-height:1.4em}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -267,7 +273,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 <body>
 <button type="button" class="fab" id="srchbtn" aria-label="Suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
 <section class="v" id="srch">
- <div class="top"><button class="back" id="srchback" type="button" aria-label="Zurück">‹</button><div class="tt"><b>Suche</b><span>in Vorhaben, Menüs, Display, Spickzettel, Packliste, Tagebuch und Links</span></div></div>
+ <div class="top"><button class="back" id="srchback" type="button" aria-label="Zurück">‹</button><div class="tt"><b>Suche</b><span>in Vorhaben, Menüs, Display, Spickzettel, Packliste, Tagebuch, Challenges und Links</span></div></div>
  <input id="srchq" type="search" autocomplete="off" enterkeyhint="search" placeholder="z. B. HDR PQ, ISO, Weißabgleich">
  <div id="srchr" aria-live="polite"></div>
  <div class="tabs t6"><button type="button" data-tab="home">Vorhaben</button><button type="button" data-tab="qv">Display erklärt</button><button type="button" data-tab="mv">Menüs</button><button type="button" data-tab="sp">Spick&shy;zettel</button><button type="button" data-tab="pk">Pack&shy;liste</button><button type="button" data-tab="tb">Tage&shy;buch</button></div>
@@ -277,6 +283,7 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
  <p class="sub">Canon EOS R8 Mark II. Vorhaben wählen und Schritt für Schritt einstellen.</p>
  <form id="f"><input id="q" type="search" autocomplete="off" placeholder="Suche, z. B. Porträt, ISO"><button class="go" type="submit">Los</button></form>
  <div id="hint" aria-live="polite"></div>
+ <div id="chal"></div>
  <div id="licht"></div>
  <div id="groups"></div>
  <div id="links"></div>
@@ -1069,6 +1076,7 @@ function sIndex(){
  for(const x of PK.t)add('Packliste','Packliste '+x[1],'Packliste › Was fotografierst du?',x[3].join(' '),()=>{if(!pkS.t.includes(x[0])){pkS.t.push(x[0]);store.set('pk',pkS)}showP()});
  for(const [id,g,items] of pkAll)for(const it of items)add('Packliste',it.length>70?it.slice(0,68)+'…':it,'Packliste › '+g,it,()=>{if(id&&id.startsWith('d:'))pkS.d=id.slice(2);else if(id&&!pkS.t.includes(id))pkS.t.push(id);store.set('pk',pkS);showP();const c=[...$('pkl').querySelectorAll('input[data-pk]')].find(c=>c.dataset.pk===it);if(c){const li=c.closest('li');li.scrollIntoView({block:'center'});sFlash(li)}});
  for(const x of [...flOwn.map(o=>[o.n,'',o.u]),...flVis(flAll())])add('Apps & Websites',x[0],'Foto-Apps & Websites',x[1],()=>flShow(x[0]),'app website link');
+ for(const c of chAll())add('Foto-Challenge',c.n,'Foto-Challenge › '+(c.done?'erledigt am '+chFmt(c.done):chTime(c)),[c.txt,chTech(c)].filter(Boolean).join(' · '),()=>chShow(c.id),'challenge aufgabe');
  for(const e of TBC)add('Tagebuch',e.ti||e.vhn||e.fn||'Ohne Titel','Tagebuch › '+tbDate(e.t),[e.fn,e.ort,tbVals(e),(e.tags||[]).join(' '),e.note,e.next].filter(Boolean).join(' · '),()=>{showT();tbEdit(e,false)});
  return L;
 }
@@ -1082,7 +1090,7 @@ function sRun(q){
  const cq=nq.replace(/ /g,'');
  const wa=w.map(sAlt);const hit=e=>wa.every(a=>a.some(t=>e.nx.includes(t)))||e.nx.replace(/ /g,'').includes(cq);
  const score=e=>(e.nt===nq?100:0)+(e.nt.includes(nq)?40:0)+w.filter(t=>e.nt.includes(t)).length*10+(e.nt.startsWith(w[0])?5:0);
- const G={'Vorhaben':[],'Menüs':[],'Display erklärt':[],'Spickzettel':[],'Packliste':[],'Tagebuch':[],'Apps & Websites':[]},vs=new Map();
+ const G={'Vorhaben':[],'Menüs':[],'Display erklärt':[],'Spickzettel':[],'Packliste':[],'Tagebuch':[],'Foto-Challenge':[],'Apps & Websites':[]},vs=new Map();
  for(const e of SI){if(!hit(e))continue;if(e.c==='VS'){if(!vs.has(e.title))vs.set(e.title,e);continue}G[e.c].push(e)}
  const vt=new Set(G['Vorhaben'].map(e=>e.title));for(const [t,e] of vs)if(!vt.has(t))G['Vorhaben'].push(e);
  let html='',n=0;const list=[];
@@ -1492,6 +1500,103 @@ $('links').addEventListener('submit',e=>{e.preventDefault();const u=flUrl($('flu
  flOwn.push({n:$('fln').value.trim()||flHost(u),u});store.set('links-eigene',flOwn);SI=null;flAdd=false;flDraw()});
 function flShow(n){home();const d=$('links').querySelector('details');d.open=true;const a=[...d.querySelectorAll('.flr')].find(r=>{const b=r.querySelector('b');return b&&b.textContent===n});if(a){a.closest('.flg').open=true;a.scrollIntoView({block:'center'});sFlash(a)}}
 flDraw();
+// Foto-Challenge: anlegen, Zeitrahmen, Technik festlegen, abhaken.
+// Liegt ohne Kamera-Präfix im Speicher: alle drei Apps auf demselben Gerät zeigen dieselben Challenges.
+const CH_KEY='foto-challenges',CH_CAMS=['EOS R8 Mark II','EOS 70D','EOS 100D'];
+// Themen: [id, Name, passende Vorhaben, Ideen [Titel, Aufgabe, Tage]]
+const CH_T=[
+ ['mensch','Mensch fotografieren',['portraet','einfach','ca','kinder','gruppe'],[['Porträt am Fenster','Fotografiere einen Menschen nur mit dem Licht vom Fenster. Mach mindestens 5 Bilder und wähle das beste aus.',7],['Hände erzählen','Zeig einen Menschen, ohne sein Gesicht zu fotografieren: Hände bei der Arbeit, beim Kochen oder beim Spielen.',7],['Mensch in seiner Umgebung','Fotografiere jemanden dort, wo er sich wohlfühlt. Der Ort soll etwas über die Person erzählen.',14]]],
+ ['landschaft','Landschaft',['landschaft','pano','gegenlicht'],[['Vordergrund, Mitte, Hintergrund','Mach ein Landschaftsbild, in dem alle drei Ebenen etwas zu zeigen haben.',14],['Goldene Stunde','Fotografiere eine Landschaft in der goldenen Stunde. Die Uhrzeit findest du unten bei Lichtsituation.',14],['Ein Ort, drei Blickwinkel','Fotografiere dieselbe Landschaft vom Boden, im Stehen und von einem erhöhten Punkt.',7]]],
+ ['nacht','Nachtaufnahme',['nachthand','langzeit'],[['Lichtspuren','Halte die Lichter fahrender Autos mit einer langen Belichtung vom Stativ fest.',14],['Blaue Stunde in der Stadt','Fotografiere beleuchtete Gebäude, solange der Himmel noch blau ist.',7],['Spiegelung bei Nacht','Finde Lichter, die sich in Wasser oder nassem Asphalt spiegeln.',14]]],
+ ['tiere','Tiere',['tiere','sport'],[['Auge in Auge','Fotografiere ein Tier auf Augenhöhe. Das Auge muss scharf sein.',14]]],
+ ['nah','Nahaufnahme',['makro','einfachnah'],[['Alltag ganz nah','Fotografiere einen Gegenstand aus der Küche so nah, dass man zweimal hinschauen muss.',3]]],
+ ['stadt','Stadt / Street',['leise','heller'],[['Eine Farbe','Geh eine Stunde durch die Stadt und fotografiere nur Motive in einer einzigen Farbe.',7]]],
+ ['bewegung','Bewegung',['sport','wasser'],[['Mitzieher','Zieh die Kamera mit einem Radfahrer oder Auto mit: das Motiv scharf, der Hintergrund verwischt.',7]]],
+ ['sw','Schwarzweiß',['sw'],[['Licht und Schatten','Fotografiere einen Tag lang nur in Schwarzweiß. Achte auf starke Schatten und klare Formen.',3]]],
+ ['frei','Eigenes Thema',[],[]]
+];
+const CH_FL=['18 mm','24 mm','35 mm','50 mm','85 mm','100 mm','200 mm'],CH_D=[['Heute',1],['3 Tage',3],['1 Woche',7],['2 Wochen',14],['1 Monat',30]];
+let chF=null,chOpen=true,chDone=null,chSure=0,chHist=false,chDay='';
+const chIdeas=CH_T.flatMap(t=>t[3].map(i=>[t[0],...i]));let chI=Math.floor(Math.random()*chIdeas.length);
+function chAll(){try{const a=JSON.parse(localStorage.getItem(CH_KEY));return Array.isArray(a)?a:[]}catch(e){return []}}
+function chPut(a){try{localStorage.setItem(CH_KEY,JSON.stringify(a))}catch(e){return false}SI=null;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});return true}
+// nächster Vorschlag, den es noch nicht als Challenge gibt
+function chNext(n){const u=new Set(chAll().map(c=>c.n));for(let k=0;k<chIdeas.length;k++){const j=(chI+n+k)%chIdeas.length;if(!u.has(chIdeas[j][1])){chI=j;return}}chI=(chI+n)%chIdeas.length}
+function chIso(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+(n||0));return tbNowLocal(d).slice(0,10)}
+function chDt(s){return new Date(s+'T12:00')}
+function chDiff(a,b){return Math.round((chDt(b)-chDt(a))/864e5)}
+function chFmt(s){return chDt(s).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric',year:s.slice(0,4)===chIso().slice(0,4)?undefined:'numeric'})}
+function chState(c){const t=chIso();return c.done?'done':t<c.von?'soon':t>c.bis?'late':'run'}
+function chTime(c){const t=chIso(),s=chState(c);if(s==='soon'){const n=chDiff(t,c.von);return `Beginnt ${n===1?'morgen':'in '+n+' Tagen'} (${chFmt(c.von)} bis ${chFmt(c.bis)})`}
+ if(s==='late'){const n=chDiff(c.bis,t);return `Zeit abgelaufen seit ${n===1?'gestern':n+' Tagen'} (${chFmt(c.bis)})`}
+ const n=chDiff(t,c.bis);return n===0?'Heute ist der letzte Tag':n===1?`Noch bis morgen (${chFmt(c.bis)})`:`Noch ${n} Tage, bis ${chFmt(c.bis)}`}
+function chTech(c){return [c.cam&&'📷 '+c.cam,c.obj&&'Objektiv: '+c.obj,c.fl&&'Brennweite: '+c.fl].filter(Boolean).join(' · ')}
+function chVh(c){if(c.cam&&c.cam!==TBCAM)return '';const t=CH_T.find(x=>x[0]===c.th);const l=t?t[2].filter(i=>byId[i]).slice(0,2):[];return l.map(i=>`<button type="button" data-id="${i}">Einstellen: ${esc(byId[i].n)}</button>`).join('')}
+function chCard(c){const s=chState(c),tot=chDiff(c.von,c.bis)+1,p=s==='soon'?0:Math.min(100,Math.round((chDiff(c.von,chIso())+1)/tot*100)),t=CH_T.find(x=>x[0]===c.th);
+ return `<div class="chc ${s}" data-chc="${esc(c.id)}">${t&&t[1]!==c.n&&t[0]!=='frei'?`<span class="chnew">${esc(t[1])}</span>`:''}<b>${esc(c.n)}</b><span class="cht">${esc(chTime(c))}</span><div class="chbar"><i style="width:${p}%"></i></div>${c.txt?`<p>${esc(c.txt)}</p>`:''}${chTech(c)?`<p class="chm">${esc(chTech(c))}</p>`:''}<label class="chk"><input type="checkbox" data-chok="${esc(c.id)}">Erledigt, abhaken</label><div class="chb">${chVh(c)}${s==='late'?`<button type="button" data-chplus="${esc(c.id)}">1 Woche verlängern</button>`:''}<button type="button" data-ched="${esc(c.id)}">Bearbeiten</button></div></div>`}
+function chDraw(){
+ const el=$('chal');if(!el)return;chDay=chIso();const all=chAll(),act=all.filter(c=>!c.done).sort((a,b)=>(chState(a)==='soon')-(chState(b)==='soon')||a.bis.localeCompare(b.bis)),dn=all.filter(c=>c.done).sort((a,b)=>b.done.localeCompare(a.done));
+ let b='',sum;
+ const late=act.filter(c=>chState(c)==='late').length,run=act.filter(c=>chState(c)==='run').length,soon=act.length-late-run;
+ sum=act.length?[run&&run+' laufend',late&&late+' abgelaufen',soon&&soon+' geplant'].filter(Boolean).join(' · '):'Neue Challenge starten';
+ if(chF)b=chForm();
+ else{
+  const d=chDone&&all.find(c=>c.id===chDone&&c.done);
+  if(d)b+=`<div class="chok" role="status"><b>🎉 Geschafft: ${esc(d.n)}</b><div class="chb"><button type="button" data-chdiary="${esc(d.id)}">📓 Ins Tagebuch eintragen</button><button type="button" data-chback="${esc(d.id)}">Rückgängig</button></div></div>`;
+  b+=act.map(chCard).join('');
+  if(!run&&!late){chNext(0);const i=chIdeas[chI];b+=`<div class="chc"><span class="chnew">Vorschlag für eine neue Challenge</span><b>${esc(i[1])}</b><p>${esc(i[2])}</p><p class="chm">Zeitrahmen: ${i[3]} Tage ab heute</p><div class="chb"><button type="button" class="chgo" data-chtake="1">Annehmen</button><button type="button" data-chnext="1">Anderer Vorschlag</button></div></div>`}
+  b+=`<div class="chb"><button type="button" data-chnew="1">+ Eigene Challenge anlegen</button>${dn.length?`<button type="button" data-chhist="1" aria-expanded="${chHist}">✓ Erledigt (${dn.length}) ${chHist?'ausblenden':'ansehen'}</button>`:''}</div>`;
+  if(chHist)b+=dn.map(c=>`<div class="chc" data-chc="${esc(c.id)}"><b>✓ ${esc(c.n)}</b><p class="chm">Erledigt am ${esc(chFmt(c.done))}${chTech(c)?'<br>'+esc(chTech(c)):''}</p><div class="chb"><button type="button" data-chback="${esc(c.id)}">Wieder öffnen</button><button type="button" data-chdel="${esc(c.id)}">Löschen</button></div></div>`).join('');
+ }
+ el.innerHTML=`<details class="grp" id="chx"${chOpen?' open':''}><summary><span class="gtt"><span>🏆 Foto-Challenge</span><small>${sum}</small></span></summary><div class="lsb">${b}</div></details>`;
+}
+function chForm(){const c=chF,hist=k=>[...new Set([...chAll(),...TBC].map(x=>x[k]).filter(Boolean))].slice(0,20),chip=(a,k,v,l)=>`<button type="button" data-chs="${k}" data-v="${esc(v)}" class="${a?'a':''}" aria-pressed="${!!a}">${esc(l)}</button>`,obj=hist('obj'),days=chDiff(c.von,c.bis)+1;
+ return `<div class="tbf chf"><h2>${c.id?'Challenge bearbeiten':'Neue Challenge'}</h2>
+ <label>Thema</label><div class="pkc">${CH_T.map(t=>chip(c.th===t[0],'th',t[0],t[1])).join('')}</div>
+ <label>Titel<input type="text" data-chk="n" value="${esc(c.n)}" maxlength="80" placeholder="z. B. Porträt am Fenster" autocomplete="off"></label>
+ <label>Aufgabe<textarea data-chk="txt" maxlength="600" placeholder="Was willst du fotografieren?">${esc(c.txt)}</textarea></label>
+ ${(CH_T.find(t=>t[0]===c.th)||[0,0,0,[]])[3].length?'<div class="tbbar"><button type="button" class="tbb" data-chidea="1">💡 Idee einsetzen</button></div>':''}
+ <h2>Zeitrahmen</h2><div class="pkc">${CH_D.map(d=>chip(days===d[1],'d',d[1],d[0])).join('')}</div>
+ <div class="tbg"><label>Von<input type="date" data-chk="von" value="${c.von}"></label><label>Bis<input type="date" data-chk="bis" value="${c.bis}"></label></div>
+ <h2>Technik</h2>
+ <label>Kamera</label><div class="pkc">${chip(!c.cam,'cam','','Egal')}${CH_CAMS.map(x=>chip(c.cam===x,'cam',x,x)).join('')}</div>
+ <label>Objektiv<input type="text" data-chk="obj" value="${esc(c.obj)}" maxlength="80" placeholder="leer = egal" autocomplete="off" list="chobj"><datalist id="chobj">${obj.map(o=>`<option value="${esc(o)}">`).join('')}</datalist></label>
+ <label>Brennweite<input type="text" data-chk="fl" value="${esc(c.fl)}" maxlength="40" placeholder="leer = egal, z. B. 50 mm" autocomplete="off"></label><div class="pkc">${CH_FL.map(x=>chip(c.fl===x,'fl',x,x)).join('')}</div>
+ <p class="cherr" id="cherr" role="alert"></p>
+ <div class="tbact"><button type="button" class="tbb tbsave" data-chsave="1">${c.id?'Speichern':'Challenge starten'}</button><button type="button" class="tbb" data-chx="1">Abbrechen</button>${c.id?`<button type="button" class="tbb tbdel" data-chdel="${esc(c.id)}">Löschen</button>`:''}</div></div>`}
+function chRead(){$('chal').querySelectorAll('[data-chk]').forEach(i=>{chF[i.dataset.chk]=i.value.trim()})}
+function chEdit(c){chF=Object.assign({th:'mensch',n:'',txt:'',von:chIso(),bis:chIso(6),cam:TBCAM,obj:'',fl:''},c);chDone=null;chOpen=true;history.pushState({ch:1},'','#challenge');chDraw();$('chx').scrollIntoView({block:'start'})}
+function chClose(){chF=null;if(location.hash==='#challenge')history.back();chDraw();$('chx').scrollIntoView({block:'nearest'})}
+function chMod(id,f){const a=chAll(),c=a.find(x=>x.id===id);if(c)f(c);return chPut(a)}
+function chIdea(){const l=CH_T.find(t=>t[0]===chF.th)[3];if(!l.length)return;const k=(l.findIndex(i=>i[0]===chF.n)+1)%l.length;chF.n=l[k][0];chF.txt=l[k][1]}
+function chShow(id){home();chOpen=true;const c=chAll().find(x=>x.id===id);chHist=!!(c&&c.done)||chHist;chF=null;chDraw();const e=[...$('chal').querySelectorAll('[data-chc]')].find(x=>x.dataset.chc===id);if(e){e.scrollIntoView({block:'center'});sFlash(e)}}
+const chId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const chFull='Speichern hat nicht geklappt. Ist der Speicher des Handys voll?';
+$('chal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.id)return;const d=b.dataset;
+ if(d.chnext){chNext(1+Math.floor(Math.random()*(chIdeas.length-1)));chDraw()}
+ else if(d.chtake){const i=chIdeas[chI];if(!chPut([...chAll(),{id:chId(),th:i[0],n:i[1],txt:i[2],von:chIso(),bis:chIso(i[3]-1),cam:TBCAM,obj:'',fl:''}])){b.textContent=chFull;return}chDone=null;chDraw()}
+ else if(d.chnew)chEdit({});
+ else if(d.ched){const c=chAll().find(x=>x.id===d.ched);if(c)chEdit(c)}
+ else if(d.chplus){chMod(d.chplus,c=>{c.bis=chIso(6)});chDraw()}
+ else if(d.chback){chMod(d.chback,c=>{delete c.done});chDone=null;chDraw()}
+ else if(d.chdiary){const c=chAll().find(x=>x.id===d.chdiary);if(c)tbNew({ti:c.n,obj:c.obj,fl:c.fl,etc:'Foto-Challenge'})}
+ else if(d.chhist){chHist=!chHist;chDraw()}
+ else if(d.chdel){if(!b.classList.contains('sure')||Date.now()-chSure>5000){b.classList.add('sure');b.textContent='Wirklich löschen?';chSure=Date.now();return}
+  chPut(chAll().filter(x=>x.id!==d.chdel));if(chF)chClose();else chDraw()}
+ else if(d.chx)chClose();
+ else if(d.chidea){chRead();chIdea();chDraw()}
+ else if(d.chs){chRead();const k=d.chs,v=d.v;if(k==='d'){if(!chF.von)chF.von=chIso();const x=chDt(chF.von);x.setDate(x.getDate()+ +v-1);chF.bis=tbNowLocal(x).slice(0,10)}else chF[k]=k==='fl'&&chF.fl===v?'':v;chDraw();const n=[...$('chal').querySelectorAll('[data-chs]')].find(x=>x.dataset.chs===k&&x.dataset.v===v);if(n)n.focus({preventScroll:true})}
+ else if(d.chsave){chRead();const c=chF,er=$('cherr');if(!c.von||!c.bis){er.textContent='Bitte wähle Anfang und Ende.';return}if(c.bis<c.von){er.textContent='Das Ende liegt vor dem Anfang.';return}
+  if(!c.n)c.n=c.th==='frei'?'Meine Challenge':CH_T.find(t=>t[0]===c.th)[1];const a=chAll(),i=a.findIndex(x=>x.id===c.id);if(i<0){c.id=chId();a.push(c)}else a[i]=c;if(!chPut(a)){er.textContent=chFull;if(i<0)delete c.id;return}chClose()}});
+$('chal').addEventListener('change',e=>{const i=e.target;if(i.dataset.chok){chMod(i.dataset.chok,c=>{c.done=chIso()});chDone=i.dataset.chok;chDraw();$('chx').scrollIntoView({block:'nearest'})}
+ else if(i.dataset.chk==='von'||i.dataset.chk==='bis'){const o=chF.von;chRead();if(i.dataset.chk==='von'&&o&&chF.von&&chF.bis){const x=chDt(chF.von);x.setDate(x.getDate()+Math.max(0,chDiff(o,chF.bis)));chF.bis=tbNowLocal(x).slice(0,10)}if(chF.von&&chF.bis)chDraw()}});
+$('chal').addEventListener('toggle',e=>{if(e.target.id==='chx')chOpen=e.target.open},true);
+addEventListener('popstate',e=>{if(chF&&!(e.state&&e.state.ch)&&(location.hash==='#start'||!location.hash)){chF=null;view('home');chDraw()}});
+addEventListener('storage',e=>{if(e.key===CH_KEY&&!chF){SI=null;chDraw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!chF)chDraw()});
+setInterval(()=>{if(!chF&&chDay!==chIso())chDraw()},60000);
+if(location.hash==='#challenge')home();
+chDraw();
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker,tell=()=>{if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.type='button';b.textContent='Neue Version ist da. Hier tippen';b.style.cssText='position:fixed;left:16px;right:16px;bottom:88px;z-index:99;min-height:52px;border:0;border-radius:14px;background:#ffd23f;color:#141618;font:700 16px Inter,sans-serif';b.onclick=()=>location.reload();document.body.append(b)},chk=()=>fetch('./index.html').then(r=>{const m=Date.parse(r.headers.get('last-modified')||'');if(m&&m-Date.parse(document.lastModified)>1000)tell()}).catch(()=>{});sw.addEventListener('controllerchange',chk);sw.ready.then(chk);sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});sw.ready.then(()=>caches.keys()).then(k=>{const v=k.map(x=>x.match(/^r8ii-v(\d+)$/)).filter(Boolean).map(m=>+m[1]);if(v.length)document.querySelector('#home .foot').append(' Version '+Math.max(...v)+'.')}).catch(()=>{})}</script>
