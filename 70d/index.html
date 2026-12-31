@@ -296,6 +296,9 @@ kbd{font:600 15px Inter,sans-serif;background:#000;color:#fff;border:1px solid #
 .chb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chb button{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#26292d;color:var(--ink);font:600 15px Inter,sans-serif;text-align:left}.chb .chgo{background:var(--red);border-color:var(--red);color:#fff}.chb .sure{background:#b3261e;border-color:#b3261e;color:#fff}
 .chok{background:#1c3322;border:1px solid #3fa34d66;border-radius:12px;padding:10px 14px;margin:0 0 8px}.chnew{color:var(--mute);font-size:14px;font-weight:600}
 .chf h2:first-child{margin-top:4px}.chf input[type=date]{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;min-height:48px;padding:10px 8px;border-radius:12px;border:2px solid var(--line);background:#0e0f10;color:#fff;color-scheme:dark}.chf .pkc{margin:0 0 12px}.chf .cherr{color:#ff9b8f;margin:8px 0 0;min-height:1.4em}
+.csl{display:flex;gap:8px;margin:10px 0}.csl button{flex:1;min-width:0;min-height:60px;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:center}.csl button.a{border-color:var(--hl)}.csl b{display:block;font:800 18px Archivo,sans-serif}.csl small{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cso{margin:12px 0;padding-left:22px;line-height:1.45}.cso li{margin:8px 0}.csn{margin:8px 0;padding:10px 12px;border-radius:10px;background:#2a2414;color:var(--hl);font-size:15px;line-height:1.4}
+.csb{width:100%;min-height:52px;margin:14px 0 8px;border:0;border-radius:14px;background:var(--hl);color:#141618;font:700 16px Inter,sans-serif}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141618">
@@ -743,6 +746,49 @@ function cmenu(o){const set=MSET[o.mov?'m':'f'],k=set[o.ti],g=MD[k][0],col=MG[g]
 function tabIdx(name,mov){const set=MSET[mov?'m':'f'];return set.findIndex(k=>tname(k)===name)}
 
 let cur=null,idx=0;
+// ---- Werte auf C1–C3 (70D: C) speichern ----
+const CS70=typeof PRE!=='undefined'&&PRE==='eos70d-',CSL=CS70?['C']:['C1','C2','C3'];
+const CSM=CS70?'{Menü › Einstellung 4 › Individual-Aufnahmemodus (C-Modus)}':'{Menü › Einstellung › Indiv. Aufnahmemodus (C1-C3)}';
+const CSN={wlan:'WLAN brauchst du nicht auf C zu speichern: Das ist eine allgemeine Einstellung und kein Aufnahmeprogramm.',akku:'„Akku sparen“ brauchst du nicht auf C1 bis C3 zu speichern: Das sind allgemeine Einstellungen. Sie bleiben, bis du sie wieder änderst.'};
+const CSP={gruppe:'den Selbstauslöser',feuerwerk:'den Selbstauslöser',gegenlicht:'den HDR-Modus',belreihe:'die Belichtungsreihe (AEB)',stacking:'das Fokus-Bracketing',intervall:'den Intervall-Timer',zeitraffer:'den Zeitraffer',zrsonne:'den Zeitraffer',mehrfach:'die Mehrfachbelichtung',vor:'die Voraufnahme',snap:'den Video-Schnappschuss'};
+let csSel=null,csOpen=false,csId=null;
+const csKey=x=>x.g==='Video'&&!CS70?'m':'f',csAll=()=>Object.assign({f:{},m:{}},store.get('cslots')||{});
+const csName=id=>byId[id]?byId[id].n:'';
+const csAt=x=>CSL.filter(c=>csAll()[csKey(x)][c]===x.id);
+function csBox(x){
+ if(CSN[x.id])return `<div class="tips"><b>💾 Auf ${CS70?'C':'C1–C3'} speichern?</b><p class="sd" style="margin:6px 0 0">${CSN[x.id]}</p></div>`;
+ return `<div id="csw">${csHtml(x)}</div>`;
+}
+function csHtml(x){
+ const vid=x.g==='Video',m=csAll()[csKey(x)],at=csAt(x);
+ if(csId!==x.id){csId=x.id;csOpen=false;csSel=at[0]||CSL.find(c=>!m[c])||CSL[0]}
+ const c=csSel,old=m[c]&&m[c]!==x.id?csName(m[c]):'',done=m[c]===x.id,film=vid?' (Film)':'';
+ const st=[
+  `Lass alles so eingestellt, wie du es gerade gemacht hast${vid?', auch den Hauptschalter auf Movie':''}.${x.mode==='—'||x.mode==='MF'?' Gespeichert wird auch der Modus, der gerade am Wahlrad steht, zum Beispiel Av.':''}`,
+  `${CSM} öffnen und [${CS70?'SET':'Q/SET'}] drücken.`,
+  '„Einstellungen registrieren“ wählen.',
+  CS70?'Mit „OK“ bestätigen.':`„${c}“ auswählen und mit „OK“ bestätigen.`,
+  `Zur Kontrolle das Modus-Wahlrad auf [${c}] drehen und die Werte vergleichen.${CSP[x.id]?` Schau besonders auf ${CSP[x.id]}, denn nicht jede Menü-Einstellung wird sicher übernommen.`:''}`];
+ const note=x.mode==='SCN'?`Hier geht es auch ohne Speichern: Wahlrad auf SCN und die Szene wählen. Ob die Kamera SCN auf ${CS70?'C':'C1 bis C3'} speichert, habe ich nicht in der Anleitung gefunden.`:x.mode==='S&Q'?'Zeitlupe hat mit S&Q schon einen eigenen Platz am Wahlrad. Ob sie sich zusätzlich auf C1 bis C3 speichern lässt, habe ich nicht in der Anleitung gefunden.':'';
+ const ref=CS70?refA(R.cmode):`<a href="${B}UG-08_Set-up_0290.html">Individual-Aufnahmemodus (C1-C3)</a>`;
+ return `<details class="grp" id="csx"${csOpen?' open':''}><summary><span class="gtt"><span>💾 Werte auf ${CS70?'C':'C1, C2 oder C3'} speichern</span><small>${at.length?'Gespeichert auf '+at.join(', '):'Später nur noch das Wahlrad drehen'}</small></span></summary><div class="lsb">`
+ +(note?`<p class="csn">${note}</p>`:'')
+ +`<div class="csl">${CSL.map(k=>`<button type="button" data-cs="${k}" aria-pressed="${k===c}" class="${k===c?'a':''}"><b>${k}</b><small>${m[k]?esc(csName(m[k])):'frei'}</small></button>`).join('')}</div>`
+ +(old?`<p class="csn">Auf ${c}${film} liegt laut deiner Merkliste schon „${esc(old)}“. Das wird an der Kamera überschrieben.</p>`:'')
+ +`<ol class="cso">${st.map(t=>`<li>${K(t)}</li>`).join('')}</ol><div class="scr" role="img" aria-label="Menü der Kamera">${screen({t:CSM},Object.assign({},x,{id:'cs'}))[0]}</div>`
+ +`<button type="button" class="csb" data-csdo="${done?'0':'1'}">${done?`✓ Gemerkt für ${c}. Hier tippen zum Entfernen`:`Erledigt, liegt jetzt auf ${c}`}</button>`
+ +`<p class="sd">Die App kann nicht in die Kamera schauen. Sie merkt sich nur, was du hier antippst.</p>`
+ +`<p class="sd">Nicht mitgespeichert werden Schalter am Objektiv und der Hauptschalter. Änderst du unterwegs etwas im Modus ${c}, bleibt das Gespeicherte erhalten, solange die automatische Aktualisierung in diesem Menü ausgeschaltet ist. Mit „Einstellungen löschen“ ${CS70?'setzt du C zurück':'setzt du die C-Plätze zurück'}.</p><div class="ref">Anleitung: ${ref}</div></div></details>`;
+}
+function csHint(x){const a=csAt(x);return a.length&&!CSN[x.id]?`<div class="tips"><b>💾 Schon gespeichert auf ${a.join(', ')}</b><p class="sd" style="margin:6px 0 0">${x.g==='Video'?'Hauptschalter auf Movie, dann das':'Das'} Modus-Wahlrad auf ${a[0]} drehen, dann sind die gespeicherten Werte wieder da. Schärfe, Stativ und Schalter am Objektiv prüfst du wie in den Schritten.</p></div>`:''}
+$('body').addEventListener('click',e=>{
+ const s=e.target.closest('[data-cs]'),d=e.target.closest('[data-csdo]');if(!cur||!s&&!d)return;
+ csOpen=true;if(s)csSel=s.dataset.cs;
+ else{const a=csAll(),k=csKey(cur);if(d.dataset.csdo==='1')a[k][csSel]=cur.id;else delete a[k][csSel];store.set('cslots',a)}
+ $('csw').innerHTML=csHtml(cur);
+ const f=$('csw').querySelector(s?`[data-cs="${csSel}"]`:'[data-csdo]');if(f)f.focus({preventScroll:true});
+});
+$('body').addEventListener('toggle',e=>{if(e.target.id==='csx')csOpen=e.target.open},true);
 $('groups').innerHTML=['Fotos','Video','Technik'].map(g=>`<details class="grp" data-g="${esc(g)}"${(store.get('grp-open')||{})[g]?' open':''}><summary><span>${g}</span><small>${D.filter(x=>x.g===g).length}</small></summary><div class="list">${D.filter(x=>x.g===g).map(x=>`<button type="button" class="it" data-id="${x.id}"><b>${esc(x.mode)}</b><span>${esc(x.n)}</span><i>${x.s.length} Schritte</i></button>`).join('')}</div></details>`).join('');
 
 // ---------- Zeichnungen ----------
@@ -900,7 +946,7 @@ function summary(){
   body=`<div class="num">Geschafft</div><p class="st">So sollte dein Schnelleinstellungsbildschirm jetzt ungefähr aussehen.</p><p class="sd">Drück an der Kamera die INFO-Taste, bis die Aufnahmefunktionen erscheinen, dann die Taste Q, und vergleiche. Gelb markiert ist, was sich gegenüber der Grundeinstellung geändert hat. Werte wie 1/125 oder ISO 100 sind Beispiele. In den Modi SCN und A+ sieht der Bildschirm einfacher aus.</p><div class="chips2">${[...c].map(k=>`<span>${esc(QF[k].n)}: ${esc(QF[k].val(v))}</span>`).join('')}</div>`;}
  else{$('scr').innerHTML=live(x,'',false,false,true);$('scr').setAttribute('aria-label','Movie-Aufnahmebereitschaft');$('sl').textContent='Movie-Aufnahmebereitschaft';
   body=`<div class="num">Geschafft</div><p class="st">Die Kamera ist bereit für die Aufnahme.</p><p class="sd">Im Movie-Modus zeigt die Taste Q eigene Felder. Prüfe dort Movie-Aufnahmegröße und AF-Methode.</p>`;}
- body+=`${x.tips?`<div class="tips"><b>Tipps</b><ul>${x.tips.map(t=>`<li>${K(t)}</li>`).join('')}</ul></div>`:''}${x.alt?`<div class="tips"><button type="button" class="it" data-id="${x.alt[0]}" style="width:100%"><span>${esc(x.alt[1])}</span></button></div>`:''}${vid?'':`<div class="tips"><button type="button" class="it" data-tab="qv" style="width:100%"><span>Alle Felder und Optionen erklärt</span></button></div>`}`;
+ body+=csBox(x)+`${x.tips?`<div class="tips"><b>Tipps</b><ul>${x.tips.map(t=>`<li>${K(t)}</li>`).join('')}</ul></div>`:''}${x.alt?`<div class="tips"><button type="button" class="it" data-id="${x.alt[0]}" style="width:100%"><span>${esc(x.alt[1])}</span></button></div>`:''}${vid?'':`<div class="tips"><button type="button" class="it" data-tab="qv" style="width:100%"><span>Alle Felder und Optionen erklärt</span></button></div>`}`;
  $('body').innerHTML=body+tbBtn(x)+calcBox(x,-1);calcBind();$('prev').disabled=false;$('next').textContent='Fertig';
  store.set('pos-'+x.id,idx);scrollTo(0,0);
 }
@@ -912,7 +958,7 @@ function draw(){
  $('dots').innerHTML=x.s.concat([0]).map((_,i)=>`<i class="${i<=idx?'d':''}"></i>`).join('');
  const [html,lab]=screen(s,x);$('scr').innerHTML=html;$('scr').setAttribute('aria-label',lab);$('sl').textContent=lab;
  const last=idx===n-1;
- $('body').innerHTML=`<div class="num">Schritt ${idx+1}</div><p class="st">${K(s.t)}</p>${s.d?`<p class="sd">${K(s.d)}</p>`:''}${r?`<div class="ref">Anleitung: ${refA(r)}</div>`:''}`+calcBox(x,idx);calcBind();
+ $('body').innerHTML=(idx?'':csHint(x))+`<div class="num">Schritt ${idx+1}</div><p class="st">${K(s.t)}</p>${s.d?`<p class="sd">${K(s.d)}</p>`:''}${r?`<div class="ref">Anleitung: ${refA(r)}</div>`:''}`+calcBox(x,idx);calcBind();
  $('prev').disabled=idx===0;$('next').textContent=last?'Ergebnis zeigen':'Weiter';
  store.set('pos-'+x.id,idx);store.set('last',x.id);
  scrollTo(0,0);
