@@ -1,4 +1,4 @@
-const C='r8ii-v38';const F=['./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const C='r8ii-v39';const F=['./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 // Die Seite liegt nur einmal im Speicher (./index.html) und bekommt ihre Version (APPV) hier eingesetzt, damit die Seite sicher weiß, ob es eine neuere gibt.
 const page=()=>fetch('./index.html?v='+C,{cache:'reload'}).then(async r=>{if(!r.ok)throw Error(r.status);const t=await r.text();return new Response(t.replace('</head>',()=>'<script>window.APPV="'+C+'"</script></head>'),{headers:{'content-type':'text/html; charset=utf-8','last-modified':r.headers.get('last-modified')||''}})});
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all([c.addAll(F.map(u=>new Request(u,{cache:'reload'}))),page().then(r=>c.put('./index.html',r))])));self.skipWaiting()});

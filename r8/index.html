@@ -745,6 +745,13 @@ const CS70=typeof PRE!=='undefined'&&PRE==='eos70d-',CSL=CS70?['C']:['C1','C2','
 const CSM=CS70?'{Menü › Einstellung 4 › Individual-Aufnahmemodus (C-Modus)}':'{Menü › Einstellung › Indiv. Aufnahmemodus (C1-C3)}';
 const CSN={wlan:'WLAN brauchst du nicht auf C zu speichern: Das ist eine allgemeine Einstellung und kein Aufnahmeprogramm.',akku:'„Akku sparen“ brauchst du nicht auf C1 bis C3 zu speichern: Das sind allgemeine Einstellungen. Sie bleiben, bis du sie wieder änderst.'};
 const CSP={gruppe:'den Selbstauslöser',feuerwerk:'den Selbstauslöser',gegenlicht:'den HDR-Modus',belreihe:'die Belichtungsreihe (AEB)',stacking:'das Fokus-Bracketing',intervall:'den Intervall-Timer',zeitraffer:'den Zeitraffer',zrsonne:'den Zeitraffer',mehrfach:'die Mehrfachbelichtung',vor:'die Voraufnahme',snap:'den Video-Schnappschuss'};
+const CSX={
+ intervall:'Der Intervall-Timer selbst lässt sich nicht auf C1 bis C3 behalten: Laut Anleitung schaltet er sich beim Drehen auf C1, C2 oder C3 und beim Ausschalten der Kamera ab. Gespeichert werden die übrigen Werte. Also immer zuerst auf den C-Platz drehen, dann {Menü › Aufnahme › Intervall-Timer} auf „Ein“ stellen und Intervall und Anzahl prüfen.',
+ belreihe:'Die Belichtungsreihe (AEB) wird laut Anleitung beim Ausschalten der Kamera abgebrochen. Prüf sie deshalb nach jedem Einschalten und stell sie bei Bedarf neu ein: {Menü › Aufnahme › Beli.korr./AEB}.',
+ stacking:'Das Fokus-Bracketing stellt sich laut Anleitung beim Ausschalten der Kamera auf „Deaktiv.“. Prüf es deshalb nach jedem Einschalten und schalte es bei Bedarf wieder ein: {Menü › Aufnahme › Fokus-Bracketing}.',
+ gegenlicht:'Steht „HDR fortsetzen“ auf „Nur 1 Aufn.“, endet der HDR-Modus laut Anleitung nach dem Bild. Für einen C-Platz ist „Jede Aufn.“ praktischer. Prüf nach dem Drehen auf den C-Platz, ob HDR an ist.',
+ zeitraffer:'Der Zeitraffer stellt sich laut Anleitung beim Ausschalten der Kamera auf „Deaktiv.“. Prüf ihn deshalb nach jedem Einschalten und schalte ihn bei Bedarf wieder ein: {Menü › Aufnahme › Zeitraffer-Movie}.'};
+CSX.zrsonne=CSX.zeitraffer;
 let csSel=null,csOpen=false,csId=null;
 const csKey=x=>x.g==='Video'&&!CS70?'m':'f',csAll=()=>Object.assign({f:{},m:{}},store.get('cslots')||{});
 const csName=id=>byId[id]?byId[id].n:'';
@@ -762,8 +769,8 @@ function csHtml(x){
   `${CSM} öffnen und [${CS70?'SET':'Q/SET'}] drücken.`,
   '„Einstellungen registrieren“ wählen.',
   CS70?'Mit „OK“ bestätigen.':`„${c}“ auswählen und mit „OK“ bestätigen.`,
-  `Zur Kontrolle das Modus-Wahlrad auf [${c}] drehen und die Werte vergleichen.${CSP[x.id]?` Schau besonders auf ${CSP[x.id]}, denn nicht jede Menü-Einstellung wird sicher übernommen.`:''}`];
- const note=x.mode==='SCN'?`Hier geht es auch ohne Speichern: Wahlrad auf SCN und die Szene wählen. Ob die Kamera SCN auf ${CS70?'C':'C1 bis C3'} speichert, habe ich nicht in der Anleitung gefunden.`:x.mode==='S&Q'?'Zeitlupe hat mit S&Q schon einen eigenen Platz am Wahlrad. Ob sie sich zusätzlich auf C1 bis C3 speichern lässt, habe ich nicht in der Anleitung gefunden.':'';
+  `Zur Kontrolle das Modus-Wahlrad auf [${c}] drehen und die Werte vergleichen.${CSP[x.id]&&!CSX[x.id]?` Schau besonders auf ${CSP[x.id]}, denn nicht jede Menü-Einstellung wird sicher übernommen.`:''}`];
+ const note=CSX[x.id]?K(CSX[x.id]):x.mode==='SCN'?`Hier geht es auch ohne Speichern: Wahlrad auf SCN und die Szene wählen. Ob die Kamera SCN auf ${CS70?'C':'C1 bis C3'} speichert, habe ich nicht in der Anleitung gefunden.`:x.mode==='S&Q'?'Zeitlupe hat mit S&Q schon einen eigenen Platz am Wahlrad. Ob sie sich zusätzlich auf C1 bis C3 speichern lässt, habe ich nicht in der Anleitung gefunden.':'';
  const ref=CS70?refA(R.cmode):`<a href="${B}UG-08_Set-up_0290.html">Individual-Aufnahmemodus (C1-C3)</a>`;
  return `<details class="grp" id="csx"${csOpen?' open':''}><summary><span class="gtt"><span>💾 Werte auf ${CS70?'C':'C1, C2 oder C3'} speichern</span><small>${at.length?'Gespeichert auf '+at.join(', '):'Später nur noch das Wahlrad drehen'}</small></span></summary><div class="lsb">`
  +(note?`<p class="csn">${note}</p>`:'')
@@ -774,7 +781,7 @@ function csHtml(x){
  +`<p class="sd">Die App kann nicht in die Kamera schauen. Sie merkt sich nur, was du hier antippst.</p>`
  +`<p class="sd">Nicht mitgespeichert werden Schalter am Objektiv und der Hauptschalter. Änderst du unterwegs etwas im Modus ${c}, bleibt das Gespeicherte erhalten, solange die automatische Aktualisierung in diesem Menü ausgeschaltet ist. Mit „Einstellungen löschen“ ${CS70?'setzt du C zurück':'setzt du die C-Plätze zurück'}.</p><div class="ref">Anleitung: ${ref}</div></div></details>`;
 }
-function csHint(x){const a=csAt(x);return a.length&&!CSN[x.id]?`<div class="tips"><b>💾 Schon gespeichert auf ${a.join(', ')}</b><p class="sd" style="margin:6px 0 0">${x.g==='Video'?'Hauptschalter auf Movie, dann das':'Das'} Modus-Wahlrad auf ${a[0]} drehen, dann sind die gespeicherten Werte wieder da. Schärfe, Stativ und Schalter am Objektiv prüfst du wie in den Schritten.</p></div>`:''}
+function csHint(x){const a=csAt(x);return a.length&&!CSN[x.id]?`<div class="tips"><b>💾 Schon gespeichert auf ${a.join(', ')}</b><p class="sd" style="margin:6px 0 0">${x.g==='Video'?'Hauptschalter auf Movie, dann das':'Das'} Modus-Wahlrad auf ${a[0]} drehen, dann sind die gespeicherten Werte wieder da. Schärfe, Stativ und Schalter am Objektiv prüfst du wie in den Schritten.</p>${CSX[x.id]?`<p class="csn">${K(CSX[x.id])}</p>`:''}</div>`:''}
 $('body').addEventListener('click',e=>{
  const s=e.target.closest('[data-cs]'),d=e.target.closest('[data-csdo]');if(!cur||!s&&!d)return;
  csOpen=true;if(s)csSel=s.dataset.cs;
